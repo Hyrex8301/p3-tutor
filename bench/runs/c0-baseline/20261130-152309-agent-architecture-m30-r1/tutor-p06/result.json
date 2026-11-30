@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 75421,
+  "stop_reason": "end_turn",
+  "session_id": "74f580d2-66ad-4ca0-b876-fde17feaf077",
+  "total_cost_usd": 0.18491639999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26494,
+    "cache_read_input_tokens": 128322,
+    "output_tokens": 5326,
+    "output_tokens_details": {
+      "thinking_tokens": 3465
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26494,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 466,
+        "cache_read_input_tokens": 40915,
+        "cache_creation_input_tokens": 4077,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4077
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 5326,
+      "cacheReadInputTokens": 128322,
+      "cacheCreationInputTokens": 26494,
+      "webSearchRequests": 0,
+      "costUSD": 0.18491639999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 3465,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture ordering at a drive-thru intercom instead of walking into the kitchen.\n\nThe menu board is the set of tools: a short list of exactly which actions exist and what details each one needs (size, toppings). The model can only ask for what's on that board, phrased in the board's exact terms — that's a tool definition.\n\n\"Tool calling\" is the model saying \"one cheeseburger, no onions\" into the intercom. It isn't making the burger — it's handing over a precise, structured request. The kitchen crew — your program, not the model — hears that request, goes and does the real work (cooks the burger, or for your assistant, actually checks the booking calendar), and hands the result back through the window.\n\nThat result comes back to the model as plain information — \"burger's ready\" or \"the laser cutter is booked until 3pm\" — and the model reads it and decides what to say or do next. That's the same loop you already traced for the laser cutter, with tool calling as the \"model asks for an action\" step, made concrete: a structured ask, not the model doing the thing itself.\n\nWhere the analogy breaks: a real kitchen crew can improvise if you ask for something slightly off-menu. Your program can't — it only runs exactly what matches a tool it was given, so the model's request has to match that format exactly, or nothing happens.\n\nQuick check, to use the idea rather than just recognize it: for the makerspace assistant's \"check equipment availability\" tool, what details would its menu entry need to list as required?",
+  "ttft_ms": 3481,
+  "type": "result",
+  "duration_ms": 75615,
+  "uuid": "5b85b78e-caa8-4799-80e3-bfc7d1f391ea",
+  "ttft_stream_ms": 1937,
+  "time_to_request_ms": 106,
+  "first_content_frame_ms": 1937,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

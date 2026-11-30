@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context, retrieval or notes</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    p.lead { font-size: 1.05rem; color: var(--muted); margin-top: 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    dfn { font-style: normal; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1rem 0 1.5rem; font-family: var(--sans); }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .box { border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; border: 1px solid var(--rule); }
+    .box.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-color: transparent; }
+    .label { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; color: var(--warn); }
+    figure { margin: 1.5rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --warn: #000; --warn-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; objective O3</div>
+  <h1>Context, retrieval or notes?</h1>
+  <p class="lead">A quick reference for deciding where a piece of information should live when you design the makerspace assistant.</p>
+
+  <h2>The three places information can live</h2>
+  <table>
+    <tr><th>Term</th><th>What it is</th></tr>
+    <tr><td><dfn>Context window</dfn></td><td>Everything one model call reads: instructions, tool list, conversation so far, tool results, its own answer. Rebuilt every call; gone once the session ends.</td></tr>
+    <tr><td><dfn>Retrieval</dfn></td><td>Fetching just the relevant piece of a large body of text that already exists (a manual), on demand, instead of loading all of it.</td></tr>
+    <tr><td><dfn>Notes as memory</dfn></td><td>Writing a fact your agent generates to storage outside the model, then deliberately reading it back into context in a later session.</td></tr>
+  </table>
+
+  <h2>Where does this information belong?</h2>
+  <table>
+    <tr><th>If it is&hellip;</th><th>Put it in&hellip;</th><th>Example</th></tr>
+    <tr><td>Small, and only needed for this one question</td><td>The context window directly</td><td>The student's question itself</td></tr>
+    <tr><td>Part of a large reference document that already existed before this conversation</td><td>Retrieval: store it, fetch the matching piece on demand</td><td><code>search_manuals(machine, question)</code></td></tr>
+    <tr><td>A fact your agent produces that must outlive this session</td><td>Notes as memory: write it when it happens, read it back when needed</td><td><code>record_training(...)</code> then <code>check_training_record(...)</code></td></tr>
+    <tr><td>A long single session approaching the token limit</td><td>Compaction: summarize so far, keep going in the same session</td><td>Built into long-running agent harnesses</td></tr>
+  </table>
+
+  <div class="box warn">
+    <span class="label">The rule that catches people out</span>
+    <p>Writing a note is only half the job. Nothing happens for a future session unless that session has a step that explicitly reads the note back into context. Check both halves &mdash; write <em>and</em> read &mdash; whenever you design a piece of memory.</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 640 140" role="img" aria-labelledby="cheat-fig-title">
+      <title id="cheat-fig-title">Write and read as two separate required steps</title>
+      <g stroke="currentColor" stroke-width="1.5" fill="none">
+        <rect x="20" y="40" width="170" height="60" rx="8"/>
+        <rect x="450" y="40" width="170" height="60" rx="8"/>
+      </g>
+      <g font-family="system-ui, sans-serif" font-size="15" fill="currentColor" text-anchor="middle">
+        <text x="105" y="65">Session ends</text>
+        <text x="105" y="85">note written</text>
+        <text x="535" y="65">New session</text>
+        <text x="535" y="85">starts empty</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#cheat-arrow)">
+        <path d="M190,70 H450"/>
+      </g>
+      <defs>
+        <marker id="cheat-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="system-ui, sans-serif" font-size="14" fill="var(--accent)" text-anchor="middle">
+        <text x="320" y="55">on disk / in a database,</text>
+        <text x="320" y="75">not in any context window</text>
+      </g>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="var(--muted)" text-anchor="middle">
+        <text x="535" y="115">only enters context if a tool call reads it back in</text>
+      </g>
+    </svg>
+    <figcaption>The gap between sessions is bridged only by a deliberate write, storage, and a deliberate read-back &mdash; never automatically.</figcaption>
+  </figure>
+
+  <footer>
+    From lesson <a href="../lessons/0001-context-and-memory-in-an-agent.html">0001, "Context and memory in an agent"</a>. Primary source: <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>.
+  </footer>
+</main>
+</body>
+</html>

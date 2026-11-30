@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d. What makes it an agent is the loop itself: the model picks an action, the action runs, the result comes back, and that repeats. A bigger model or a longer prompt just changes what one call can do; it doesn't turn a single call into a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, as if the model opened the booking system itself and read the entries. It can't: all the model outputs is a request naming check_calendar with the laser cutter and tomorrow's date as arguments. The program is the one that actually opens the calendar and runs the tool, then hands the result back to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. A step limit is what stops a loop that's stuck repeating itself and hands it back to a person. A bigger context window just lets it see more of the same failure for longer, and a stronger instruction can't make a loop stop on its own."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, picturing the model running the three tools itself inside one call. That's the same idea as q2: the model never runs a tool, so it has to be called again after each one comes back. It's called once for the question, then once for each of the three tool results: 3 + 1 = 4 calls in total."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got half of it: the program does send the result back to the model. What's missing is why: it sends it back as the model's next input and calls the model again, so the model can use that result to decide its next step or write the final answer. Add the \"so that...\" and this is complete."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is exactly right: the model picks from the tool descriptions it's given, each with a name and what it does, and matches one to the request. The second half isn't, though: the model doesn't remember anything on its own between sessions, or even between separate questions, unless the program explicitly saves something and feeds it back in. Without that, each call starts fresh."
+    }
+  ],
+  "summary": "You've got the loop's shape solid: q1 and q3 show you know what makes something an agent and why a stuck loop needs a step limit, not a bigger model or a sterner prompt. The gap to close is who does the work at each step. On q2 and q4 you had the model itself running tools or reading results directly, when it only ever asks for an action and waits to be called again with the result. The same instinct shows up differently on q6, where you added that the model remembers its tool choices across sessions on its own - it doesn't, unless the program is built to save and resupply that. For your next step, retrace the laser-cutter example from the lesson one more time, but narrate out loud which lines are the model's output and which are Python running around it; that split is the one thing worth nailing down before context and memory, since memory is exactly the mechanism that would have to exist for anything to carry over between calls."
+}

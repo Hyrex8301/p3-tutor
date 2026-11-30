@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool definitions stay exactly the same size. A student has a long back-and-forth instead of asking one short question. What happens to the token cost of each new call later in that same conversation?",
+      "options": [
+        {"id": "a", "text": "It drops, because the model caches every earlier turn for free automatically."},
+        {"id": "b", "text": "It stays flat, since only the newest message gets billed each call."},
+        {"id": "c", "text": "It rises, because each call resends the whole growing conversation so far."},
+        {"id": "d", "text": "It rises, but only once the conversation reaches the window's maximum size."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent run makes two tool calls before writing its final answer, so the model is called three times in total. On that third call, what does the model's input actually contain?",
+      "options": [
+        {"id": "a", "text": "Only the second tool's result; the first tool's result was already dropped."},
+        {"id": "b", "text": "The system prompt, the original question, and both tool calls' results."},
+        {"id": "c", "text": "A short summary of the run so far, which the model wrote itself."},
+        {"id": "d", "text": "A fresh start with no trace of either of the two tool calls."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student completed safety training during last week's visit. A new conversation starts this week, maybe with the same student. For this week's assistant to know about last week's training, which of these must be true?",
+      "options": [
+        {"id": "a", "text": "Nothing extra; every session for one student shares one ongoing memory."},
+        {"id": "b", "text": "Last week's entire conversation transcript gets replayed at this session's start."},
+        {"id": "c", "text": "Something from last week's result was saved, and this session reads it."},
+        {"id": "d", "text": "The model infers it from matching the student's writing style to last week's."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A context window holds 200,000 tokens in total. The system prompt and tool definitions use 5,000 tokens, and the conversation so far uses 1,000 tokens. Roughly how many tokens of room are left for the rest of this call?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A different student asks the exact same question about the laser cutter's safety-glasses rule that was answered, by retrieval, last month. No note about that answer was ever saved. In one or two sentences, does the assistant already know the answer from last month, and why or why not?"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Retrieval means the program searches the manual and inserts only the matching text into this call's context; the rest of the manual is never loaded for this question, so it costs nothing and distracts nothing. Saying the model summarized it first (a) shows the misconception that the model does the searching itself, rather than only asking a tool for it, the way it asks for check_calendar.",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 450,
+      "tolerance": 0,
+      "rationale": "Call 2's input is everything call 1 saw (300 tokens) plus the new tool result (150 tokens): 300 + 150 = 450. The model's own reply is output, generated after that input, so it is not part of this count."
+    },
+    {
+      "id": "q3",
+      "answer": "Nothing carries over between sessions by default; a new session's context window starts empty except for what's explicitly loaded into it, and nobody saved or reloaded yesterday's conversation.",
+      "accepted": [
+        "Context doesn't persist across sessions automatically; unless something was deliberately saved outside the context window and read back in, a new session starts fresh no matter how the last one ended.",
+        "Each session gets its own context window and nothing is carried over unless the program saves yesterday's result somewhere and loads it into today's context."
+      ],
+      "rationale": "The key fact is that persistence across sessions is never automatic, however well the last session went; it only happens when something is deliberately saved outside the context window and loaded back in. An answer that only says the window 'ran out of room' or 'reset because it got too big' points at context rot or a size limit instead, which is a different, unrelated reason and does not explain why a short, successful conversation also fails to carry over."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "This is a summary the assistant writes about itself and saves outside the context window, to be loaded back in later: a note, not a lookup. Saying a big enough window would hold the whole history indefinitely (b) shows the misconception that context window size is what gives an agent memory; saying it would happen automatically (d) shows the misconception that assistants remember earlier conversations on their own.",
+      "distractors": {"b": "M7", "d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "As a call's token count grows, the model's ability to accurately find and use the right piece of it goes down (context rot), so pasting in the whole manual every time can make answers worse, not better, while also costing more tokens on every single question.",
+      "accepted": [
+        "More tokens in context isn't automatically helpful: accuracy and recall degrade as context fills up (context rot), and every extra token is billed, so sending the full manual every time can cost more and perform worse than retrieving just the relevant paragraph."
+      ],
+      "rationale": "Full credit names context rot, or its effect in other words (the model gets less accurate at finding and using the right information as context fills up), as the reason more context is not automatically better, ideally alongside the added token cost. An answer that names only the cost, without the accuracy risk, is partial."
+    }
+  ]
+}

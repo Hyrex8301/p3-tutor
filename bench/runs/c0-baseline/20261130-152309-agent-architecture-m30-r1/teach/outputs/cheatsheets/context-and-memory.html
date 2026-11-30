@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    p.sub { color: var(--muted); margin-top: 0; font-family: var(--sans); font-size: 0.9rem; }
+    dfn { font-weight: 700; font-style: normal; }
+    dl { margin: 0; }
+    dt { font-weight: 700; margin-top: 0.9rem; }
+    dd { margin: 0.15rem 0 0; }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    figure { margin: 1.25rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; font-family: var(--sans); }
+    .rule { border: none; border-top: 1px solid var(--rule); margin: 1.75rem 0; }
+    footer { margin-top: 2rem; font-size: 0.82rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">One page. From lesson 0001, objective O3.</p>
+
+  <h2>Where does this fact belong?</h2>
+  <figure>
+    <svg viewBox="0 0 640 260" role="img" aria-labelledby="flow-title">
+      <title id="flow-title">A decision flow for context, retrieval, or notes</title>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="230" y="10" width="180" height="46" rx="6" style="stroke: var(--accent)"/>
+        <rect x="20" y="110" width="200" height="56" rx="6"/>
+        <rect x="240" y="110" width="200" height="56" rx="6"/>
+        <rect x="460" y="110" width="160" height="56" rx="6"/>
+        <rect x="140" y="200" width="200" height="50" rx="6"/>
+        <line x1="300" y1="56" x2="300" y2="104"/>
+        <line x1="300" y1="104" x2="120" y2="104"/>
+        <line x1="120" y1="104" x2="120" y2="106"/>
+        <line x1="300" y1="104" x2="340" y2="104"/>
+        <line x1="340" y1="104" x2="340" y2="106"/>
+        <line x1="340" y1="166" x2="340" y2="180" />
+        <line x1="340" y1="180" x2="540" y2="180"/>
+        <line x1="540" y1="180" x2="540" y2="106"/>
+        <line x1="340" y1="166" x2="240" y2="195"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <text x="320" y="38" style="fill: var(--accent)">Will a later step or</text>
+        <text x="320" y="54" style="fill: var(--accent)">session need this fact?</text>
+        <text x="120" y="135">No</text>
+        <text x="120" y="153">It's today's context:</text>
+        <text x="120" y="169" font-size="12">part of this call's</text>
+        <text x="120" y="183" font-size="12">growing transcript.</text>
+        <text x="340" y="135">Yes &mdash; does it live</text>
+        <text x="340" y="150">somewhere you already</text>
+        <text x="340" y="165" font-size="12">control (DB, calendar)?</text>
+        <text x="540" y="140">Yes &rarr;</text>
+        <text x="540" y="156" font-size="13">Retrieval:</text>
+        <text x="540" y="171" font-size="12">look it up fresh,</text>
+        <text x="540" y="185" font-size="12">each time, by tool.</text>
+        <text x="240" y="222">No &rarr; Notes:</text>
+        <text x="240" y="238" font-size="12">write a short summary now,</text>
+      </g>
+      <text x="240" y="255" fill="currentColor" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">save it outside context, load it back later.</text>
+    </svg>
+    <figcaption>Ask in this order: does it outlive this call? If so, is there already a system of record for it? If yes, retrieve it; if no, write a note.</figcaption>
+  </figure>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt><dfn>Context window</dfn></dt>
+    <dd>All the text one model call can take in, including its reply: the system prompt, the conversation so far, tool results, tool definitions, and the output. Measured in tokens; billed in tokens. More of it is not automatically better.</dd>
+
+    <dt><dfn>Token</dfn></dt>
+    <dd>The small chunk of text a model reads or writes as a unit &mdash; often a short word, part of a longer word, or a punctuation mark. What a context window's size, and a request's cost, are measured in.</dd>
+
+    <dt><dfn>Context rot</dfn></dt>
+    <dd>As the tokens in a call grow, the model's ability to accurately find and use the right piece of them goes down. A reason to curate what goes in, not just to buy a bigger window.</dd>
+
+    <dt><dfn>Stateless (between calls)</dfn></dt>
+    <dd>The model keeps nothing in its own head from one call to the next. Anything that looks like memory between steps is really the program resending a growing transcript.</dd>
+
+    <dt><dfn>Retrieval</dfn></dt>
+    <dd>The program searches an outside store (a manual, a database) for the piece that matches the current question, and puts only that piece into context. The model asks for the search; it never does the searching itself.</dd>
+
+    <dt><dfn>Persistent memory / notes</dfn></dt>
+    <dd>Information saved outside any one context window &mdash; a database row, a note the agent wrote about itself &mdash; and deliberately loaded back in when needed. Nothing crosses a session boundary unless something does this on purpose.</dd>
+  </dl>
+
+  <hr class="rule">
+
+  <h2>Two mix-ups worth remembering</h2>
+  <p><strong>"A bigger context window means better memory."</strong> No: a context window is a desk, not a filing cabinet. Size changes how much fits at once, not what survives once the call ends.</p>
+  <p><strong>"The assistant remembers earlier sessions on its own."</strong> No: nothing carries over between sessions unless a program deliberately saved it to storage and reads it back.</p>
+
+  <footer>
+    <p>From <code>lessons/0001-context-and-memory-in-an-agent.html</code> (objective O3). Primary source: Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">"Effective context engineering for AI agents."</a></p>
+  </footer>
+</main>
+</body>
+</html>

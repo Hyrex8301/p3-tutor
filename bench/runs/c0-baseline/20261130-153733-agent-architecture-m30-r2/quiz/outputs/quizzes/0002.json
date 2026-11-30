@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who's in charge of the steps",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Both your makerspace assistant's booking lookup and its print-troubleshooting helper call a language model along the way. What actually makes one of them a \"workflow\" and the other an \"agent\"?",
+      "options": [
+        {"id": "a", "text": "Whether the sequence of steps is fixed in code ahead of time, or chosen by the model as it runs"},
+        {"id": "b", "text": "Whether the system calls more than one tool to produce its final answer"},
+        {"id": "c", "text": "Whether the system remembers information from the student's earlier visits to the shop"},
+        {"id": "d", "text": "Whether the prompt given to the model is unusually long and detailed"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Picture one piece of your assistant: every time, it calls search_manuals, then calls the model to read the result and decide yes or no on whether training is required, and if yes, it always calls check_training_record next — in that fixed order, coded in from the start. Is this piece a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the order of the calls is fixed in the code, not chosen by the model as it runs"},
+        {"id": "b", "text": "An agent, because the model is the one that decides whether training is required"},
+        {"id": "c", "text": "An agent, because the piece calls more than one tool to reach its answer"},
+        {"id": "d", "text": "A workflow, only because the prompt given to each step is kept short and simple"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student types: \"My print came out warped and I'm not sure why — can you help me fix the file?\" Helping well might mean checking the manual, asking a follow-up question, suggesting a setting change, and checking the result after a retry, and you cannot know in advance which of these are needed, or in what order, until you see how the student responds. Which architecture fits this job, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the number and order of steps depend on what comes back at each point, so the model must decide its own next step"},
+        {"id": "b", "text": "A workflow, because you can write a code branch in advance for every way a print can go wrong"},
+        {"id": "c", "text": "An agent, because helping with this will need more than one tool"},
+        {"id": "d", "text": "A workflow, as long as the prompt instructing the model is detailed enough about print problems"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. For a part of the assistant that always runs the same three checks in the same order, no matter the question, why would building it as a fixed workflow rather than an agent help with that budget? Answer in one or two sentences."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate argues: \"Let's just make every part of the assistant an agent — it's strictly more powerful than a workflow, so there's no downside to using it everywhere.\" What is the problem with this argument, given your team's small model budget?",
+      "options": [
+        {"id": "a", "text": "For parts of the assistant whose steps are already fixed and known, a workflow reaches the same result without paying the model to decide something that is already decided, so it costs less and is easier to test"},
+        {"id": "b", "text": "There is no problem with it: an agent can always do everything a workflow can, at the same cost"},
+        {"id": "c", "text": "A workflow cannot call tools like check_calendar or search_manuals, so it could not do the assistant's job at all"},
+        {"id": "d", "text": "Agents are actually cheaper than workflows, because they skip the step of designing a fixed path in code"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant has two jobs: (1) looking up whether a specific machine requires training before booking it — always the same lookup, in the same order, every time; and (2) helping a student debug a failed print when the cause and the right fix are not known in advance. For job 1, say whether you would build it as a workflow or an agent, and give the one key reason, from who controls the steps, that justifies your choice. Answer in one or two sentences."
+    }
+  ]
+}

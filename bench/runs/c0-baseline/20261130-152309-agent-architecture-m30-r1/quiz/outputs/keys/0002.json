@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "Whether the sequence of steps is fixed in advance by code (a workflow) or decided step by step by the model itself, based on what comes back (an agent).",
+      "accepted": [
+        "Who or what decides the order of steps: predetermined code makes it a workflow, the model deciding dynamically makes it an agent.",
+        "Whether a developer fixes the path in code ahead of time, or the model chooses the next step itself at runtime."
+      ],
+      "rationale": "The defining difference is control: a workflow's code decides what happens next regardless of how a model call turns out, while an agent's model decides what happens next and when to stop. Answers that point to tool count, number of steps, or speed are describing symptoms, not the cause, and miss the point this quiz is built on."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Team A's code always runs the three steps in the same order; the one model call it makes only extracts details and never changes what happens next, which is a workflow. Team B lets the model itself choose which tool to call and when the booking is done, which is an agent. Option c shows the misconception that any model call anywhere makes a system an agent (M7); it ignores that the model's output in Team A's case does not steer the sequence.",
+      "distractors": {"c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the needed steps are already known and always the same, a workflow gets the same result as an agent would, without paying a model to re-decide a path that never changes — this is the cost and predictability tradeoff behind preferring the simplest architecture that fits the task. Option b shows the misconception that tool access or multiplicity is restricted by architecture (M8); an agent can just as easily call three tools. Option c shows the misconception that agents are simply less reliable or confident than workflows, rather than the real tradeoff being cost and latency for steps whose number can't be predicted (M9).",
+      "distractors": {"b": "M8", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "What the assistant needs to do next depends on what the student says and what earlier checks turn up, so the number and order of steps can't be fixed in advance — exactly the kind of open-ended problem an agent is for. Option a repeats the misconception that a workflow is barred from calling certain tools (M8); both architectures can call the same tools, only who decides to call them differs. Option b shows the misconception that workflows are inherently slower than agents, which reverses the usual tradeoff: an agent's extra model calls to decide each step typically cost more time and money, not less (M10).",
+      "distractors": {"a": "M8", "b": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "A workflow, because these three steps are always the same, in the same order, for every booking, so there is nothing for a model to decide and no reason to pay for that decision.",
+      "accepted": [
+        "Workflow — the steps never change from one booking to the next, so fixed code can run them more cheaply and reliably than an agent would.",
+        "A workflow, since the sequence is always look up the booking, look up the email, then send the reminder, with no branching that needs a model's judgment."
+      ],
+      "rationale": "Full credit needs both the choice (workflow) and the reason: the steps are fixed and predictable, so there is no decision worth paying a model to make. An answer of 'agent' shows the same misconceptions q3 and q4 test: that reliability (M9) or step count, rather than predictability, drives the choice."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "The first two steps run in a fixed order set by code, which is a workflow, and the final step hands the model a tool and lets it decide, on its own, how many times to search and when to stop, which is an agent; a system can combine both. Option b shows the misconception that one model-directed step makes the whole system an agent, even though the earlier steps are still fixed by code (M11). Option c shows the misconception that 'workflow' and 'agent' are all-or-nothing labels that cannot describe different parts of the same system (M12).",
+      "distractors": {"b": "M11", "c": "M12"}
+    }
+  ]
+}

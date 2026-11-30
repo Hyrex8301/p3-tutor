@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 45472,
+  "stop_reason": "end_turn",
+  "session_id": "0065974e-a5c6-4844-87dc-a8bf6dc8c264",
+  "total_cost_usd": 0.19202480000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 30315,
+    "cache_read_input_tokens": 185974,
+    "output_tokens": 3355,
+    "output_tokens_details": {
+      "thinking_tokens": 1361
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30315,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 491,
+        "cache_read_input_tokens": 47215,
+        "cache_creation_input_tokens": 1598,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1598
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 3355,
+      "cacheReadInputTokens": 185974,
+      "cacheCreationInputTokens": 30315,
+      "webSearchRequests": 0,
+      "costUSD": 0.19202480000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1361,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite — that's a common assumption, and it's worth catching now since it's load-bearing for your design.\n\nA language model call is **stateless**: each time it runs, it only sees what's in the text you hand it that time — the prompt, plus whatever's in the conversation so far in that same session. Close the session, and that's gone. The model itself doesn't write anything down anywhere. This follows straight from what you already know (learning record 0001): the model only knows what it learned in training plus what's in the text it's given right now — nothing more.\n\nSo if a student tells your assistant something on Monday, and a different student (or the same one) talks to it Thursday, the model has no access to Monday's conversation unless your *program* saved it and deliberately puts it back into the prompt on Thursday. That's not automatic — it's a feature your team has to build: something like logging each session, deciding what's worth keeping (e.g. \"finished laser-cutter training on Nov 12\"), storing it somewhere (a file, a database), and then loading the relevant bits back into context before the next call for that student.\n\nThis matters directly for your makerspace assistant: \"remembers each student's training status between visits\" is a requirement you have to design for, not a property you get for free from the model. That's exactly what's next in your mission — context and memory — and it's the right next topic.\n\nQuick check: if a student asks the assistant \"did I finish my laser cutter training?\" a week after telling it they did, what has to happen, concretely, for the assistant to answer correctly? Want a 15-minute lesson on this next?",
+  "ttft_ms": 3103,
+  "type": "result",
+  "duration_ms": 45606,
+  "uuid": "2421b73f-256d-456b-b551-566917564e4b",
+  "ttft_stream_ms": 1770,
+  "time_to_request_ms": 67,
+  "first_content_frame_ms": 1771,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

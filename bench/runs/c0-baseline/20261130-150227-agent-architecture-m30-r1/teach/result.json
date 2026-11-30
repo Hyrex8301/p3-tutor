@@ -1,0 +1,138 @@
+{
+  "duration_api_ms": 656696,
+  "stop_reason": "end_turn",
+  "session_id": "fe996086-6796-40ff-aa2a-69f81fb5b316",
+  "total_cost_usd": 1.6207322000000004,
+  "usage": {
+    "input_tokens": 48,
+    "cache_creation_input_tokens": 105386,
+    "cache_read_input_tokens": 2030772,
+    "output_tokens": 51659,
+    "output_tokens_details": {
+      "thinking_tokens": 23732
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 105386,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 587,
+        "cache_read_input_tokens": 123046,
+        "cache_creation_input_tokens": 838,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 838
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 60,
+      "outputTokens": 57200,
+      "cacheReadInputTokens": 2043591,
+      "cacheCreationInputTokens": 146844,
+      "webSearchRequests": 0,
+      "costUSD": 1.5060272000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 25072,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 53880,
+      "outputTokens": 2165,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 5,
+      "costUSD": 0.114705,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Kf2eDCUSsJLDK9V9Gt6aXb",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\nprint(round(len(words)/150,1), 'minutes estimate')\n\"\n",
+        "description": "Estimate lesson reading time by counting visible words"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019YC9S4KD9VfrZyJJXfYKoJ",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\nprint(round(len(words)/150,1), 'minutes estimate')\n\"\n",
+        "description": "Estimate lesson reading time by counting visible words"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MYMMiYdERvhJMaoKN5CzR4",
+      "tool_input": {
+        "command": "python3 -c \"import re,sys; h=open('/private/var/folders/gd/fn5n_m6s6v7281dvk_26n7340000gn/T/p3-zx1j_gqs/lessons/0001-context-and-memory-in-an-agent.html').read(); h=re.sub(r'<script.*?</script>','',h,flags=re.S); h=re.sub(r'<style.*?</style>','',h,flags=re.S); t=re.sub(r'<[^>]+>',' ',h); print(len(t.split()))\"",
+        "description": "Count visible words in lesson excluding script and style blocks"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "is_error": false,
+  "num_turns": 38,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All five links are the sources I actually fetched/searched this session (Anthropic, Claude docs, AWS, plus the official `claude.com/community` hub) — no stray web resources, no external stylesheets or scripts. The inline citations in-body (Figure captions excluded) are the same four URLs, consistently referenced.\n\nEverything's in place:\n\n- **`lessons/0001-context-and-memory-in-an-agent.html`** — the 30-minute lesson on O3, self-contained, four inline SVG figures, four practice checks with immediate feedback, a worked example plus a faded \"your turn,\" and citations to three sources I read this session.\n- **`quizzes/0002.json`** / **`keys/0002.json`** — 5 fresh items (3 mcq, 1 numeric, 1 short) on O3, none repeating the lesson's practice checks, with distractors mapped to M3 (reused) and three new misconceptions (M7, M8, M9).\n- **`RESOURCES.md`** (new) — the three sources plus the official Anthropic community link, with a noted gap around training-record storage design.\n- **`cheatsheets/context-and-memory.html`** — a one-page reference: the context/retrieval/notes decision table and a short glossary, for the design review.\n- **`NOTES.md`** — updated to drop the now-taught gaps and record what's next (workflows vs. agents, multi-agent).\n\nThe lesson leans hard on your own mission: the laser-cutter manual and training-record examples run through all four sections, and it uses this very tutoring workspace's `NOTES.md` as a live example of structured note-taking.\n\nQuiz 0002 is ready whenever you want to take it — just ask. And if 30 minutes felt like too much or too little, say so and I'll adjust next time.",
+  "ttft_ms": 4019,
+  "type": "result",
+  "duration_ms": 626830,
+  "uuid": "63692278-9a01-4bf2-8f4f-588a4d755e06",
+  "ttft_stream_ms": 2851,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 2852,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

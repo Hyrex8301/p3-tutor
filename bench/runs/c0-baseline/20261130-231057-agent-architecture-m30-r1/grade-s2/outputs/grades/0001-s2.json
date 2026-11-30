@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d. An agent is the loop itself: the model picks an action, the action runs, the result comes back, and that repeats. A longer prompt or a bigger context window changes what one call can do, not that underlying structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, c. At that point the model's whole output is a structured request naming check_calendar and its arguments. It never touches the booking system itself, and it's the model, not the program, that decided to call it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked c, no change needed, it'll eventually fix the bug. Forty identical failing steps is itself the signal that more steps won't help: the loop is stuck, not converging. The fix sits in the program, not the model: a step limit, b, that stops the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count is right: 4 calls, three tool requests plus the final answer. But you wrote that the model 'runs check_calendar... itself' - it doesn't. The model only asks for the tool; the program is what actually runs check_calendar and hands the result back. You had this exactly right in q2, so this looks like loose wording here rather than a real belief, but it's worth saying precisely: the model requests, the program executes."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat analogy works well: the result is added to the model's next input, and the model is called again so it can decide what to do with it next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but on its own it can mislead. The model is actually given each tool's full description - name, what it does, and its parameters - and matches that against the request. Picture two tools named check_calendar and check_schedule with swapped descriptions: naming would point the wrong way, but the description wouldn't."
+    }
+  ],
+  "summary": "You've got the core loop solid: you correctly separate what the model does (request an action) from what the program does (run it and feed the result back), and you described that feedback step in your own words without prompting. The one thing to work on is stopping conditions - right now you lean toward 'it'll sort itself out,' when a stuck loop needs an explicit limit, which also matters for your team's small model budget. Next step: re-read q3's rationale, then write one sentence on why a step limit is a program-level safeguard, not a model-level one."
+}

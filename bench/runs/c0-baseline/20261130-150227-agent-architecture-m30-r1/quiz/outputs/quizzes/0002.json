@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows versus agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's booking step always runs in the same order: check_calendar, then check_training_record, then book_slot, written as three fixed calls in your code. One step also calls an LLM, just to read the student's message and pull out the machine and time. Is this booking step a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because one of the steps calls a language model"},
+        {"id": "b", "text": "An agent, because it carries out three separate actions instead of one"},
+        {"id": "c", "text": "A workflow, because your code fixes the order of the three steps, and the model never chooses what happens next"},
+        {"id": "d", "text": "A workflow, because none of its steps ever call a language model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking the laser cutter always follows the same two checks, in the same order: is the student trained, and is the slot free. If a check fails, suggest the next open slot. This sequence never changes between students. Which architecture fits this step best, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because booking deserves the flexibility only a model-driven loop can give"},
+        {"id": "b", "text": "A fixed workflow, because the steps and their order are already known, so hardcoding them is cheaper and more predictable than having a model decide each one"},
+        {"id": "c", "text": "An agent, because it leaves room to discover extra steps for unusual students"},
+        {"id": "d", "text": "A fixed workflow, because a workflow is never allowed to call a language model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what is the real difference between a workflow and an agent: not how many tools or model calls it uses, but who decides what happens at each step?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "One LLM call reads a student's question and labels it 'manual lookup', 'booking check' or 'training question'. Fixed code then sends the question to one of three separate, specialised prompts based on that label alone. Does the LLM's choice of label make this system an agent?",
+      "options": [
+        {"id": "a", "text": "Yes, because the LLM is the one that picked which branch to follow"},
+        {"id": "b", "text": "Yes, because the label could be wrong, and only agents can make mistakes"},
+        {"id": "c", "text": "No, because this system never calls a language model"},
+        {"id": "d", "text": "No, because the three branches, and the point where the choice is made, are fixed by the code; the model only picks among options the code already laid out"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student says their 3D print keeps failing. Diagnosing it could mean checking the filament type, the bed temperature, past print logs and the manual, and which of these to check next depends on what the last check found. In one or two sentences, is a fixed workflow or an agent the better fit for this diagnosis step, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small and your design review panel wants predictable behaviour. For the booking step, whose steps rarely change, which is the stronger reason to prefer a fixed workflow over an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow calls the model a fixed, known number of times each run, while an agent's open-ended loop can call it more times in less predictable ways and risks compounding errors"},
+        {"id": "b", "text": "A workflow always pairs with a smaller, cheaper model than an agent is allowed to use"},
+        {"id": "c", "text": "An agent cannot call tools, so it cannot check a calendar or book a slot"},
+        {"id": "d", "text": "A workflow cannot be tested before it is deployed, unlike an agent"}
+      ]
+    }
+  ]
+}

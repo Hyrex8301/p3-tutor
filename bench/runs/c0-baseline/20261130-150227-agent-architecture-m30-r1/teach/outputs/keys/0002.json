@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each new call's input is the whole conversation so far, resent in full, so a longer back-and-forth means more tokens, and more cost, on every later call. Nothing is cached or dropped for free (a, b), and the rise starts immediately with the conversation's growth, not only once the window is full (d).",
+      "distractors": {"a": "M7", "b": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Every call's input is the full history so far: the system prompt, the original question, and the result of every tool call made before it, including both from this run. Nothing is dropped between calls (a) or lost by starting fresh (d), and the program resends the full history itself rather than the model keeping its own running summary (c).",
+      "distractors": {"a": "M7", "c": "M9", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A new session starts from the same empty baseline every time, so continuity across sessions only happens when something from the earlier session was deliberately saved and deliberately read back. Sessions do not share one automatic memory (a), the full transcript is not replayed (b), and nothing about writing style carries training status (d).",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": 194000,
+      "tolerance": 2000,
+      "rationale": "200,000 total minus 5,000 for the system prompt and tools minus 1,000 for the conversation so far leaves 194,000 tokens for the rest of this call. The context window is one shared budget, so every part drawn on so far has to be subtracted from the same total."
+    },
+    {
+      "id": "q5",
+      "answer": "No, it does not know the answer from last month; retrieval runs fresh each time it's needed, and since no note was saved, nothing from that earlier search was kept, so the assistant searches the manual again now.",
+      "accepted": [
+        "No. Without a saved note, last month's retrieval left nothing behind, so the assistant retrieves the same passage from the manual again, from scratch.",
+        "It doesn't remember; it just searches the manual again, the same way it did last month, because retrieval isn't stored unless something separately writes a note."
+      ],
+      "rationale": "Full credit needs both parts: that the assistant does not already know it, and that this is because retrieval is run fresh each time rather than kept, with a saved note being the only thing that would change that. Saying it already knows, or that it has permanently learned the rule, shows M8, the belief that one retrieval is remembered on its own."
+    }
+  ]
+}

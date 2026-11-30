@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session starts with a fresh context window; the model carries nothing over from an earlier session on its own. Only a fact that was deliberately written to storage and deliberately read back in would survive the gap, and nothing did here. Option a misreads the problem as one of size rather than persistence; option c invents a training reset that never happened; option d assumes a bigger window gives memory it doesn't automatically have.",
+      "distractors": {"c": "M3", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Storing the manuals and fetching only the matching section keeps each question's context close to the size of one relevant section, no matter how many manuals exist. Pasting all six in (a) or summarizing them into the system prompt (d) both pay a cost on every single question regardless of which machine it's about, and a bigger context window (c) raises the ceiling without reducing what actually gets sent and paid for.",
+      "distractors": {"a": "M7", "c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Within one session, each step's tool result is added to everything already in context, and the whole growing history is resent on the next call; nothing is dropped or summarized automatically mid-session. Option a and b wrongly assume earlier results vanish; option d invents an automatic summarization step that only happens under compaction, and only once a session nears its token limit, not after every tool call."
+    },
+    {
+      "id": "q4",
+      "answer": "Nothing in today's session calls a lookup tool (such as check_training_record) to read the saved record back into context, so the model never sees the fact that was written last month.",
+      "accepted": [
+        "The read-back step is missing: no tool call loads the saved training record into this session's context.",
+        "The record was written but never fetched back into context this session, so the model has no way to know about it."
+      ],
+      "rationale": "Writing the record was only half the job; a saved fact only affects the model's answer if some step in the current session explicitly loads it into context. An answer that blames the context window's size, the passage of time, or claims record_training must be called again shows the misconception that a saved note is automatically available later, without a read-back step (M8)."
+    },
+    {
+      "id": "q5",
+      "answer": "Because every question pays for the full manual's tokens even when only one paragraph is relevant, so the cost is paid again and again on every call, while a search tool sends only the relevant section each time.",
+      "accepted": [
+        "The whole manual counts toward tokens on every single call, so the cost multiplies across every question, whereas retrieval only sends the one relevant part each time.",
+        "Pasting the whole manual repeats the full token cost on every question; fetching just the matching section pays only for what's actually needed."
+      ],
+      "rationale": "The context window is rebuilt on every call, so a manual pasted into the prompt is paid for again on every single question, not once. An answer that says a bigger context window removes this cost, or that there is no real cost difference since the manual 'fits', shows the misconception that a window large enough to hold something removes any downside to putting it there (M7)."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    .kicker { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+    dfn { font-weight: 600; font-style: normal; }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 0.75rem; }
+    dd { margin: 0.1rem 0 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1rem; font-family: var(--sans); }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    .box { border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .box .label { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.35rem; color: var(--accent); }
+    .test { border: 1px solid var(--rule); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; goes with <a href="../lessons/0001-context-and-memory-in-an-agent.html">Lesson 1, Context and memory in an agent</a></div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt><dfn>Context window</dfn></dt>
+    <dd>All the text a model is given on one call: system prompt, tool definitions, the conversation so far, and the newest message &mdash; measured in tokens.</dd>
+    <dt><dfn>Token</dfn></dt>
+    <dd>The small chunk of text a model reads, writes, and is billed in; roughly a few characters each.</dd>
+    <dt><dfn>Context rot</dfn></dt>
+    <dd>Accuracy and recall degrading as the context window fills, even though every earlier token is technically still there.</dd>
+    <dt><dfn>Session</dfn></dt>
+    <dd>One continuous run of the agent loop. Its context window only grows during the run and is discarded entirely when it ends.</dd>
+    <dt><dfn>Memory</dfn></dt>
+    <dd>A small fact the program deliberately writes outside the context window, to read back in a later step or session.</dd>
+    <dt><dfn>Retrieval</dfn></dt>
+    <dd>Searching a large, mostly static reference kept outside the context window and pulling in only the relevant piece, on demand.</dd>
+  </dl>
+
+  <h2>Where does a fact belong?</h2>
+  <table>
+    <thead>
+      <tr><th>If the fact is&hellip;</th><th>It's a&hellip;</th><th>Example in a makerspace assistant</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Current, changes constantly, true only right now</td><td>Live tool call</td><td><code>check_calendar</code>, a sensor reading</td></tr>
+      <tr><td>Part of a large, mostly static reference</td><td>Retrieval</td><td><code>search_manuals(machine, query)</code></td></tr>
+      <tr><td>Small, specific, must outlive this session</td><td>Memory</td><td><code>check_training_record(student, machine)</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box test">
+    <span class="label">The three-question test</span>
+    <p>For any new fact your assistant needs, ask: is it <strong>current state that changes constantly</strong> (fetch it live, every time), a <strong>large reference that's the same for everyone</strong> (search it with retrieval instead of pasting it in whole), or a <strong>small fact tied to one person or task that nothing else will reproduce</strong> (save it as memory, and load it back deliberately)?</p>
+  </div>
+
+  <div class="box" style="background: var(--warn-soft); border-left: 4px solid var(--warn);">
+    <span class="label" style="color: var(--warn);">Don't assume</span>
+    <p>Nothing crosses a session boundary on its own &mdash; not a fact about a student, not a prior decision, not a half-finished task. If it needs to survive, your program has to save it and load it back; that's engineering work, not a model feature.</p>
+  </div>
+
+  <footer>
+    Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a> &middot; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Platform Docs, "Context windows"</a> &middot; <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude Platform Docs, "Memory tool"</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -9,26 +9,27 @@ The question under each heading is there to get you started; delete it when you 
 
 ## How I like things explained
 
-<!-- Big picture first, or a concrete example first? Analogies, diagrams, math, code, stories? -->
-Start with a concrete example, then give the general idea.
-Define each new term the first time it appears.
+Start with the big picture of what I am learning, and then give concrete, specific examples.
+It helps to relate the topic to something everyone understands, so give analogies.
+Define each new term until I understand the idea.
 
 ## Examples I relate to
 
-<!-- Your major, your hobbies, your job, sports, games, cooking: whatever makes an example click for you. -->
-Everyday situations, and simple engineering examples.
+I relate to video games, climbing, tennis, the outdoors, computer science, Catan and more.
 
 ## How long and how dense
 
-<!-- Short and dense, or roomy with more worked examples? Bullet points or paragraphs? -->
-Short paragraphs in plain language, one idea at a time, with a worked example for anything new.
+I like it to be more roomy, with lots of examples.
+I'd rather read something once and understand it than have to ask questions after reading a dense paragraph.
+One idea at a time, with lots of examples.
 
 ## How I like feedback
 
-<!-- Blunt or gentle? Just the fix, or the reasoning too? How much praise? -->
-Tell me plainly what was right and what was wrong, why, and what to do next.
+If I am studying, quiz me after I learn a topic until I get it right a couple of times in a row.
+Tell me what was right and what was wrong.
+Be strict.
+No sugarcoating.
 
 ## How I like to be talked to
 
-<!-- Casual or formal? Questions back to make me think, or straight answers? -->
-Friendly and direct, without filler or flattery.
+I like casual talk, but no filler.

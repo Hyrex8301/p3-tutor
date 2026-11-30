@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0 1.5rem; font-family: var(--sans); }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .flow { font-family: var(--sans); font-size: 0.95rem; border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .flow ol { padding-left: 1.3rem; margin: 0.5rem 0 0; }
+    .flow li { margin-bottom: 0.4rem; }
+    dl { font-family: var(--sans); font-size: 0.92rem; }
+    dt { font-weight: 700; margin-top: 0.75rem; }
+    dd { margin: 0.15rem 0 0; color: var(--muted); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from lesson 0001-context-and-memory-in-an-agent</div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>Three places information can come from</h2>
+  <table>
+    <tr><th>Channel</th><th>What it is</th><th>Lives where</th><th>Freshness</th></tr>
+    <tr><td><strong>Context window</strong></td><td>Everything handed to the model this call: system prompt, tool definitions, conversation so far, room for the answer.</td><td>Inside this one call; resent in full on every call of the run.</td><td>Only ever grows during a run; gone entirely once the session ends.</td></tr>
+    <tr><td><strong>Retrieval</strong></td><td>A search step that finds the one or two relevant chunks of a large, mostly-fixed document (a manual).</td><td>Outside the window: a document store, searched on demand.</td><td>Re-run fresh every time it's needed; nothing kept from the last run.</td></tr>
+    <tr><td><strong>Notes / memory</strong></td><td>A fact the program deliberately wrote down, to be read back in a later session (a training record, a to-do list).</td><td>Outside the window: a file or small database the program writes to and reads from.</td><td>Persists until something updates or deletes it; the point is that it survives a session ending.</td></tr>
+  </table>
+
+  <h2>Deciding which one to use</h2>
+  <div class="flow">
+    <ol>
+      <li>Is it only needed for this one conversation turn? &rarr; put it straight in <strong>context</strong>.</li>
+      <li>Is it a fact written somewhere big and mostly fixed (a manual, a policy)? &rarr; <strong>retrieve</strong> it, don't store it again.</li>
+      <li>Does it need to be true in a conversation that hasn't happened yet (training status, a booking)? &rarr; write it as a <strong>note</strong>, and read that note back at the start of the session that needs it.</li>
+    </ol>
+  </div>
+
+  <h2>Glossary</h2>
+  <dl>
+    <dt>token</dt><dd>A short word or word-piece; the unit the model reads, writes, and is billed in. ~1,000 tokens &approx; 750 English words.</dd>
+    <dt>context window</dt><dd>Everything the model is given for one call, including its own output budget, measured in tokens.</dd>
+    <dt>context rot</dt><dd>Accuracy and recall get worse as token count grows; a bigger window is not automatically a better one.</dd>
+    <dt>compaction</dt><dd>Summarizing a long run's history so far and restarting from the summary, to stop the context window from growing forever.</dd>
+    <dt>structured note-taking / agentic memory</dt><dd>Writing a note outside the context window on purpose, so a later call or session can read it back in.</dd>
+    <dt>retrieval / RAG</dt><dd>Searching a prepared store of document chunks for the ones relevant to the current question, and handing only those to the model.</dd>
+    <dt>just in time / progressive disclosure</dt><dd>Keeping lightweight references (file names, headings) in context and loading the full content only when it's actually needed.</dd>
+  </dl>
+
+  <footer>
+    From <code>lessons/0001-context-and-memory-in-an-agent.html</code>. Sources: Anthropic, "Effective context engineering for AI agents"; Claude Platform Docs, "Context windows"; AWS, "What is Retrieval-Augmented Generation (RAG)?" — full links in <code>RESOURCES.md</code>.
+  </footer>
+</main>
+</body>
+</html>

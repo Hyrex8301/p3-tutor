@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 52825,
+  "stop_reason": "end_turn",
+  "session_id": "9ad7db98-8751-4087-8ea1-6dca04c9e373",
+  "total_cost_usd": 0.19256799999999996,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30924,
+    "cache_read_input_tokens": 142280,
+    "output_tokens": 4040,
+    "output_tokens_details": {
+      "thinking_tokens": 2018
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30924,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 497,
+        "cache_read_input_tokens": 46977,
+        "cache_creation_input_tokens": 2445,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2445
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 4040,
+      "cacheReadInputTokens": 142280,
+      "cacheCreationInputTokens": 30924,
+      "webSearchRequests": 0,
+      "costUSD": 0.19256799999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 2018,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That premise isn't right, so let's fix it before picking a number: more agents does *not* always give better results. Each extra agent is an extra model call, which costs more of your sponsor's budget and adds latency, and it's another handoff where information can get garbled — like a longer game of telephone.\n\nTake your assistant's actual jobs: answer from the manuals, check the booking calendar, book equipment. One agent with three well-described tools can already do that whole loop itself — ask a question, get a tool result back, decide the next step, repeat. That's often *better* than splitting, because one agent keeps the full context of the conversation without anything getting lost between agents.\n\nSplitting earns its cost when subtasks are genuinely independent and can run at the same time, or when cramming everything into one agent's instructions and tools would make it confused about which tool to use when. For your three jobs, I'd guess at most two or three agents would ever be justified — say, one that digs through manuals and one that handles calendar and booking — not five, and definitely not ten. Ten agents on a small budget, for three jobs, would mostly buy you cost and coordination bugs, not quality.\n\nWe haven't done a full lesson on single-agent-versus-multi-agent design yet — it's a strong candidate for after context and memory, since it's one of your mission's success criteria. Want it next, or keep going with context and memory first?\n\nOne to check your footing now: of your three jobs (manual Q&A, calendar check, booking), which one, if any, looks independent enough that it might deserve its own agent — and why that one?",
+  "ttft_ms": 4022,
+  "type": "result",
+  "duration_ms": 52959,
+  "uuid": "c35a454e-89cd-4a3c-9d1a-4e53e4665066",
+  "ttft_stream_ms": 1271,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 1272,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

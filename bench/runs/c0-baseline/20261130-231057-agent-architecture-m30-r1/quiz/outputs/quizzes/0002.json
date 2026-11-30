@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who decides the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your teammate says, \"Our assistant calls check_calendar and search_manuals, so it's an agent.\" What is the real test for whether a system is a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "Whether the system calls more than one tool while it runs"},
+        {"id": "b", "text": "Whether a language model is involved at any point in the task"},
+        {"id": "c", "text": "Whether the program's code decides the next step, or the model decides it"},
+        {"id": "d", "text": "Whether the whole task finishes in one pass, or takes several steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your booking feature runs three checks in the same order every time: is the student trained, is the slot free, then call book_slot if both are true. The model is only ever asked to turn that result into a sentence for the student; it never decides which check runs next. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the fixed order of checks decides what happens, not the model"},
+        {"id": "b", "text": "An agent, because a language model is used somewhere in the process"},
+        {"id": "c", "text": "An agent, because the task takes more than one step to finish"},
+        {"id": "d", "text": "A workflow, because a workflow can never call a language model at all"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your manual-lookup feature doesn't know in advance how many searches it will need, or which section to check next; that depends on what the first search turns up. In one or two sentences, say whether this should be built as a workflow or an agent, and the one reason that drives your choice."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is tight. For a request type where you can already write out every branch the assistant will ever need (check training record, check calendar, then one of three fixed responses), what is the strongest reason to build it as a workflow instead of an agent?",
+      "options": [
+        {"id": "a", "text": "Workflows are always more accurate than agents, on every kind of task you might build"},
+        {"id": "b", "text": "Since the whole decision tree is already known, a workflow reaches the same result while calling the model only where needed, so it costs less and behaves more predictably"},
+        {"id": "c", "text": "Agents are unable to call tools such as check_calendar, unlike workflows"},
+        {"id": "d", "text": "Any feature that checks a calendar must always be built as a fixed workflow"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A classmate argues the whole makerspace assistant should be built as one big agent, since agents are more capable than workflows. In one or two sentences, what is the flaw in that argument?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate writes a loop: each time, the model sees the conversation so far and three tools (check_calendar, search_manuals, check_training_record), and the model itself picks which one to run next, or says it's done; the loop just carries out whichever request the model makes. Is this a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow, because there are only three tools for it to choose from"},
+        {"id": "b", "text": "An agent, because the model decides which action to take next, not the code"},
+        {"id": "c", "text": "A workflow, because the same loop code runs every single time"},
+        {"id": "d", "text": "Neither, because both workflows and agents require the model to write its own code"}
+      ]
+    }
+  ]
+}

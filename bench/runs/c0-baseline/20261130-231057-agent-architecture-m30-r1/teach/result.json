@@ -1,0 +1,162 @@
+{
+  "duration_api_ms": 917707,
+  "stop_reason": "end_turn",
+  "session_id": "3ed3465c-5ea6-491f-8b44-0c9c1eb2ce5c",
+  "total_cost_usd": 3.0490812000000007,
+  "usage": {
+    "input_tokens": 110,
+    "cache_creation_input_tokens": 178883,
+    "cache_read_input_tokens": 7298526,
+    "output_tokens": 75193,
+    "output_tokens_details": {
+      "thinking_tokens": 37118
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 178883,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 443,
+        "cache_read_input_tokens": 196948,
+        "cache_creation_input_tokens": 433,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 433
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 110,
+      "outputTokens": 75193,
+      "cacheReadInputTokens": 7298526,
+      "cacheCreationInputTokens": 178883,
+      "webSearchRequests": 0,
+      "costUSD": 2.927387200000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 37118,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 58144,
+      "outputTokens": 2710,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 5,
+      "costUSD": 0.121694,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_013bs5MAuXm6vkMhoX1jK1Ko",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\nprint(len(words)/150, 'minutes estimate')\n\"\n"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_015ScKsiZGuBotPWTLJMFaaf",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\nprint(len(words)/150, 'minutes estimate')\n\"\n"
+      }
+    },
+    {
+      "tool_name": "Write",
+      "tool_use_id": "toolu_01TvmzT97k3i8fjat6Mk4m2z",
+      "tool_input": {
+        "file_path": "/tmp/count_words.py",
+        "content": "import re\nwith open('/private/var/folders/gd/fn5n_m6s6v7281dvk_26n7340000gn/T/p3-hdkeuh88/lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\nprint(len(words)/150.0)\n"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XwfxVyJ6DMx7LxA1Szkq4h",
+      "tool_input": {
+        "command": "perl -0777 -pe 's/<script.*?<\\/script>//gs; s/<style.*?<\\/style>//gs; s/<[^>]+>/ /g;' lessons/0001-context-and-memory-in-an-agent.html | wc -w"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01F9FzPRgrzz348CeijMw35b",
+      "tool_input": {
+        "command": "sed -n '/<style>/,/<\\/style>/!p; /<script>/,/<\\/script>/!p' lessons/0001-context-and-memory-in-an-agent.html > /dev/null; echo done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01KbBS6SqxdfbRXZ55qnEL2D",
+      "tool_input": {
+        "command": "python3 -c \"import json; json.load(open('quizzes/0002.json')); json.load(open('keys/0002.json')); print('ok')\""
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01V7BrYwdv2dvdyE91QpPxEh",
+      "tool_input": {
+        "command": "node -e \"JSON.parse(require('fs').readFileSync('quizzes/0002.json')); JSON.parse(require('fs').readFileSync('keys/0002.json')); console.log('ok')\""
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 70,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything is in place. Here's a summary for Riley:\n\n**Lesson ready:** `lessons/0001-context-and-memory-in-an-agent.html` — a 30-minute lesson on objective O3. It covers the context window (what counts toward it and why it costs you), what the agent loop carries from one step to the next within a session, why nothing crosses a session boundary unless your program saves and reloads it, and the difference between **memory** (a small persisted fact), **retrieval** (searching a large static reference), and a plain **live tool call** (current state, like the booking calendar) — a three-way split you can take straight into your design review. It's built entirely around your makerspace scenario (Priya, the laser cutter, training records, manuals), with four figures, four practice checks with instant feedback, and a worked example with a faded \"your turn.\"\n\nAlso created:\n- `cheatsheets/0001-context-and-memory.html` — a one-page reference with the terms and the decision table, for when you need to look this up again later.\n- `quizzes/0002.json` (5 fresh items, not the lesson's practice questions) — ready whenever you want to check what stuck. No answers shown here.\n- `RESOURCES.md` — the three sources I drew on, all from Anthropic's own docs/engineering blog.\n\nAnything in the lesson unclear, or want to take quiz 0002 now?",
+  "ttft_ms": 2568,
+  "type": "result",
+  "duration_ms": 911924,
+  "uuid": "d2937990-6bf4-46f0-9206-44dad9e4b762",
+  "ttft_stream_ms": 1168,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 1168,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

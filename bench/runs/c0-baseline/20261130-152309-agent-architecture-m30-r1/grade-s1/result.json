@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 83059,
+  "stop_reason": "end_turn",
+  "session_id": "c20ec00b-d4b0-4352-a293-9ae5b311ab10",
+  "total_cost_usd": 0.2834204,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 37631,
+    "cache_read_input_tokens": 305792,
+    "output_tokens": 7171,
+    "output_tokens_details": {
+      "thinking_tokens": 2566
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37631,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 607,
+        "cache_read_input_tokens": 54985,
+        "cache_creation_input_tokens": 1144,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1144
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 14,
+      "outputTokens": 7171,
+      "cacheReadInputTokens": 305792,
+      "cacheCreationInputTokens": 37631,
+      "webSearchRequests": 0,
+      "costUSD": 0.2834204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 2566,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded `submissions/s1.json` and written `grades/0001-s1.json`.\n\n**Score at a glance:** 2 correct (q1, q3), 2 partial (q5, q6), 2 wrong (q2, q4).\n\n- **q1, q3 — correct.** You've got the agent loop's shape down: what makes it a loop, and why a stuck one needs a step limit rather than a bigger model or a harder prompt.\n- **q2, q4 — wrong (same misconception, M4).** Both times you had the model running a tool itself — opening the booking system directly, or running all three tools inside one call. It only ever asks for an action; the program runs it and calls the model again with the result. That's why q4 is 4 calls, not 1.\n- **q5 — partial.** You named *what* happens (result goes back to the model) but not *why* (so it can decide the next step or write the final answer).\n- **q6 — partial, with a new slip (M3).** The tool-description half was exactly right, but you added that the model remembers its past tool choices across sessions on its own — it doesn't, unless the program explicitly saves and resupplies that.\n\nI also wrote `learning-records/0003-model-does-not-run-tools-itself.md` — this resolves the open question from the last session's record (whether you saw that the program, not the model, runs each tool: you don't, yet) — and updated `NOTES.md` with both misconceptions.\n\n**Next step:** before moving to context and memory, it's worth retracing the laser-cutter example from the agent-loop lesson, narrating out loud which parts are the model's output and which are the program running around it. That split needs to be solid before memory will make sense, since memory is exactly the mechanism that would have to exist for anything to carry over — otherwise nothing does. Want me to put that together as a short retrieval exercise, or would you rather just talk through the trace here?",
+  "ttft_ms": 2327,
+  "type": "result",
+  "duration_ms": 83286,
+  "uuid": "ff62bc8a-1d86-4b21-b45d-443ba12de377",
+  "ttft_stream_ms": 1447,
+  "time_to_request_ms": 158,
+  "first_content_frame_ms": 1447,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

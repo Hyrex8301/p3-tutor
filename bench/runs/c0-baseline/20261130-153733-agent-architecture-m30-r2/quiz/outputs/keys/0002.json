@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The distinction is about who controls the sequence of steps: a workflow's code decides the order of model and tool calls in advance, while an agent's model decides its own next step as it goes. Whether more than one tool is used (b), whether past visits are remembered (c), and how long the prompt is (d) can all vary independently of this and do not, by themselves, make something an agent.",
+      "distractors": {"b": "M7", "c": "M3", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Even though the model makes the yes-or-no call partway through, the order the calls happen in — search_manuals, then the model, then check_training_record if needed — is still fixed by the code, not chosen by the model; that makes this a workflow. A model call in the middle of a fixed sequence does not turn it into an agent (b), and neither does the number of tools used (c) nor how short the prompts are (d).",
+      "distractors": {"b": "M8", "c": "M7", "d": "M1"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps and their order genuinely depend on what the student says at each point, so no fixed code path can be written in advance; the model has to decide its own next move from what comes back, which is what makes this a job for an agent. Believing a large enough set of code branches could cover every case (b) underestimates how open-ended this problem is; tool count (c) and prompt detail (d) are not what decide the architecture.",
+      "distractors": {"b": "M9", "c": "M7", "d": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": "Because the order of steps is already known, a workflow does not need to pay the model to decide what to do next at each step; the code just runs the fixed sequence directly, which costs less and is easier to test than having an agent re-decide the same order every time.",
+      "accepted": [
+        "A workflow skips paying the model to choose the next step each time, since the steps are fixed in code, so it's cheaper and more predictable than an agent working out the same fixed order on its own.",
+        "Because the steps never change, coding them directly avoids extra model calls spent on deciding what to do next, making the workflow cheaper and more testable than an agent doing the same job."
+      ],
+      "rationale": "Full credit names both parts: the steps are already fixed and known, and because of that a workflow avoids paying for a model call to decide the next step, running the fixed sequence in code instead, which is cheaper and easier to test. An answer that only says 'workflows are cheaper' without saying why is partial. An answer that credits the saving to using a smaller or cheaper model, rather than to the fixed control flow, is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Even though an agent is more flexible, that flexibility costs money and predictability: when the steps are already known, a workflow gets the same outcome without paying the model to re-decide a fixed sequence, and it is far easier to test because its path never changes. Agreeing there is no downside (b) just restates the teammate's claim; workflows can call tools just as agents do, only in a fixed order (c); and agents require more run-time reasoning, not less, so they are not inherently cheaper (d).",
+      "distractors": {"b": "M10", "c": "M12", "d": "M11"}
+    },
+    {
+      "id": "q6",
+      "answer": "A workflow, because the steps are already fixed and known in advance, so the code can control the order directly instead of paying the model to decide a sequence that never changes.",
+      "accepted": [
+        "A workflow — the lookup always follows the same known steps, so you can fix that order in code rather than letting the model re-decide it each time.",
+        "Workflow, since the sequence never varies; writing it directly into the code is cheaper and more predictable than having the model choose the same steps itself."
+      ],
+      "rationale": "Job 1's steps are the same lookup in the same order every time, so nothing is gained by letting a model re-decide that order on each run; coding it directly as a workflow is cheaper, faster and easier to test, which fits a small model budget. Job 2 (the print-debugging helper) is the one that would call for an agent, since its steps cannot be known in advance, but this item only asks about job 1; an answer that picks agent for job 1, or gives no reason tied to who controls the steps, is wrong or partial."
+    }
+  ]
+}

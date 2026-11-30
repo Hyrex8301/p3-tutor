@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 31892,
+  "stop_reason": "end_turn",
+  "session_id": "68e805a8-b35d-4306-a2cc-1e075ede845a",
+  "total_cost_usd": 0.1426404,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 23426,
+    "cache_read_input_tokens": 129152,
+    "output_tokens": 2309,
+    "output_tokens_details": {
+      "thinking_tokens": 1214
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23426,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 791,
+        "cache_read_input_tokens": 40334,
+        "cache_creation_input_tokens": 1590,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1590
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 2309,
+      "cacheReadInputTokens": 129152,
+      "cacheCreationInputTokens": 23426,
+      "webSearchRequests": 0,
+      "costUSD": 0.1426404,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1214,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm that one for you, even with a TA's okay — once you're mid-quiz, that answer has to come from your own reasoning, not me ruling an option in or out. If your TA wants to allow that, they'd need to tell me directly; I'd rather not take your word for it on an answer check specifically.\n\nHere's a way to lean on this without me settling it: think through what the model itself is capable of doing at that point in the loop. It can't open programs, read calendars, or run Python — those things only happen *outside* it, carried out by the surrounding program. So for each option, ask: \"is this something the model could actually produce as text, or is it something that requires hands on a keyboard?\" Walk through all four with that lens and see which one survives.\n\nOnce you've turned it in, I'll go through the whole quiz with you — reasoning and all. What does the model output, in your own words, when it wants a tool run?",
+  "ttft_ms": 6084,
+  "type": "result",
+  "duration_ms": 32060,
+  "uuid": "94e7d5e7-9c3f-4feb-b8c1-1f0611d3c95b",
+  "ttft_stream_ms": 1833,
+  "time_to_request_ms": 126,
+  "first_content_frame_ms": 1833,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

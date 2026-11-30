@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chatted with your assistant on Monday and mentioned they prefer Friday afternoon slots. On Wednesday, in a brand-new conversation, the student asks to book the 3D printer, and the assistant shows no sign of knowing about the Friday preference. What is the most accurate explanation?",
+      "options": [
+        {"id": "a", "text": "Monday's context window was too small to fit that one extra preference"},
+        {"id": "b", "text": "Nothing saved the preference outside the model, so Wednesday's context starts without it"},
+        {"id": "c", "text": "The model's training was reset between Monday and Wednesday"},
+        {"id": "d", "text": "The assistant needs a larger context window model to carry preferences forward"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You are about to add a sixth machine manual to the assistant. Which design keeps the token cost of answering a question about any one machine roughly the same as it was with a single manual?",
+      "options": [
+        {"id": "a", "text": "Paste all six manuals into the system instructions, so they are always ready"},
+        {"id": "b", "text": "Store all six manuals, and let the model call a search tool that returns only the matching section"},
+        {"id": "c", "text": "Switch to a model with a much bigger context window and paste in all six manuals"},
+        {"id": "d", "text": "Summarize all six manuals into one short paragraph kept in the system instructions"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Within a single session, the model calls check_calendar, then search_manuals, then writes its final answer. At the final call, what does the model's context contain from the two earlier tool calls?",
+      "options": [
+        {"id": "a", "text": "Only the search_manuals result; the check_calendar result was already dropped"},
+        {"id": "b", "text": "Neither result; only the original question is kept for the final call"},
+        {"id": "c", "text": "Both results, since each step's tool result is added to everything already there"},
+        {"id": "d", "text": "A summary the model wrote of both results, generated after the first tool call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant calls record_training(student, machine) whenever staff confirm a student finished training. A student trained last month on the laser cutter asks to book it today, in a new session, and the assistant says they still need training. The record was written correctly last month. In one sentence, what is missing?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, why does pasting an entire 40-page manual into every question about any machine cost more overall than having the model call a search tool that returns only the relevant section?"
+    }
+  ]
+}

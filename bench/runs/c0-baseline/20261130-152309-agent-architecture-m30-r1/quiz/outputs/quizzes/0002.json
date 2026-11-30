@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one or two sentences: what is the one thing that decides whether a system counts as a workflow or an agent — not what tools it has, not how many steps it takes, but what is actually different in how it runs?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Both teams handle the same request, \"Book the 3-D printer for Friday at 2pm.\" Team A's code always runs check_training, then check_calendar, then book_slot, in that order, calling the model only to pull the machine, date and time out of the sentence. Team B gives the model those same three tools and lets the model choose which to call, in what order, deciding for itself when the booking is done. Which team built the workflow, and which the agent?",
+      "options": [
+        {"id": "a", "text": "Team A built an agent, since its code still calls the model once to read the sentence; Team B built a workflow, since it has one clear goal."},
+        {"id": "b", "text": "Team A built a workflow, since its code fixes the order of the three steps; Team B built an agent, since the model decides that order itself."},
+        {"id": "c", "text": "Both built agents, since both systems call a language model while handling the request."},
+        {"id": "d", "text": "Neither built either one: both systems are just three tool calls wrapped around a booking request."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "This booking flow runs the same three steps for every request, and your sponsor's model budget is small. Why does this favor building it as a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "The three steps are already known and never change, so paying the model to decide a path that never changes adds cost for no benefit."},
+        {"id": "b", "text": "A workflow is the only kind of system that is allowed to call more than one tool in a request."},
+        {"id": "c", "text": "An agent would be less sure of itself than a workflow, and so would refuse more bookings."},
+        {"id": "d", "text": "A workflow should be used whenever the word \"book\" appears in the request, however many steps it takes."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"My print failed halfway through and the filament looks melted near the nozzle — what do I do?\" A good answer might need the manual's troubleshooting page, a follow-up question, the machine's maintenance log, or some mix of these, in no fixed order. Why is a workflow a poor fit here, compared with an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow cannot call the manual-search tool at all; only an agent is allowed to."},
+        {"id": "b", "text": "A workflow always takes longer to finish than an agent does, step for step."},
+        {"id": "c", "text": "The steps this request needs depend on what the student says and what earlier checks find, so the path can't be fixed in advance."},
+        {"id": "d", "text": "This request is harder than a booking request, and only agents may handle hard requests."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The assistant must send every student a reminder email 24 hours before their booked slot: look up the booking, look up the student's email, then send the reminder. In one or two sentences, should this be a workflow or an agent, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's design runs check_training and check_calendar in a fixed order, then hands the request to a final step where the model gets the manual-search tool and decides on its own how many times to search, and when to stop, before writing its reply. Is the overall system a workflow, an agent, or a mix of both?",
+      "options": [
+        {"id": "a", "text": "A pure workflow throughout, since the first two steps run in a fixed order."},
+        {"id": "b", "text": "A pure agent throughout, since a model directs part of the process."},
+        {"id": "c", "text": "Neither label applies, since a system must be built the same way in every one of its steps to be called a workflow or an agent."},
+        {"id": "d", "text": "A mix: a fixed sequence that hands off to an agent for the one step whose number of searches can't be known in advance."}
+      ]
+    }
+  ]
+}

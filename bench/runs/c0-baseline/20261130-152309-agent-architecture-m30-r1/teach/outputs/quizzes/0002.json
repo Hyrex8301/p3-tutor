@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks your assistant, 'What's the spindle speed limit for the CNC router?' The model requests search_manuals('CNC router spindle speed'), and the program returns the two paragraphs that mention spindle speed from the 60-page CNC manual. What happened to the other 58 pages of that manual, as far as this call's context is concerned?",
+      "options": [
+        {"id": "a", "text": "They were summarized by the model before it decided which paragraphs to return."},
+        {"id": "b", "text": "They were included in this call's context, with instructions to the model to ignore them."},
+        {"id": "c", "text": "They never entered this call's context; only the matching paragraphs were added."},
+        {"id": "d", "text": "They were loaded for the search step, then removed before the model wrote its answer."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run, call 1's input (system prompt plus the student's question) totals 300 tokens. The model requests one tool, which returns a 150-token result. Call 2 resends everything from call 1 as input, plus that tool result, before the model writes anything new. How many input tokens does call 2 have, not counting whatever the model writes in its response?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student spoke with your assistant yesterday, and the conversation ended with the assistant giving a correct answer. Today, a new session starts with just the system prompt and the student's first message, nothing from yesterday. In one sentence, why is yesterday's conversation not there, even though it ended correctly?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team wants to keep a short, evolving profile for each returning student — what they're building, which machines they've used, open questions — updated after each conversation and loaded at the start of the next one. Which best describes this kind of memory?",
+      "options": [
+        {"id": "a", "text": "Retrieval of a fact from an existing system of record, the same as checking a training database."},
+        {"id": "b", "text": "A context window large enough to hold the student's entire conversation history indefinitely."},
+        {"id": "c", "text": "Notes: a summary the assistant writes about itself, saved outside the context window and loaded back in later."},
+        {"id": "d", "text": "Something that happens automatically once the assistant has spoken with the same student more than once."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your sponsor suggests pasting the entire 60-page CNC router manual into every question about that machine, reasoning that 'more information in context can only help the model answer better.' In one or two sentences, explain why that reasoning doesn't hold up."
+    }
+  ]
+}

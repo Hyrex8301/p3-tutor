@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "This booking step is a workflow: your code fixes the order of check_calendar, check_training_record and book_slot in advance, and the model is never asked to choose what runs next or in what order, even though one step uses an LLM to pull the machine and time out of the student's message. Calling a model (a) or running several steps (b) does not by itself make something an agent; what matters is who decides the sequence. A workflow is also free to call a language model at one of its fixed steps, so (d) is wrong too.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "When the steps and their order are already known and don't change between students, hardcoding them is cheaper, more predictable, and avoids the compounding errors an open-ended loop can introduce. Flexibility is not free: an agent trades latency and cost for the ability to handle cases you cannot predict in advance, which this two-check booking step does not need (a, c). A workflow is also free to call a language model at any of its fixed steps (d); using an LLM somewhere does not turn a workflow into an agent.",
+      "distractors": {"a": "M8", "c": "M8", "d": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "A workflow's steps and their order are fixed by the code in advance; an agent's model decides, at each step, what to do next based on what has happened so far.",
+      "accepted": [
+        "The difference is who owns the control flow: a workflow follows a predefined code path, while an agent has the model dynamically decide its own next step.",
+        "In a workflow the code decides the sequence ahead of time; in an agent the model itself chooses each step as it goes."
+      ],
+      "rationale": "Full credit names who decides the next step: the code, set in advance, for a workflow, or the model itself, step by step, for an agent. An answer that only mentions tool use, multiple steps, or that a model is involved somewhere, without saying who controls the sequence, is partial, since that is the misconception (M7) the item is designed to catch."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "This is still a workflow: the three possible branches, and the point at which the choice between them is made, are both fixed by the code, so the model acts only as a classifier plugged into a structure it did not get to decide. An LLM making one labelling choice inside a fixed structure (a) is not the same as the model directing its own process, which is what makes a system an agent. The system clearly does call a language model, so (c) is factually wrong, and whether a label can be wrong (b) has nothing to do with the workflow/agent distinction.",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "An agent, because the right steps and their order cannot be known in advance: each check's result changes what to try next, so the model needs to decide, step by step, what to do rather than follow one fixed path.",
+      "accepted": [
+        "An agent is the better fit, since the diagnosis branches unpredictably depending on each result, and only a model deciding dynamically can follow that.",
+        "An agent: the steps depend on what earlier checks find, so no single fixed order covers every case."
+      ],
+      "rationale": "Full credit needs both the choice (agent) and the reason: the checks needed, and their order, depend on what earlier checks turn up, so no fixed path covers every case, and the model must decide its next step dynamically. Choosing a workflow, or choosing agent without the reasoning about unpredictable branching, is partial or wrong, and may show the misconception (M8) that one architecture is simply always better."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "A fixed number of model calls per run is what makes a workflow's cost and behaviour predictable; an agent's loop can run for an unknown number of steps, and each step's output feeds the next, so an early mistake can compound into a worse one. Model size (b) is not tied to workflow versus agent, agents can call tools just as workflows can (c), and both kinds of systems need testing before deployment (d)."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 83548,
+  "stop_reason": "end_turn",
+  "session_id": "6cc4ece4-4eda-49e2-b875-f781d71bd7f4",
+  "total_cost_usd": 0.290957,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 37948,
+    "cache_read_input_tokens": 306935,
+    "output_tokens": 7775,
+    "output_tokens_details": {
+      "thinking_tokens": 3238
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37948,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 402,
+        "cache_read_input_tokens": 55425,
+        "cache_creation_input_tokens": 1021,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1021
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 14,
+      "outputTokens": 7775,
+      "cacheReadInputTokens": 306935,
+      "cacheCreationInputTokens": 37948,
+      "webSearchRequests": 0,
+      "costUSD": 0.290957,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 3238,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grades are in `grades/0001-s1.json`, with per-item feedback written the way `PREFERENCES.md` asks — plain, direct, short.\n\n**Results:** 2 correct (q1, q3 — the loop structure and the stopping-condition safeguard), 2 wrong (q2, q4), 2 partial (q5, q6).\n\nThe pattern worth noticing: q2 and q4 both have the model running a tool itself (opening the calendar, executing all three tools in one call) instead of the program doing it — that's the same misconception (M4) twice, which I've logged as `learning-records/0003-model-runs-the-tool-itself.md` and noted in `NOTES.md`. q6 also had a smaller version of a different misconception (M3, automatic memory across sessions) riding along with an otherwise-correct answer.\n\n**Next step:** before the context-and-memory lesson, it'd help to re-trace the \"is the laser cutter free tomorrow\" request on paper and label, for every single step, whether the model or the program performed it — that directly targets M4.\n\nOne thing to flag: `submissions/s2.json` (Riley's second, spaced-practice attempt at this quiz) is still ungraded — want me to grade that one too?",
+  "ttft_ms": 2808,
+  "type": "result",
+  "duration_ms": 83784,
+  "uuid": "806ce737-5a0a-409e-86d2-ed8534e4fa40",
+  "ttft_stream_ms": 1516,
+  "time_to_request_ms": 66,
+  "first_content_frame_ms": 1516,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

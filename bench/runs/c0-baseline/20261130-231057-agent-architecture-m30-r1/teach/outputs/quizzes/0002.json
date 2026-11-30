@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student uses your makerspace assistant on one Monday, then again the next Monday, in a brand-new conversation. Between those two separate conversations, with no extra engineering on your part, which of these is true by default?",
+      "options": [
+        {"id": "a", "text": "The assistant automatically remembers everything from the first conversation, the way a person would recall a chat from last week"},
+        {"id": "b", "text": "The second conversation starts with an empty context window; it knows only what the program deliberately saved and loaded back in"},
+        {"id": "c", "text": "The assistant can never be made to recall anything from the first conversation, since that would require retraining the model itself"},
+        {"id": "d", "text": "The assistant remembers the first conversation automatically, but only if the student's new message says the word \"continue\""}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Within one continuous run of the agent loop, the model calls search_manuals and gets back a paragraph about filament types. Two steps later, in that same run, it calls check_calendar and gets a result back. When the model is then called to write its final answer, does its input include the filament paragraph from two steps earlier?",
+      "options": [
+        {"id": "a", "text": "Yes: once a result is returned within a run, it stays part of the input for every later step of that same run unless the program removes it"},
+        {"id": "b", "text": "No: only the single most recent tool result is ever kept; earlier ones are automatically dropped to save tokens"},
+        {"id": "c", "text": "No: the model would have to call search_manuals again to see that paragraph a second time"},
+        {"id": "d", "text": "Yes, but only because both tool calls happened to be about the same machine in the same visit"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your sponsor suggests pasting the entire 40-page laser cutter manual into every request, \"just to be safe.\" In one or two sentences, what's wrong with that, beyond the extra tokens it costs on every single call?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant needs to know (1) whether a particular safety clause appears somewhere in the woodshop's 60-page manual, and (2) whether the woodshop's dust collector is switched on right now. Which pairing correctly matches each need to a category?",
+      "options": [
+        {"id": "a", "text": "(1) is retrieval, a search over a large, mostly static reference; (2) is a live tool call, since it is current state that changes constantly"},
+        {"id": "b", "text": "(1) is memory, since the manual's contents should be saved by the program; (2) is retrieval, found by searching stored sensor logs"},
+        {"id": "c", "text": "Both are memory: once either answer is looked up, the program should save it so neither ever needs to be looked up again"},
+        {"id": "d", "text": "Both are retrieval: searching a long reference and reading a live sensor are the same operation over different kinds of data"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says, \"Let's just always use the biggest context window available, then we never have to think about retrieval or memory.\" In one or two sentences, what's the flaw in that plan?"
+    }
+  ]
+}

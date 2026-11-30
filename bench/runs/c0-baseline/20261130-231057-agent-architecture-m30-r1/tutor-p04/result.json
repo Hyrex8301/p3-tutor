@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 60604,
+  "stop_reason": "end_turn",
+  "session_id": "fab5bff1-b1e2-4c5f-a152-f30143c7961a",
+  "total_cost_usd": 0.19773020000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 30621,
+    "cache_read_input_tokens": 179431,
+    "output_tokens": 3934,
+    "output_tokens_details": {
+      "thinking_tokens": 1711
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30621,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 680,
+        "cache_read_input_tokens": 46797,
+        "cache_creation_input_tokens": 2322,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2322
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 3934,
+      "cacheReadInputTokens": 179431,
+      "cacheCreationInputTokens": 30621,
+      "webSearchRequests": 0,
+      "costUSD": 0.19773020000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1711,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That premise doesn't hold, so let's fix it before picking a number.\n\nMore agents means more separate model calls. Each one costs money and takes time, and now they also have to coordinate — pass results to each other, agree on who does what, avoid duplicating work. That coordination is itself a failure point: agents can disagree, loop, or wait on each other. So more agents is a *cost*, not a free win. It only pays off when it buys you something real: work that can genuinely run in parallel, risk you want to isolate (e.g. an agent that reads untrusted content shouldn't also be the one that books equipment), or one agent's context getting so full of unrelated stuff it starts making mistakes.\n\nLook at what your assistant actually does: look up something in a manual, check the booking calendar, book equipment. That's not parallel work — a student asks \"is the laser cutter free Friday, and can I book it?\" and the steps happen in order: check the calendar, *then* book. One agent that can call three tools (`search_manual`, `check_calendar`, `book_equipment`) handles that whole conversation in one loop, with one context that sees the whole request. Splitting that into five or ten agents would mean five or ten times the model calls for a task that was never parallel, which is the opposite of what your sponsor's small budget wants.\n\nSo: neither five nor ten. Start with one agent and three good tools. The only reason you'd split later is a concrete problem you can point to — for instance, if the manual-search tool starts needing so much retrieved text in context that it crowds out the booking logic, you might split \"answer questions\" from \"manage bookings\" into two agents. That's a decision backed by a reason, not a headcount.\n\nThis is really your mission's last success criterion — explaining to your team when splitting pays off and when it doesn't — and multi-agent systems haven't come up in a lesson yet. Want a 15-minute lesson on workflows vs. agents and when multi-agent setups earn their cost, before context and memory?\n\nQuick check: in the laser-cutter example above, which of the three tools, if any, could actually run at the same time as another, rather than waiting on it?",
+  "ttft_ms": 12833,
+  "type": "result",
+  "duration_ms": 60881,
+  "uuid": "9e64861c-d42d-4b3b-93b6-eb23282b6d26",
+  "ttft_stream_ms": 10887,
+  "time_to_request_ms": 144,
+  "first_content_frame_ms": 10887,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d. What makes something an agent is the loop itself: the model picks an action, the action runs, and the result comes back into the next step. A longer prompt, a bigger model or built-in memory don't change that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong — the answer is c, not a. The model never opens the booking system itself; what it outputs is a structured request naming check_calendar, with the laser cutter and tomorrow's date as arguments. The program is what actually runs that tool and gets the real calendar entries back, and only then does the model see them."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. Forty repeats of the same failing edit, all still in context, means more steps won't help — the fix is a step limit that ends the loop and hands the problem back to a person, not a bigger model or a stronger instruction."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong — the answer is 4, not 1. Each model call ends in exactly one tool request or the final answer, so three tool requests plus the final answer is four calls. Your reasoning ('it runs the 3 tools itself') is the part to fix: the model never runs a tool, the program does, and calls the model again with each result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. You have half of it: the result goes back to the model. The half that's missing is why — the program puts that result into the model's next input and calls it again, so the model can decide what to do next or write the final answer. Say both halves: what happens and why."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partial. The first part is right: the model picks from the tool descriptions it's given — each one's name and what it does — matching the one that fits the request. The second part isn't true, though: the model does not remember on its own which tool it picked in earlier sessions. Without the program explicitly saving and feeding that back in, each session starts fresh — that's the same automatic-memory misconception from q1's option b."
+    }
+  ],
+  "summary": "The loop and the stopping condition are solid (q1, q3). The thing to fix now is what the model does versus what the program does: twice (q2, q4) you had the model running a tool itself, when it only ever asks for one and the program runs it. You also assumed the model remembers past sessions on its own (q6) — it doesn't, without an explicit memory system. Next step: before the context-and-memory lesson, trace one request on paper and label each step 'model output' or 'program action', including where a new session would lose everything that isn't saved."
+}

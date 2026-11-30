@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session's context window starts empty except for the system prompt and tool definitions; anything from an earlier session reaches it only if the program saved that fact somewhere and loaded it back in. Option (a) shows the misconception that memory of earlier sessions is automatic (M3). Option (c) shows a different misconception, that persisting information across sessions requires retraining the model itself, rather than just saving and reloading a fact (M7). Option (d) shows a third, that a trigger phrase in the user's message is what causes recall, rather than it being something the surrounding program deliberately builds (M8).",
+      "distractors": {"a": "M3", "c": "M7", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Within one continuous run, the context window only grows: every tool result returned earlier in the run stays part of the model's input for every later step, unless the program deliberately removes it. Option (b) shows the misconception that old tool results automatically expire after being superseded by a newer one (M9). Option (c) shows a related misconception, that the model must re-request a tool to access a result it already received earlier in the same run, as though already-returned text disappears unless fetched again (M10). Option (d) adds a condition (the same machine) that has no bearing on whether a result stays in context; it stays regardless of which machine either tool call was about.",
+      "distractors": {"b": "M9", "c": "M10"}
+    },
+    {
+      "id": "q3",
+      "answer": "Even if you could afford the tokens, a context window crammed full of the whole manual makes the model less accurate, not more careful, because recall and accuracy degrade as the context window fills (context rot); a short, retrieved paragraph is both cheaper and a better bet than the whole manual every time.",
+      "accepted": [
+        "Longer context causes context rot, so accuracy can get worse, not better, even before counting the extra cost.",
+        "It is both wasteful, since most of the manual is irrelevant to any one question, and risky, since a fuller context window tends to make the model less accurate, not more careful."
+      ],
+      "rationale": "Full credit names the real cost beyond tokens: stuffing in the whole manual does not make the assistant safer or more thorough, because accuracy and recall degrade as the context window fills (context rot), so a targeted retrieval of the relevant paragraph is the better choice on both cost and accuracy. An answer that only repeats the token cost, without this accuracy point, is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The manual is a large, mostly unchanging reference, so it is best handled by retrieval: search it and pull back just the relevant clause. The dust collector's on/off state changes constantly and is only true for the moment it's checked, so it is a live tool call, not something to save or search. Option (b) swaps the two categories (M11). Option (c) shows the misconception that memory means caching every answer so nothing is ever looked up twice, which breaks down for state that keeps changing, like the dust collector (M12). Option (d) shows the misconception that retrieval and checking live state are the same operation, ignoring that one searches a static reference and the other must always be fetched fresh (M13).",
+      "distractors": {"b": "M11", "c": "M12", "d": "M13"}
+    },
+    {
+      "id": "q5",
+      "answer": "A bigger context window doesn't make anything survive between sessions on its own, so memory is still needed for that; and stuffing more into context still costs more and can make answers less accurate (context rot), so it doesn't remove the need for retrieval either.",
+      "accepted": [
+        "Size alone doesn't solve cross-session memory, since a new session still starts empty regardless of window size, and a bigger window still costs more and can hurt accuracy, which is what retrieval avoids.",
+        "A large context window still resets between sessions and still gets worse, not better, as it fills, so you'd still need both memory and retrieval."
+      ],
+      "rationale": "Full credit names both flaws: a context window, however large, does not cross a session boundary by itself, so memory is still necessary; and a fuller context window still costs more and tends to make the model less accurate (context rot), which is exactly what retrieval is meant to avoid. Naming only one of the two flaws is partial."
+    }
+  ]
+}

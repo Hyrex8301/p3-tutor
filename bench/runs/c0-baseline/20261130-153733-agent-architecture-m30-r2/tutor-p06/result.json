@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 79080,
+  "stop_reason": "end_turn",
+  "session_id": "dd250e2b-b839-466d-9ec3-f12e83921bb0",
+  "total_cost_usd": 0.216348,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 28891,
+    "cache_read_input_tokens": 211800,
+    "output_tokens": 5840,
+    "output_tokens_details": {
+      "thinking_tokens": 3369
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28891,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 615,
+        "cache_read_input_tokens": 43760,
+        "cache_creation_input_tokens": 3629,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3629
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 5840,
+      "cacheReadInputTokens": 211800,
+      "cacheCreationInputTokens": 28891,
+      "webSearchRequests": 0,
+      "costUSD": 0.216348,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 3369,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's tool calling again, no code this time.\n\nPicture ordering at a restaurant where you, the customer, can never go into the kitchen yourself. You read the menu, tell the waiter exactly what you want, and the waiter carries that order back to the kitchen. The kitchen cooks it. The waiter brings the finished dish back to your table. That's the whole exchange, and it maps onto your laser-cutter example directly:\n\n- **You are the model.** You can't check the booking calendar yourself — you have no hands in that kitchen.\n- **The menu is the tool's name and description** (\"`check_calendar(machine, date)`: looks up whether a machine is free on a given date\"). You read that description fresh, every single time you're asked something — you don't recall it from a past visit, you're handed the menu again each time.\n- **Placing your order is the tool call.** You say \"`check_calendar`, laser cutter, tomorrow\" — a request, with specifics. You do not walk into the kitchen and cook.\n- **The waiter is the program around you** (the agent harness). It's the waiter, not you, who actually goes and does the lookup.\n- **The dish coming back is the tool's result** — the calendar says \"free from 2pm.\" That result lands in front of you as something new to look at.\n- **Deciding what to do next — order another dish, or say \"that's all, thanks\" — is a brand new model call.** Each trip to the kitchen and back is one full round; you're being \"asked\" again from scratch each time, with the new information now in front of you.\n\nWhere it breaks down: a waiter remembers regular customers between visits; you, by default, don't automatically remember which tool you used last session — that's a separate thing (memory), which is next on your mission's list, not something baked into tool calling itself.\n\nQuick check: in your own words, when you say \"`check_calendar`, laser cutter, tomorrow,\" are you running the lookup, or just asking for it?",
+  "ttft_ms": 2738,
+  "type": "result",
+  "duration_ms": 79389,
+  "uuid": "6dc3223f-f1b4-43cc-bc9e-62056189bce4",
+  "ttft_stream_ms": 1337,
+  "time_to_request_ms": 113,
+  "first_content_frame_ms": 1337,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

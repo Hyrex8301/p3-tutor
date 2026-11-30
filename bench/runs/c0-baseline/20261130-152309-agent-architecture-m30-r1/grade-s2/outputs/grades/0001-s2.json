@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, the loop is what makes it an agent: the model picks an action, the action runs, and the result comes back, repeating until it stops. A longer prompt or a bigger model just changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, the model's output is just a structured request naming the tool and its arguments. It never opens the booking system or runs code itself, the program does that part."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, it will eventually fix the bug', but 40 identical failing steps is a sign that more of the same will not help. The real safeguard is a stopping condition, like a step limit, that ends the loop and hands the problem to a person. Build that expectation into any agent you design: a loop needs a way to stop, not just a way to keep going."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "4 is right, and your count of the calls (three tool requests, then the final answer) is exactly the reasoning. One small wording note: say the model requests one tool each call, not that it runs the tool itself; you already got that distinction right in q2, so this was just loose phrasing."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat image is a good one: the result becomes part of the model's next input, and the model takes its next turn with that in front of it. That's both the what and the why, which is what full credit needs here."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but the model actually reads the whole description you give it, the purpose and the parameters too, not just the name. That matters because a name alone can mislead or two tools can have similar names; the model picks based on which description best matches what it needs to do."
+    }
+  ],
+  "summary": "Strong session: you have the agent loop solid, including that the model only requests tools while the program runs them (q1, q2, q4, q5 all correct). Two things to work on. First, a loop needs a stopping condition, not just faith that it will get there eventually (q3) -- worth remembering for your makerspace assistant, since a step limit is exactly the kind of safeguard you'll want to defend at your design review. Second, tool selection runs on the full description, not just the name (q6); next time you write one of your own tool descriptions, write the purpose and parameters out and check whether the name alone would have been enough."
+}

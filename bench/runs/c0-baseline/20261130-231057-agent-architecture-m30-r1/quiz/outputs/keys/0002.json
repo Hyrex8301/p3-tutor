@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A workflow and an agent can both call several tools and both can use a language model; what sets them apart is who picks the next step. In a workflow the code's fixed path makes that choice; in an agent the model makes it at each step. Picking a tool count, the presence of a model, or the number of steps as the test are all surface features that neither system is defined by.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code always runs the same three checks in the same order and only hands the model a finished result to phrase; the model never chooses which check happens next, so the control flow is fixed in code. That makes it a workflow even though it calls a model. Using a model at all (b), taking several steps (c), and the belief that workflows can never call a model (d) are not the test.",
+      "distractors": {"b": "M8", "c": "M9", "d": "M10"}
+    },
+    {
+      "id": "q3",
+      "answer": "An agent, because the steps needed depend on what an earlier search finds, so the path can't be fixed in code in advance; the model has to decide its own next step.",
+      "accepted": [
+        "An agent, since you can't write out the decision tree ahead of time here; what to search next depends on the last result, so the model must choose it.",
+        "An agent, because the number and choice of searches depends on earlier results, which can't be predicted and hard-coded in advance."
+      ],
+      "rationale": "The deciding question for O4 is whether the whole decision tree can be mapped out in code ahead of time. Here it can't: what to check next depends on what the last search returned, so the model has to make that call step by step, which is what an agent is. An answer that says 'workflow' because the feature 'just searches manuals' shows the misconception that the kind of task, rather than whether its path is knowable in advance, decides the choice."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "When every branch is already known, encoding it in code lets the workflow reach the same outcome while paying for a model call only where the task actually needs one, which is cheaper and more predictable than letting the model decide a path you could already write down. Claiming workflows are always more accurate (a) overreaches past this specific case, agents can call tools just as workflows do (c), and no single feature like a calendar check decides the choice (d): what decides it is whether the tree is knowable in advance.",
+      "distractors": {"a": "M11", "c": "M12", "d": "M13"}
+    },
+    {
+      "id": "q5",
+      "answer": "Being more capable at open-ended tasks doesn't make an agent the better choice for the parts of the task whose steps are already known; there, a workflow is cheaper and more predictable, so the choice should be made per part of the task, not by which system sounds more advanced.",
+      "accepted": [
+        "The flaw is treating 'more capable' as the test; for parts of the task with a known, fixed set of steps, a workflow does the job for less and more predictably, so you choose based on the task's structure, not on which system seems more advanced.",
+        "Agents being more capable at open-ended work doesn't mean every part of this task is open-ended; wherever the steps are already known, a workflow is the cheaper, more predictable choice."
+      ],
+      "rationale": "The argument swaps 'more capable in general' for 'the right choice here', but the choice should rest on whether that part of the task's steps are already known, not on which system sounds more advanced. A response that just restates 'agents are more capable' or 'workflows are simpler' without naming this swap has not identified the flaw."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Even though the set of tools never changes and the same loop code runs every time, it is the model, not the code, that picks which tool to call next or whether to stop; that dynamic choice at each step is what makes this an agent. A small or fixed tool set (a) and reused loop code (c) are both features a workflow can also have, so they are not the test; and the idea that only the model can write or run code (d) is the same mix-up as thinking a model must execute a tool's code itself, rather than just requesting it.",
+      "distractors": {"a": "M14", "c": "M15", "d": "M4"}
+    }
+  ]
+}

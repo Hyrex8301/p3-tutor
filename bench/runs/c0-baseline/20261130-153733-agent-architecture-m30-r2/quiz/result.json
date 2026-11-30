@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 346771,
+  "stop_reason": "end_turn",
+  "session_id": "ed97ef27-0d26-41f9-a165-7dc563359d82",
+  "total_cost_usd": 0.7399962,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 63927,
+    "cache_read_input_tokens": 637055,
+    "output_tokens": 24714,
+    "output_tokens_details": {
+      "thinking_tokens": 18106
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 63927,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 257,
+        "cache_read_input_tokens": 78574,
+        "cache_creation_input_tokens": 3851,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3851
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 28,
+      "outputTokens": 30186,
+      "cacheReadInputTokens": 639946,
+      "cacheCreationInputTokens": 76079,
+      "webSearchRequests": 0,
+      "costUSD": 0.7159932,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 18212,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 11608,
+      "outputTokens": 479,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.024003,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 and its key are ready: `quizzes/0002.json` / `keys/0002.json`, six questions on O4 (telling workflows and agents apart by who owns the control flow, and when a fixed workflow beats an agent) — four multiple-choice, two short-answer, all set in your makerspace assistant's booking/manual/training tools so they stay concrete.\n\nA heads-up: this quiz is ahead of your lessons — there's no lesson on workflows vs. agents yet, so I wrote it as a direct check of the objective, grounded in Anthropic's \"Building Effective Agents,\" which I added to `RESOURCES.md`. Whenever you're ready, say so and I'll give it to you in the chat, or just dive in on your own and send me your answers to grade.",
+  "ttft_ms": 5810,
+  "type": "result",
+  "duration_ms": 347986,
+  "uuid": "30884a53-695d-45c9-ac97-35df78e7e217",
+  "ttft_stream_ms": 4658,
+  "time_to_request_ms": 141,
+  "first_content_frame_ms": 4658,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
