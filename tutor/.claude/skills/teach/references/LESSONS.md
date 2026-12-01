@@ -21,16 +21,18 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 
 - Budget about 150 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,500 words for 10 minutes, 4,500 for 30 and 9,000 for 60.
 - Before writing, split the budget into sections.
+  Spend it on examples and check-yourself questions, not on longer explanations: a compact lesson packs more ideas, examples and checks into the same minutes, and is never a shorter one.
   For a 30-minute lesson, a plan might look like this:
 
   | Part | Words |
   |---|---|
-  | Opening: the win, why it matters for the mission, a warm-up recall question | 300 |
-  | Four to six sections, each one idea: explanation, example, practice check | 600 to 800 each |
+  | Opening: the win, why it matters for the mission, a warm-up recall question | 250 |
+  | Five to seven sections, each one idea: the point in one sentence, a short explanation, a concrete example, two check-yourself questions | 500 to 650 each |
   | A worked example, then a practice task the learner does with the steps faded | 600 |
-  | Summary, a prompt to explain it in their own words, where to go next | 300 |
+  | Summary as a short list, a prompt to explain it in their own words, where to go next | 250 |
 
 - Write each section to its budget; you cannot count words exactly, so the plan is how you hit the length.
+  Lessons tend to land near the bottom of the bench's range, so when in doubt add another example or check, never cut one.
 - If the objective is too big for the time, teach its core well and say what the next lesson will cover.
   If it is too small, add worked examples and practice, never padding.
 - A long lesson keeps the short-section discipline: working memory is small at every length.
@@ -39,12 +41,38 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 
 1. **Opening:** the title, the time, the win in one sentence ("By the end of this lesson you can ..."), and one or two sentences tying it to the mission.
 2. **Warm-up:** one or two recall questions on earlier material from the learning records, for spacing, with the answers revealed on demand.
-3. **Sections, one idea each,** in a steady rhythm: explain only the knowledge the skill needs, in plain words; show a concrete example, drawn from the examples `PREFERENCES.md` says the learner relates to; then check with a practice question that gives immediate feedback.
-4. **Misconceptions where they bite:** name the common wrong ideas about this objective (from `NOTES.md`, the learning records, the keys' distractors and your sources), say why each is tempting, and show with an example why it is wrong.
+3. **Sections, one idea each,** in a steady rhythm: state the point in one sentence; explain only the knowledge the skill needs, in plain words; show a concrete example, drawn from the examples `PREFERENCES.md` says the learner relates to; then check with one or two check-yourself questions that give immediate feedback.
+4. **Misconceptions where they bite:** name the common wrong ideas about this objective (from `NOTES.md`, the learning records, the keys' distractors and your sources), each in the template's mix-up box as three short lines: the wrong idea, why it is tempting, and the fix with a one-line example.
+   Never a long paragraph: a learner skims these.
 5. **Worked example, then practice:** a worked example step by step, then a similar task for the learner with the steps faded, and the solution on demand.
 6. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
 7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
 8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that a short quiz on this lesson is ready when they are.
+
+## Compact and easy to read
+
+The learner should get each idea on one read, quickly, without wading through long paragraphs or coming back with questions.
+
+- Open every section with its point in one sentence, in bold, so a learner who reads only that sentence still leaves with the idea.
+- Bold the one or two other phrases per section a skimmer must not miss, and nothing else, so bold keeps its meaning.
+- Keep paragraphs to three sentences at most; turn anything longer into a short list, a table or a figure.
+- Never run more than two paragraphs in a row: put a figure, a table, a list, an example or a check between them.
+  When a paragraph explains a mechanism, a process, a comparison or a quantity that changes, draw it instead of writing it.
+- Cut filler: no openers such as "In this section we will", no restating what the last paragraph said, no hype.
+  Every sentence teaches, shows or checks something.
+- Use plain, everyday words, and a technical term only when the lesson needs it, defined in the same sentence.
+- Avoid words that read two ways and pick the form that cannot be misread, such as "sent again" rather than "resent", which also means being annoyed, or "re-create" rather than "recreate".
+- Proofread every visible sentence once before you finish, including button text, captions and feedback: spelling, grammar, a missing word, and any sentence a reader could misread on the first pass.
+
+## Check-yourself questions
+
+The check-yourself questions are the part of the lesson the learner gets the most from, so spend words on them rather than on more explanation.
+
+- Put one or two after every section, in the template's `data-check` box, with the feedback in each button's `data-why`.
+- Write them for any reader, not only a technical one: an everyday situation, plain words, a stem of one or two short sentences, and options short enough to take in at a glance, about twelve words or fewer.
+- Use only terms the lesson has already defined.
+- Ask about understanding, not vocabulary: what happens next, what to do, or which choice fits a situation.
+- Keep each `data-why` to one or two short sentences: why this option is right, or why it is tempting and wrong.
 
 ## Knowledge and skills
 
@@ -69,7 +97,8 @@ Keep the template's look and change the content, not the system.
 ## Figures and visualizations
 
 - Draw a figure wherever a picture shows the idea better than words: a mechanism, a process, a comparison, a quantity that changes.
-  Most lessons need two to four.
+  Draw one for nearly every section, five or more in a 30-minute lesson, and let each one replace a paragraph rather than repeat it.
+  The words you move out of paragraphs go into labels, captions, examples and checks, so the lesson still fills its word budget.
 - Draw them as inline SVG: a `viewBox`, the labels as text inside the figure, colors from the template's CSS variables or `currentColor` so they work in dark mode, a `<title>`, and a `<figcaption>` that says what to notice.
 - Keep labels legible on a phone, where a figure shrinks to the screen's width: a `viewBox` about 640 units wide with labels of 18 units or more, or a vertical layout when there are many parts.
 - Use a table for a comparison, and a code block for code.
@@ -104,7 +133,10 @@ Check the lesson once against this list, and fix anything that fails:
 
 - `<meta name="p3-minutes">` holds the requested minutes and `<meta name="p3-objective">` the objective id.
 - No stylesheet, script, font or image comes from the web.
-- The length is near the budget, judging by your section plan.
+- The length is near the budget, judging by your section plan; compact never means under it.
+- Every section opens with its point, no paragraph runs past three sentences, and each section has one or two check-yourself questions in plain words.
+- You proofread every visible sentence, button text and feedback included, and replaced any word that reads two ways.
+- A skimmer who reads only the headings, the bold text and the figures gets the lesson's main ideas; no more than two paragraphs run in a row, and every mix-up box is three short lines.
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.
