@@ -114,11 +114,26 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+4. **Draft the lesson** to `drafts/lesson-NNNN-<slug>.html`, with the number the final lesson will take in `lessons/`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Never put a draft in `lessons/`: the lesson goes there once, at the end.
+5. **Have it reviewed** in the lesson review loop below, and wait for each review before you go on.
+6. **Write the final lesson once,** with the Write tool and never the shell, to `lessons/NNNN-<slug>.html`.
+7. **Write a short quiz and its key** on the lesson's objective: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
+
+### The lesson review loop
+
+The `lesson-reviewer` subagent reads the draft with a fresh context and reviews it in four separate sections: technical correctness and facts, pedagogy, alignment with the learning goal, and overall quality.
+
+1. **Start the reviewer** with the Agent tool and a short task message: the draft's path, the objective's id and text, and the minutes requested.
+   Do not pass it your own reasoning or your plan; the point is a reading without them.
+   Wait for its report before you do anything else.
+2. **Revise** the draft with targeted edits, not a full rewrite: fix every finding, or write down why a finding is wrong; for a fact the reviewer corrects, follow the source it names.
+   Keep the lesson at its word budget while you revise: move words into figures, examples and checks rather than cutting them.
+3. **Review again** if you changed anything, naming in the task message only the sections that had findings; stop after at most two reviews in all, or as soon as a review reports `Findings: 0`.
+4. **Record the loop** in `review-records/NNNN-lesson.md`, with the lesson's number: how many reviews ran, each finding by section and check, and what you changed for it or why you did not.
 
 ## Quiz
 

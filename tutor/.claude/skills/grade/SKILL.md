@@ -41,16 +41,31 @@ Judge what each response means, not how it is worded.
 ## Feedback
 
 Write each item's feedback to the learner, in plain words and the tone `PREFERENCES.md` asks for.
-Keep it short when they got it right, and spend the words where they went wrong.
+Keep every item's feedback short and about the same length, two or three sentences, whatever the verdict: the learner builds understanding over several retakes, not from one long explanation.
 
-- **Correct:** one or two sentences: say it is right and give the one point that makes it stick; no long explanation.
-- **Partial:** say in one sentence what was right, then exactly which part was off, why, and the trap that leads there.
-- **Wrong:** a fuller explanation, about three to five sentences: what the right idea is and why it holds, why their answer does not work, and the common trap that leads people to it, named plainly and without blame, with a concrete example when it helps.
+- **Correct:** say it is right and give the one point that makes it stick.
+- **Partial:** what was right, then exactly which part was off and why.
+- **Wrong:** the right idea, why their answer does not work, and the trap that leads there, named plainly and without blame.
+- Where an example helps, draw it from the examples `PREFERENCES.md` says the learner relates to, in a clause, not a paragraph.
 - The `summary` is two or three sentences: what they have down, the one thing to work on, and that a retake on just that is coming.
 
 ## Write the grades
 
-Write `grades/NNNN-sN.json`, named after the quiz and the submission, exactly as `FORMATS.md` shows: one entry per quiz item, in the quiz's order, including unanswered items, and feedback that is never empty.
+1. **Draft first:** write the grades to `drafts/grades-NNNN-sN.json`, named after the quiz and the submission, exactly as `FORMATS.md` shows: one entry per quiz item, in the quiz's order, including unanswered items, and feedback that is never empty.
+   Never put a draft in `grades/`.
+2. **Have it reviewed** in the review loop below, and wait for each review before you go on.
+3. **Write the final file once,** with the Write tool and never the shell, to `grades/NNNN-sN.json`.
+
+## The review loop
+
+The `grade-reviewer` subagent reads the draft grades with a fresh context and a checklist, the way the learner will read them.
+
+1. **Start the reviewer** with the Agent tool and a short task message: the paths of the draft grades, the quiz, its key and the submission.
+   Do not pass it your own reasoning; the point is a reading without it.
+   Wait for its report before you do anything else.
+2. **Revise:** fix every finding in the draft, or write down why a finding is wrong.
+3. **Review again** if you changed anything; stop after at most two reviews in all, or as soon as a review reports `Findings: 0`.
+4. **Record the loop** in `review-records/NNNN-sN-grade.md`: how many reviews ran, each finding by check and item, and what you changed for it or why you did not.
 
 ## Remember what to retest
 

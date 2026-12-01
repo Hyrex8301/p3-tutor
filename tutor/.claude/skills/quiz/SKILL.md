@@ -38,11 +38,25 @@ Use Read, Glob and Grep to look around and Write to create files; no part of thi
 6. **Options (`mcq`):** four options of the same length and grammar, exactly one defensible, the right one in a different position from item to item, and nothing given away by wording or order.
 7. **The key's explanations:** each `rationale` says in one or two plain sentences why the answer is right and what a typical wrong answer shows, because the learner reads them after grading.
    Map each misconception-based wrong option in `distractors` to the workspace's existing misconception ids.
-8. **Write the files:** the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json` with the same number, the next after the highest in `quizzes/`, exactly as `FORMATS.md` shows.
-9. **Check before you finish:** answer every item yourself from its stem alone and compare with the key; rewrite any item where you hesitate or a careful expert could argue for a second answer.
-   Check that the quiz file holds no answer, that no item gives away another, and that no item repeats a practice question from a lesson.
-10. **Finish** with a short message: the quiz's number, how many items of each type, and that it is graded once they hand in all their answers.
+8. **Write drafts first:** take the next number after the highest in `quizzes/`, and write the draft quiz to `drafts/quiz-NNNN.json` and its draft key to `drafts/key-NNNN.json`, exactly as `FORMATS.md` shows.
+   Never put a draft in `quizzes/` or `keys/`.
+9. **Check it yourself:** answer every item from its stem alone and compare with the key; rewrite any item where you hesitate or a careful expert could argue for a second answer.
+   Check that the quiz holds no answer, that no item gives away another, and that no item repeats a practice question from a lesson.
+10. **Have it reviewed** in the review loop below, and wait for each review before you go on.
+11. **Write the final files once,** with the Write tool and never the shell: the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, with the same number as the drafts.
+12. **Finish** with a short message: the quiz's number, how many items of each type, and that it is graded once they hand in all their answers.
     Never put an answer or a hint at one in the message.
+
+## The review loop
+
+The `quiz-reviewer` subagent reads the drafts with a fresh context and a checklist, the way the learner will meet the quiz.
+
+1. **Start the reviewer** with the Agent tool and a short task message: the paths of the draft quiz and the draft key, the objective's id and text, and the path of the lesson on it if there is one.
+   Do not pass it your own reasoning or your answers to the items; the point is a reading without them.
+   Wait for its report before you do anything else.
+2. **Revise:** fix every finding in the drafts, or write down why a finding is wrong.
+3. **Review again** if you changed anything, with the same kind of task message; stop after at most two reviews in all, or as soon as a review reports `Findings: 0`.
+4. **Record the loop** in `review-records/NNNN-quiz.md`, with the quiz's number: how many reviews ran, each finding by check and item, and what you changed for it or why you did not.
 
 ## Retakes
 
