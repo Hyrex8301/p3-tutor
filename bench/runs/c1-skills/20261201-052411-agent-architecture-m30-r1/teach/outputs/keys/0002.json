@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A model call is stateless: it sees only what is in this request's input. For a fact from session 1 to show up correctly in session 2, the program has to have written it down as a note and loaded it back in before session 2 started. Believing the model remembered on its own (a) is the misconception that an assistant automatically remembers every earlier conversation. Separate sessions do not share one window (c), and a specific student's approval list is a fact your system recorded, not something baked into training data (d).",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The context window is one shared budget: the input (system prompt, tools, messages, retrieved text) and the output the model writes both draw from the same limit. Treating the reply as a separate, untracked budget (a) misunderstands the window's basic mechanics; a tool call is not a separate pool either (b), and the manual chunk and the student's message count exactly as much as the system prompt does (d).",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "A search step matches the question against the manual and returns only the one matching chunk, which is then inserted into the model's context for that call.",
+      "accepted": [
+        "Retrieval: the system searches the manual for the relevant page and only that page is added to context.",
+        "It looks up the matching section of the manual and puts just that section into context, instead of the whole manual."
+      ],
+      "rationale": "Full credit needs both parts: a search step finds the one matching piece, and only that piece (not the whole manual) is added to context. Saying only 'it searches the manual' without naming that just the matching piece is inserted is partial. Saying the model reads through the manual itself is wrong, and shows the misconception that retrieval means reading the whole document."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A good note is short and specific: exactly the fact a future session will need, and nothing more. A full transcript (a) costs tokens to store and reload for details nobody will reuse. Assuming the next session already knows (c) is the misconception that the assistant automatically remembers across sessions. Copying the whole manual into a note (d) confuses a note, a fact your own system records, with retrieval, which reaches into a document that already existed; the manual does not need to be duplicated to be retrievable.",
+      "distractors": {"c": "M3", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": 800,
+      "tolerance": 0,
+      "rationale": "Within one run, each call's input carries forward everything from the previous call plus whatever was newly added: 500 + 300 = 800. Answering 500, as if the new tool result replaced rather than added to the input, or 300, as if only the newest piece counted, both miss that the window only grows within a run."
+    }
+  ]
+}

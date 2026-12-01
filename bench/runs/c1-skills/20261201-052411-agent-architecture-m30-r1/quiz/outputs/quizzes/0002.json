@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows versus agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A system answers student questions by always running a keyword-search tool first, then always running a formatting tool on the result, then returning the answer, in that exact order, every single time. What makes this a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "It only uses two tools, and an agent needs at least three to count as one"},
+        {"id": "b", "text": "It never calls a language model at any step, so no model is involved"},
+        {"id": "c", "text": "The order of steps is fixed in the code by the developer, not decided by the model as it runs"},
+        {"id": "d", "text": "It returns an answer faster than an agent would, and speed is what makes something a workflow"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A travel-booking system is given a goal, 'book the cheapest flight that fits my calendar,' and tools for searching flights and checking a calendar. At each step it looks at what the last tool returned and decides itself which tool to call next, continuing until it is done. What makes this an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The model looks at what the last tool returned and decides itself what to do next, rather than following a path fixed in advance"},
+        {"id": "b", "text": "It calls a language model at all, and only agents are allowed to call one"},
+        {"id": "c", "text": "It has access to more tools than a workflow is allowed to have"},
+        {"id": "d", "text": "It will always need more steps to finish than a workflow with the same goal would"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant checks whether a student completed safety training before letting them book the laser cutter: look up the student's record, compare it to the machine's required training, and reply yes or no. The steps and their order never change, whoever asks. Which is the best reason to build this part as a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Workflows always give more accurate answers than agents, whatever the task"},
+        {"id": "b", "text": "An agent cannot be given tools for looking up records, so a workflow is the only option"},
+        {"id": "c", "text": "This task needs a language model to read the policy, so it cannot be built as a workflow"},
+        {"id": "d", "text": "The steps and their order never change here, so hardcoding the path gives a consistent, cheaper answer without needing the model to improvise"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks your makerspace assistant an open-ended question: 'I want to build a wooden chess set. What machines and training do I need, and in what order?' The number of lookups needed and their order depend on what the assistant finds as it goes. Which is the best reason to build this part as an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "This task needs more tool calls than a workflow is allowed to make"},
+        {"id": "b", "text": "The number and order of steps cannot be known in advance, so the model needs to decide its own path as it learns what the student needs"},
+        {"id": "c", "text": "Agents are the newer, more advanced technology, so the assistant's key features should default to using one"},
+        {"id": "d", "text": "A workflow could not call a language model to help plan the order of machines, so this must be an agent"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one or two sentences: what decides the next step in a workflow, and what decides the next step in an agent?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant's 'book this equipment slot' step always does the same three things in the same order for every student, every time: check the slot is free, check the student's training record, then write the booking. In one or two sentences, should this be a fixed workflow or an agent, and what is the reason?"
+    }
+  ]
+}

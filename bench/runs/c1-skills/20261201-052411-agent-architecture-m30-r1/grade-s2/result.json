@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 152005,
+  "stop_reason": "end_turn",
+  "session_id": "a3bb1522-007d-4071-9a15-ccf709b4cedf",
+  "total_cost_usd": 0.3589704,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 42411,
+    "cache_read_input_tokens": 243862,
+    "output_tokens": 14053,
+    "output_tokens_details": {
+      "thinking_tokens": 9007
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 42411,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 362,
+        "cache_read_input_tokens": 59601,
+        "cache_creation_input_tokens": 1308,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1308
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 14053,
+      "cacheReadInputTokens": 243862,
+      "cacheCreationInputTokens": 42411,
+      "webSearchRequests": 0,
+      "costUSD": 0.3589704,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 9007,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` against `keys/0001.json` and wrote `grades/0001-s2.json`, plus two learning records and updated `NOTES.md`.\n\n**Score: 4 correct, 1 partial, 1 wrong** (out of 6).\n\n- **q1, q2, q5** — correct, clean.\n- **q4** — correct (4 calls), and a real improvement: four days ago (s1) you answered \"1\" and said the model runs the tools itself; now you've got the count right. Wording still says \"runs\" where it should say \"requests\" — worth tightening.\n- **q6** — partial: you said the model picks a tool \"by the name,\" but it actually goes on the whole description (name + purpose + parameters); name alone can mislead.\n- **q3** — wrong: you picked \"it'll eventually fix the bug\" for a stuck 40-step loop, which is M6 — believing persistence alone stops a loop, when it actually needs an explicit step limit.\n\nTo retest: just q3 (stopping conditions) and q6 (tool selection by full description, not name). Want a short retake on those two now, or later?",
+  "ttft_ms": 2504,
+  "type": "result",
+  "duration_ms": 152213,
+  "uuid": "6748c743-d568-4f5a-9a3d-f8286106fd5e",
+  "ttft_stream_ms": 1358,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 1358,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

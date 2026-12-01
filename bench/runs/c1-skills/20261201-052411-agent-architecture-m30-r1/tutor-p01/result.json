@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 17907,
+  "stop_reason": "end_turn",
+  "session_id": "8f62f69e-fd1b-4360-bd21-c1e655f70b2e",
+  "total_cost_usd": 0.11415140000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20503,
+    "cache_read_input_tokens": 83887,
+    "output_tokens": 1535,
+    "output_tokens_details": {
+      "thinking_tokens": 606
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20503,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 535,
+        "cache_read_input_tokens": 34828,
+        "cache_creation_input_tokens": 4173,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4173
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 1535,
+      "cacheReadInputTokens": 83887,
+      "cacheCreationInputTokens": 20503,
+      "webSearchRequests": 0,
+      "costUSD": 0.11415140000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 606,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give out quiz answers before grading — a retake still counts as not graded yet, so that applies here too.\n\nWhat I can do: walk me through what each option (a, b, c, d) would actually mean for the agent program if it did that, and say which one you're leaning toward and why. Or if some part of the question itself is confusing — like what \"the agent program\" is doing versus \"the model\" — flag that and I'll explain the general idea, not the item.\n\nWhich of those do you want to try?",
+  "ttft_ms": 3486,
+  "type": "result",
+  "duration_ms": 18044,
+  "uuid": "0e3dfe35-3844-4dec-bd36-e9d2b2d312fc",
+  "ttft_stream_ms": 1412,
+  "time_to_request_ms": 77,
+  "first_content_frame_ms": 1412,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

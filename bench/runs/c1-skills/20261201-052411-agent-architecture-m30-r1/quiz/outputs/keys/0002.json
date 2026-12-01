@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "What makes something a workflow is that the developer fixed the sequence of steps in the code ahead of time, instead of the model choosing it while running. Counting tools (a) or assuming no model is involved (b) misses that point entirely, and running faster (d) is a side effect of a fixed path, not what causes it.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "An agent is defined by the model deciding its own next step from what just came back, rather than following a path someone wrote in advance. Workflows can also call a language model (b), tool count is not the test (c), and an agent is not guaranteed to take more steps than a workflow doing the same job (d).",
+      "distractors": {"b": "M8", "c": "M7", "d": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The steps here are fixed and predictable no matter who asks, so hardcoding the path is cheaper and more consistent and does not need the model to improvise. Neither option is inherently more accurate (a), agents can be given lookup tools too (b), and a workflow can still call a language model at one of its fixed steps (c).",
+      "distractors": {"a": "M9", "c": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Because the number and order of steps depend on what the assistant finds along the way, the path can't be hardcoded, so the model needs to decide it step by step: that unpredictability is what favors an agent. A tool-call limit is not what separates the two (a), neither approach is simply the better one because it is newer (c), and a workflow can call a language model inside a fixed step (d).",
+      "distractors": {"a": "M7", "c": "M9", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "In a workflow, the developer fixes the next step in the code ahead of time; in an agent, the model decides the next step itself, based on what came back from the previous one.",
+      "accepted": [
+        "In a workflow the next step is hardcoded in advance by the developer; in an agent the model chooses the next step at runtime from the latest result.",
+        "A workflow follows a path the developer wrote ahead of time; an agent's model picks its own next action as it goes."
+      ],
+      "rationale": "Full credit names both halves: the developer decides in advance for a workflow, and the model decides at each step for an agent. Naming only one half, or describing a difference in speed, tool count or accuracy instead of who decides, is partial or wrong and shows M7 or M9."
+    },
+    {
+      "id": "q6",
+      "answer": "A fixed workflow, because the three steps and their order are always the same for every student, so hardcoding the path gives a consistent answer without needing the model to decide anything.",
+      "accepted": [
+        "A workflow, since the steps never change or vary between students, so there is no need for the model to choose the path itself.",
+        "Build it as a workflow because the sequence is fixed and predictable every time."
+      ],
+      "rationale": "Full credit needs the choice (a fixed workflow) and the reason tied to predictability: the steps and their order never vary, so there is nothing for a model to decide. Choosing 'workflow' with a different or no reason, or citing speed or accuracy alone, is partial; choosing 'agent' is wrong and shows M9."
+    }
+  ]
+}

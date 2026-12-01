@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - it's the loop itself, the model picks an action, it gets carried out, the result comes back, and this repeats until done, that makes something an agent, not a bigger model or a longer prompt."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "At that point, what the model itself outputs is a structured request naming check_calendar, with the laser cutter and tomorrow's date as its arguments, not the calendar entries themselves. You picked 'the calendar entries, which it read by opening the booking system on its own,' as if the model can act directly in the world; it can't, it only ever writes text, and here that text is the tool call. It's the program around the model that takes that request, actually runs check_calendar, and gets the real entries back. That's the common trap: picturing the model as doing the fetching itself end to end, rather than just asking for it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, a step limit is exactly the safeguard: it stops the loop and hands the problem back to a person instead of letting 40 failing steps become 80."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. Each model call ends with either one tool request or the final answer, so the three tool calls (check_calendar, search_manuals, check_training_record) are three separate calls, and the final answer is a fourth: 3 + 1 = 4. Your answer of 1 treats the three tool runs as happening inside a single model turn, as if the model executed them itself back to back, but the program runs each tool and the model has to be called again each time to see the result and decide what's next. That's the same trap as q2: the model only ever requests one action per turn, it never runs the tools."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got the direction right: the result does go back to the model. What's missing is the why: it goes in as part of the model's next input, and the model is called again on that input so it can use the result to decide its next step or write the final answer. Without that second half, 'sends it back' could just as easily describe showing the result to the user instead; the point is specifically that another model call follows."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The core of your answer is right: the model is given a list of tools, each with a name and a short description, and it picks the one whose description matches what it needs. The part that's off is the claim that it 'also remembers on its own which tool it picked for questions like that in earlier sessions', it doesn't; nothing carries over between calls or sessions unless something in the surrounding program explicitly stores it and feeds it back in, which is exactly the memory topic you haven't hit yet. That's the same trap as the automatic-memory option in q1: assuming the model quietly keeps its own history across turns."
+    }
+  ],
+  "summary": "You've nailed the loop's shape and know a stopping condition is what saves it from running forever, but two items (q2, q4) and part of a third (q6) show the same gap: you're picturing the model as doing the tool execution itself, when it's the program around it that runs tools and feeds results back. q5 was half right too - you know the result goes back to the model, just not yet why that matters. A retake on just the tool-execution and round-trip pieces (q2, q4, q5, q6) is coming."
+}

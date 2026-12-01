@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — d. An agent is defined by that loop structure (the model picks an action, the program runs it, the result comes back), not by a bigger model or built-in memory."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — c. The model only ever outputs a structured request naming the tool and its arguments; it never touches the calendar system directly, your program does that part."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The right call is b: add a step limit. An agent with no stopping condition just keeps looping on the same failing edit forever — nothing about taking more steps makes it suddenly try something different, so running longer doesn't fix a stuck loop on its own. You picked c, 'no change, it'll eventually fix the bug,' which assumes persistence alone gets there; that's the trap (M6) of believing an agent will self-correct given enough time, when it actually needs something external — a limit, a changed strategy, a person stepping in — to break out. Think of a game AI stuck walking into the same wall: another 40 frames of the same pathing logic doesn't help, you have to change the logic or take control back."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, 4 — three tool requests (check_calendar, search_manuals, check_training_record) plus the final answer, one model call each. One wording nitpick: say the model 'requests' or 'calls for' each tool rather than 'runs' it — the model never executes the tool's code, your program does, and that distinction is exactly the point of q2."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat analogy works well — the result becomes part of the model's next turn, which is why it can act on it instead of just handing it to the user."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got the mechanism right: the model chooses based on something it's given, not by testing the code. But 'by the name' is only half of it — the model is given the whole description (name, purpose, and usually parameters) and matches against all of that, not just the label. The trap is that a well-named tool like check_calendar makes the name feel sufficient; a tool named something vague, like handle_request, would leave the model with nothing to go on if the name were all it had, which is why it relies on the fuller description."
+    }
+  ],
+  "summary": "You've got the core loop down cold — tool calls are requests the model makes, not code it runs, and you now count the model's calls correctly, which is cleaner than it was on your first pass at this quiz. The real gap is stopping conditions: you reached for 'it'll get there eventually' instead of a step limit, and that's the one to drill. You were also half-right on how the model picks a tool, so expect a short retake on just the stopping-condition question and the tool-selection question."
+}

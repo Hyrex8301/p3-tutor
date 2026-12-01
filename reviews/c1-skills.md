@@ -96,108 +96,114 @@ I think the grading is good, but it shouldn't be done by the teach skill. I thin
 
 ## Major review
 
-**Run:** bench/runs/c1-skills/TODO
+**Run:** bench/runs/c1-skills/20261201-052411-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
+It answered my questions very well and was able to point me in the right direction while using my personal information to help me understand.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+everything that i read seemed correct.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+It felt very easy to learn from the lesson and not any hard words that I did not understand.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+I was able to understand all of the content and I feel that it all related to the learning goal.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quality was there. However, I could see that some people would not enjoy reading it as some jargon and words were lower level which is what I prefer. So, overall quality was great for me.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz sometimes felt a little too easy as a lot of the questions for multiple choice were definitely not the answer.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+All of the lesson was covered in the quiz. 
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+I like this type of question (quiz 0002, q5). It's straight to the point and easy to understand: "In one or two sentences: what decides the next step in a workflow, and what decides the next step in an agent?"
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+This feels like a run-on sentence (quiz 0002, q1), which makes it harder to follow. You could make it a list or a hierarchy instead of "and then, and then": "A system answers student questions by always running a keyword-search tool first, then always running a formatting tool on the result, then returning the answer, in that exact order, every single time."
+
+I like double quotes instead of single quotes (quiz 0002, q2); they make it stand out more: 'book the cheapest flight that fits my calendar,'
+
+I like how the answer key explains its own reasoning and also explains why something is wrong.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Alligned very well with the learning goal.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback was very useful but I would like it to be more personalized. 
 
 #### Explains enough
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+s1 q2 seems very long and is a lot of feedback all at once. Shorter feedback and evolving the understanding over time is better. Feedback, whether wrong or right, should be a similar length. The same goes for partial.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+I would also like the feedback from before in the quizes to look at personalization, so the feedback can give a more personalized response.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+I think retaking a quiz for practice can give hints and help you get to the right answer using examples and such, but it should never give the answer flat out; it helps you get to the answer. It never gives the answer flat out right now, which is good. This should only happen if the quiz is already graded, and no answer should be given before the quiz has been turned in. The p02 tutor does this well.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+p03 is a good example of leading you in the right direction with proper feedback and preferences.
+
+This is a good analogy (tutor-p04): "adding more players to Catan doesn't make the game better — it adds more trades and turns to coordinate, not a better outcome for you."
 
 ### Compared with the previous step
 
-TODO
+It got much better at allowing me to skim the lesson and still understand most of the material. I like that it has persoalized my tutor and I get responses that are easy for me to understand. In the lesson I like the diagrams and les wordy structure that used to be there. There is also less jargon and the lesson doesnt assume I know words on the topic. 
 
 ### What the next step should fix
 
-TODO
+The quiz's q1 feels like a run-on sentence, which makes it harder to follow; you could make it a list or a hierarchy instead of "and then, and then". I like double quotes instead of single quotes, as in q2's 'book the cheapest flight that fits my calendar,'. s1 q2 seems very long and is a lot of feedback all at once; feedback, whether wrong or right, should be a similar length, and the same goes for partial. I would also like the feedback to look at personalization, so it can give a more personalized response.

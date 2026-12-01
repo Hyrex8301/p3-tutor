@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student uses your makerspace's 3D printer for the first time in session 1. In session 2, a brand-new conversation three days later, the assistant correctly tells them which filament types they are approved for. What had to happen for that to work?",
+      "options": [
+        {"id": "a", "text": "The model remembered session 1 automatically, since it was the same student"},
+        {"id": "b", "text": "Your program read a note from session 1 and loaded it into session 2's context"},
+        {"id": "c", "text": "Session 2 reused session 1's exact context window, unchanged"},
+        {"id": "d", "text": "The filament approval list was part of the model's original training data"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool list use 1,500 tokens. A student's question and one retrieved manual page bring the total to 2,200 tokens before the model writes anything. What do those 2,200 tokens share a budget with?",
+      "options": [
+        {"id": "a", "text": "Nothing; the model's reply is tracked in a separate budget"},
+        {"id": "b", "text": "Only the next tool call the model might request"},
+        {"id": "c", "text": "The model's own reply, generated from that same context window"},
+        {"id": "d", "text": "Only the system prompt; messages and tools are counted elsewhere"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks the maximum sheet thickness the vinyl cutter can handle. That one fact is a single line inside a 60-page manual the assistant has never been handed in full. In one or two sentences, how does the assistant get that fact into context without loading the whole manual?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which is the better note for your assistant to save after a student completes sewing-machine training, so a later session can use it?",
+      "options": [
+        {"id": "a", "text": "A full transcript of everything said during the training session"},
+        {"id": "b", "text": "\"Completed sewing-machine training, 2026-11-14\""},
+        {"id": "c", "text": "Nothing; the next session will already know, since it's the same student"},
+        {"id": "d", "text": "A full copy of the sewing-machine manual, saved for next time too"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run, call 1's input (the system prompt plus the student's question) is 500 tokens. The model calls search_manuals and gets back a 300-token result. Call 2's input includes everything from call 1 plus that result. How many tokens is call 2's input, in total?",
+      "unit": "tokens"
+    }
+  ]
+}
