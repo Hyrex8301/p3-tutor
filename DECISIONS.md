@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+I changed a lot of skills and smaller things. I added bolder headings that gave a nice summary and all importnat information that you would need to skim the article. I wanted the quizes to be more diverse and I also changed the tutor to have more personal replies and feedback. The lesson changed to be less wordy and have more diagrams so it is easier to skim and still understand the lesson. All these changes ended up being much more expensive overall using 3M more tokens than before. The biggest difference i noticed was introducing the prefrences and eprsonality for the tutor. As far as cost goes the largest difference was the teach skill. This went up by almost 4M tokens. I gave a 5 on most criteria, 4 on quiz writing quality, feedback, guardrails, and a 3 on explains enough. The quailty moved up in c1-skills. 
 
 ---
 
