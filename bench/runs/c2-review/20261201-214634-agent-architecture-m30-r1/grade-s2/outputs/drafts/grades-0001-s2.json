@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Nailed it — being an agent comes from the loop itself: the model picks an action, the action runs, the result comes back, and that repeats until it stops. A bigger prompt or a wider context window changes what one call can do, but not that underlying structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — at that point the model only outputs a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments. It's like calling 'take' to your belayer on a climb: you name the move, but they're the one who actually does it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'it'll fix itself eventually.' But 40 steps repeating the same failing edit is exactly when that stops being true — the loop needs a stopping condition, like a step limit, to hand the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number, 4, is right — three turns to request tools plus one for the final answer. But you wrote that the model 'runs' check_calendar itself; it doesn't, it only requests the tool, and the program is what actually runs it and hands back the result, the same split q2 is testing."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes — the result gets added to the model's next input, and the model is called again so it can decide what to do next or finish up. Your 'reply in a group chat' analogy is spot on: each call sees the whole thread so far, not just the latest message."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right — the name is part of it, but on its own a name like check_calendar can be misleading. The model actually matches against the whole description it's given: name, what the tool does, and its parameters, not the label alone."
+    }
+  ],
+  "summary": "You've got the loop structure solid, and q2 shows you know the model only requests a tool rather than running it. The thing to tighten is what the program handles on its own, not the model: actually running a tool once it's requested (q4), and stopping a stuck loop instead of trusting it'll sort itself out (q3). A retake on those, plus a quick check on q6's point about matching the whole tool description, is next."
+}

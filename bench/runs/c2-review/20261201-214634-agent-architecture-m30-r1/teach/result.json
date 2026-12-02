@@ -1,0 +1,117 @@
+{
+  "duration_api_ms": 2263129,
+  "stop_reason": "end_turn",
+  "session_id": "314b1edc-1d11-449e-b8a3-e5d2cefa8c87",
+  "total_cost_usd": 5.611881500000002,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 55734,
+    "cache_read_input_tokens": 2245885,
+    "output_tokens": 32701,
+    "output_tokens_details": {
+      "thinking_tokens": 5467
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 55734,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 274212,
+        "cache_creation_input_tokens": 394,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 394
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 164,
+      "outputTokens": 213370,
+      "cacheReadInputTokens": 8596420,
+      "cacheCreationInputTokens": 476061,
+      "webSearchRequests": 0,
+      "costUSD": 5.4276265000000015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 113665,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 101460,
+      "outputTokens": 4559,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 6,
+      "costUSD": 0.18425499999999997,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything's in place. Here's the summary:\n\n**Lesson 1** is ready at `lessons/0001-context-and-memory-in-an-agent.html` — \"What your agent remembers, and what it doesn't\" (objective O3, 30 minutes). It covers: what gets assembled into the context window on every call and why that costs money; how everything piles up within one run without being dropped, but attention still spreads thinner (context rot); how the window resets to empty between separate sessions (directly debunking the \"automatic memory\" misconception from quiz 0001); memory as notes the program deliberately saves and reloads; and retrieval as searching a large manual for just the relevant page. It ends with a three-question decision framework, a worked example tracing a real makerspace request end-to-end, and practice.\n\nIt went through two rounds of fresh-eyes review (the max the process allows), fixing real issues both times — an overstated technical claim, a citation that overreached its source, missing practice, misconception boxes that weren't skimmable, back-to-back paragraphs, and a date-format slip. Details are in `review-records/0001-lesson.md`.\n\nAlso ready:\n- **Quiz 0002** + **key** on the same objective (5 fresh items — not repeats of the lesson's practice)\n- A **cheat sheet** (`cheatsheets/context-and-memory.html`) with the term glossary and decision table for later reference\n- **RESOURCES.md** with the three Anthropic/Claude sources used, plus r/AI_Agents as a community\n\nOne thing worth asking: do you want to take quiz 0002 now, or review the lesson first? And since quiz 0001's two submissions are still ungraded — want those graded before or after this one?",
+  "ttft_ms": 41672,
+  "type": "result",
+  "duration_ms": 287654,
+  "uuid": "d5041c1f-a8b1-4b55-a188-749069b9cef8",
+  "ttft_stream_ms": 2635,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 2636,
+  "queued_turn_count": 0,
+  "result_index": 2
+}

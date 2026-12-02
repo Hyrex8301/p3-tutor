@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yep, d is right. What makes it an agent isn't a bigger model or a longer prompt — it's the loop: pick an action, run it, feed the result back, repeat until it's done."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "It's c, not a. The model only outputs a request naming check_calendar with the laser cutter and tomorrow's date — it never opens the booking system itself, any more than proposing a trade in Catan lets you move the other player's pieces. Acting directly is the trap here, not asking."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. Forty identical failing steps with nothing new in context calls for a step limit that stops the loop and reports back — a bigger window or a sterner prompt doesn't fix a stuck loop, and 'it'll get there eventually' is the assumption a step limit exists to catch."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "It's 4, not 1: three tool requests plus the final answer, each a separate model call. Your answer has the model running all three tools itself in one call — same trap as q2, where the model only asks and the program does the running."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got half of it: yes, the result goes back to the model. What's missing is why — it goes back as part of the model's next input so it can use that result to decide its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The core is right — the model picks from the tool descriptions it's handed, name and purpose, nothing more. But 'it remembers on its own which tool it picked before' isn't true: there's no automatic memory across sessions, only what's explicitly in front of it each call."
+    }
+  ],
+  "summary": "You've nailed the core loop and the step-limit safeguard (q1, q3), and you're most of the way on how the model picks a tool and what the program does with a result (q5, q6). The one trap to drill: the model never acts or remembers on its own, it only requests and only sees what's explicitly handed to it each call — that's what tripped q2, q4 and the second half of q6. A short retake on just those is coming."
+}

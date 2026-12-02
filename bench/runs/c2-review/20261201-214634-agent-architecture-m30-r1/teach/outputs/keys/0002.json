@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The context window is only what's assembled into that one call's input: the system prompt, tool results, and the new message all count. The model's training data shaped its weights long before this call and is never re-sent as part of any context window; it is the floor under everything, not a line item in it.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Nothing is deleted within a run (a is wrong), training data does not change mid-task (c is wrong), and all 90 steps are in the same session (d is wrong). The real risk is context rot: as more tokens pile into context, the model's attention is spread across all of them, so an early detail can become harder to recall accurately even though it was never removed.",
+      "distractors": {"a": "M7", "c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "It's gone from the model's reach; the new session starts with an empty context, and nothing from session 5 is included unless the program explicitly saved and reinserted it.",
+      "accepted": [
+        "It is lost / unavailable to the model, because session 6 starts with an empty context window and nothing carries over automatically.",
+        "Nothing remains of it; the model has no access to session 5 in session 6 unless the program saved it somewhere and loads it back in."
+      ],
+      "rationale": "Full credit needs both parts: that the new session's context starts empty, and that session 5's content is only recoverable if the program deliberately saved it outside the context window and reloaded it. An answer that assumes any automatic carryover shows M3."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Memory is exactly this: a specific fact, saved once on purpose, reloaded into context for that student in later sessions. Retrieval (a) fits a large shared collection searched fresh each time, not one student's running score. A larger window (c) only changes how much can fit into one call; it does not make anything persist between sessions on its own. And nothing is automatic (d): without a saved record, the assistant meets every returning student as a stranger.",
+      "distractors": {"c": "M8", "d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": 3500,
+      "tolerance": 50,
+      "rationale": "The next call's input is everything accumulated so far that becomes part of its context: the 3,000 tokens already there plus the 500-token tool result, which is appended before the next call runs: 3,000 + 500 = 3,500. The 200-token final answer is that call's output, not input to a further call, so it is not added in."
+    }
+  ]
+}

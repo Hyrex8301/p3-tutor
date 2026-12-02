@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 423960,
+  "stop_reason": "end_turn",
+  "session_id": "092ec1ae-8418-4760-9d33-f327c8f27457",
+  "total_cost_usd": 0.9257568,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 55414,
+    "cache_read_input_tokens": 952320,
+    "output_tokens": 19581,
+    "output_tokens_details": {
+      "thinking_tokens": 9732
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 55414,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 319,
+        "cache_read_input_tokens": 72799,
+        "cache_creation_input_tokens": 1113,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1113
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 42,
+      "outputTokens": 43256,
+      "cacheReadInputTokens": 969759,
+      "cacheCreationInputTokens": 86416,
+      "webSearchRequests": 0,
+      "costUSD": 0.9257568,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 29127,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading's done. Summary for Riley:\n\n**Quiz 0001 (s1): 2/6 correct, 2/6 partial, 2/6 wrong.**\n\n- **Solid:** the agent loop itself (q1) and why a step limit — not a bigger context window — is what stops a stuck loop (q3).\n- **One trap to drill:** the model only ever *requests* an action — it never runs the tool itself and never remembers anything on its own across sessions. That's what tripped q2 (thought the model opened the calendar itself), q4 (thought it ran three tools in one call — answer's 4, not 1), and half of q6 (right that it picks from tool descriptions, wrong that it remembers past picks). q5 was close — you had that the result goes back to the model, just not why.\n- Logged the wrong/missing pieces to NOTES.md and three learning records so the next lesson and a retake target exactly this.\n\nWant a short retake on just q2, q4, q5, and q6?",
+  "ttft_ms": 2097,
+  "type": "result",
+  "duration_ms": 424768,
+  "uuid": "ba704b1f-d89a-40cf-aa57-2bdc70472f86",
+  "ttft_stream_ms": 1704,
+  "time_to_request_ms": 93,
+  "first_content_frame_ms": 1704,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

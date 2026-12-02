@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant calls a tool, gets a result, and then writes its final answer. Which of these is NOT part of that final call's context window?",
+      "options": [
+        {"id": "a", "text": "The system prompt given to the assistant"},
+        {"id": "b", "text": "The tool's result from this run"},
+        {"id": "c", "text": "The model's training data, baked into its weights"},
+        {"id": "d", "text": "The student's new message, sent this session"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent spends six hours on one task; its context now holds all 90 steps, step 3 included. A teammate claims step 3 will be just as easy to recall as step 90. Why might that be wrong?",
+      "options": [
+        {"id": "a", "text": "Step 3 was deleted from context once step 4 began running"},
+        {"id": "b", "text": "Attention is split across all 90 steps, so early detail can blur"},
+        {"id": "c", "text": "The model's training data changed partway through the task"},
+        {"id": "d", "text": "Step 3 belongs to an earlier session that already ended"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Session 5 ends and session 6 begins as a new, separate run. In one or two sentences, what happens to everything that was discussed in session 5, unless the program does something to save it first?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Every returning student's safety-quiz score should be available next time they message the assistant, without asking again. Which approach actually achieves that?",
+      "options": [
+        {"id": "a", "text": "Retrieve the score by searching student records for this question"},
+        {"id": "b", "text": "Save the score once and reload it for that student each visit"},
+        {"id": "c", "text": "Switch to a model whose context window is much larger"},
+        {"id": "d", "text": "Nothing; the model remembers returning students by itself"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's run already has 3,000 tokens in its context from earlier steps. It calls one more tool, whose result is 500 tokens, then writes a 200-token final answer. Roughly how many tokens of input does the next model call in this run process, not counting the output it generates?",
+      "unit": "tokens"
+    }
+  ]
+}

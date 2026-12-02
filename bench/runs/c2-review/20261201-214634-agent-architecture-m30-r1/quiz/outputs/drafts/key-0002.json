@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "This is a workflow because the code fixed the order of its steps before any request arrived, and no result changes that order; the model may still fill in wording at one step, but it never chooses what runs next. Picking (a) treats calling several tools as the test, which would make almost any multi-step program an agent, even with a fixed order. Picking (c) assumes that any wording the model produces makes the system an agent, when a workflow can call a model at a fixed point to draft text and still stay a workflow. Picking (d) notices that the steps run one at a time, but that is true of agents too; running steps one after another is not the same as the order being fixed regardless of what each step finds.",
+      "distractors": {"a": "M7", "c": "M11", "d": "M13"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "This is an agent because the model, not the code, decides at each step what to check next and when it has enough to answer, and that choice changes from run to run. Picking (b) judges by how much material there is rather than by who decides the next step; a search over long manuals could still be a fixed workflow if the order were hardcoded. Picking (d) treats repeating the same tool as the sign of an agent, when a workflow can call one tool several times in a row and still follow a fixed order. Picking (a) notices that it ends with one final answer, but a workflow ends with a final answer too; what matters is who decided the steps on the way there, not how the result is delivered.",
+      "distractors": {"b": "M10", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps and their order are already known and won't change, there is nothing left for the model to decide on each request, so a workflow is the better choice: it is cheaper to run, behaves the same way every time, and is easier to check before the review. Picking (b) assumes an agent is simply the stronger, more general choice, which misses that a fixed, well-understood task is exactly where a workflow wins. Picking (c) treats the number of tool calls as the test for an agent, which a fixed-order workflow can also have. Picking (d) assumes a workflow has to avoid the model altogether to stay cheap, when the saving actually comes from not paying the model to re-decide the same routing every time; a workflow can still call the model at a fixed, budgeted step.",
+      "distractors": {"b": "M8", "c": "M7", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "No fixed order of checks can be written in advance here, because which check matters next depends on what the earlier ones find, so the model has to decide that at run time, which calls for an agent. Picking (b) judges the choice by how hard the question feels rather than by whether the path can be fixed in advance; a hard question with a known, fixed sequence of checks would still be a workflow. Picking (c) assumes that knowing every possible cause ahead of time is enough to fix the path, but the order and choice among those causes still depends on what each check turns up. Picking (a) points at a fact, that a manual exists, that says nothing about who decides the next step.",
+      "distractors": {"b": "M10", "c": "M12"}
+    },
+    {
+      "id": "q5",
+      "answer": "Checker B's model decides at each step what to do next and when to stop, based on the results so far, instead of following a fixed order the code already set.",
+      "accepted": [
+        "It decides at run time what to do next and when it is done, based on what comes back, rather than following a fixed sequence.",
+        "The model controls the order and number of steps itself, instead of the code fixing them in advance.",
+        "It owns its own control flow: the model chooses the next step from the results, rather than the code choosing it in advance."
+      ],
+      "rationale": "Full credit names the one thing that matters: who decides the next step and when to stop, at run time, from the results so far. An answer that points only to the number of tools, or calls Checker B 'smarter' or 'more flexible' without saying who controls the next step, is partial at best, since it misses the actual test and could just as well describe a workflow that happens to call a tool several times."
+    },
+    {
+      "id": "q6",
+      "answer": "It costs more and behaves less predictably per request, since the model re-decides the routing every time, which also makes it harder to test.",
+      "accepted": [
+        "Running cost is higher and less predictable, because the model makes a fresh decision at every step.",
+        "It is harder to test and debug, since the exact steps it takes can differ from one run to the next.",
+        "Each request costs more and the path it takes can vary, which a fixed workflow would not have to deal with."
+      ],
+      "rationale": "Letting the model decide the path at run time means paying for that decision on every request, and the path itself can vary from one run to the next, which makes the system both more expensive and harder to test than a workflow with a fixed path. An answer that only calls the agent 'riskier' or 'more complex' without naming a concrete cost, such as price, predictability, or testability, has not given a real cost and is partial at best."
+    }
+  ]
+}

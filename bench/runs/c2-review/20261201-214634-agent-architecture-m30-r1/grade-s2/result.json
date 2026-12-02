@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 573956,
+  "stop_reason": "end_turn",
+  "session_id": "130eb42d-c82e-4cef-badd-17dab522d164",
+  "total_cost_usd": 1.0212877,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 59402,
+    "cache_read_input_tokens": 823960,
+    "output_tokens": 24263,
+    "output_tokens_details": {
+      "thinking_tokens": 13988
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 59402,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 376,
+        "cache_read_input_tokens": 71514,
+        "cache_creation_input_tokens": 6386,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6386
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 38,
+      "outputTokens": 54840,
+      "cacheReadInputTokens": 846031,
+      "cacheCreationInputTokens": 85801,
+      "webSearchRequests": 0,
+      "costUSD": 1.0212877,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 40431,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading's done. Here's where you landed on quiz 0001, submission s2:\n\n- **3 correct** (q1, q2, q5): the agent loop itself, what the model outputs when it decides to call a tool, and why a tool's result goes back into the model's next input.\n- **2 partial:** q4 — you got the call count right (4) but wrote that the model \"runs\" check_calendar itself; it only requests it, the program runs it. q6 — you picked tool choice by name alone, which is half the story; it's the whole description (name, purpose, parameters).\n- **1 wrong:** q3, M6 — picking \"it'll fix itself eventually\" for a loop stuck on the same failing edit, instead of a stopping condition like a step limit.\n\nOne thread ties q3 and q4 together: what the *program* is responsible for on its own — running a tool once requested, and stopping a loop that's stuck — rather than trusting the model or the loop to sort it out. Worth a retake on just q3, q4, and a quick check on q6, whenever you want. Full grades are in `grades/0001-s2.json`, and `NOTES.md` now tracks these as the retest list.",
+  "ttft_ms": 2243,
+  "type": "result",
+  "duration_ms": 574609,
+  "uuid": "01c09fa8-8782-4ed5-b2df-0014ecb5d86e",
+  "ttft_stream_ms": 1451,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 1452,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

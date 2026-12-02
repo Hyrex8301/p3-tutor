@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace booking checker runs the same three steps on every request: check the member's training record, check the calendar for the slot, then write a confirmation message. It never skips a step or runs them in a different order, whatever the lookups find. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because it has to call more than one tool before it can write its answer"},
+        {"id": "b", "text": "A workflow, because the code fixed the order of its steps, and no result changes that order"},
+        {"id": "c", "text": "An agent, because the model still has to decide what words go into the confirmation message it writes"},
+        {"id": "d", "text": "A workflow, because the three checks run one after another, with each one finishing before the next starts"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A troubleshooting helper reads the result of each manual search and then decides on its own whether to search again, which section to open next, and when it has read enough to answer. The number of searches is different every time, depending on what it finds. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because it still ends by giving the student one single final written answer"},
+        {"id": "b", "text": "An agent, because there is too much material in the manuals for a fixed set of steps to cover"},
+        {"id": "c", "text": "An agent, because what to check next is chosen from each result, not fixed by the code"},
+        {"id": "d", "text": "A workflow, because it keeps calling the same search_manuals tool again and again before it answers"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request needs the same three checks, run in the same order every time. Riley's team also wants it to behave the same way on every request, to stay cheap to run on their small model budget, and to stay easy to reason about before the design review in five weeks. Should they build this as a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the steps and their order are already settled, with nothing left to decide"},
+        {"id": "b", "text": "An agent, because an agent can get through more kinds of requests than a fixed workflow can"},
+        {"id": "c", "text": "An agent, because answering it will end up calling more than one tool along the way"},
+        {"id": "d", "text": "A workflow, because letting a language model touch any step of it would blow their small budget"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student says their 3D print keeps warping. Fixing it could mean checking the file settings, the bed temperature, the material, or the room's humidity. Which of those matter, and in what order, depends on what each earlier check finds, and that is different for every student. Should the assistant handle this as a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the machine manual already lists out every possible cause of warping in detail"},
+        {"id": "b", "text": "An agent, because figuring out warping is a harder problem than running a routine booking check"},
+        {"id": "c", "text": "A workflow, because every possible cause of the warping is already known and named in advance"},
+        {"id": "d", "text": "An agent, because which check matters next depends on each case's own results, not a fixed order"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Two booking checkers both call the same three tools. Checker A always calls them in the same fixed order, no matter what comes back. Checker B looks at each result and decides, on the fly, which tool to call next and when to stop. In one sentence, what is it about Checker B, not the number of tools it uses, that makes it the agent?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Suppose the 3D-print warping helper is built as an agent, since the checks it needs can't be fixed in advance. In one or two sentences, name one real cost of that choice, something a fixed workflow would not have."
+    }
+  ]
+}
