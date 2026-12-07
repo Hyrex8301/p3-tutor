@@ -107,14 +107,17 @@ When choosing what to teach next, do not re-teach what a record says they know, 
 
 ## Teach
 
-Read `references/LESSONS.md` and `references/lesson-template.html`, then the titles of earlier lessons and whatever exists of `assets/`, `cheatsheets/`, `RESOURCES.md` and `GLOSSARY.md`.
+Read `references/LESSONS.md`, which you need when you revise the draft, then the titles of earlier lessons and whatever exists of `assets/`, `cheatsheets/`, `RESOURCES.md` and `GLOSSARY.md`.
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Draft the lesson** to `drafts/lesson-NNNN-<slug>.html`, with the number the final lesson will take in `lessons/`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+3. **Have the lesson planned:** take the lesson's number `NNNN`, the next after the highest in `lessons/`, and start the `lesson-planner` subagent with the Agent tool and a short task message: the objective's id and text, the minutes, the number, and the plan's path, `drafts/plan-NNNN.md`.
+   Wait for its report; the writer reads the plan, so you need not.
+4. **Have the lesson written:** choose a short slug and start the `lesson-writer` subagent with the Agent tool and a short task message: the plan's path, the lesson's number, the draft's path, `drafts/lesson-NNNN-<slug>.html`, the objective's id and text, and the minutes.
+   Wait for its report; do not draft the lesson yourself.
+   If the report names a part of the plan it could not follow, fix that part of the draft with targeted edits before the review.
    Never put a draft in `lessons/`: the lesson goes there once, at the end.
 5. **Have it reviewed** in the lesson review loop below, and wait for each review before you go on.
 6. **Write the final lesson once,** with the Write tool and never the shell, to `lessons/NNNN-<slug>.html`.
