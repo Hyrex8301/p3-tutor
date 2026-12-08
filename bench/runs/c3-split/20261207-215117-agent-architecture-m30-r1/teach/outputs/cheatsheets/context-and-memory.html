@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+              --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    p.kicker { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 1.5rem; }
+    dt { font-weight: 700; margin-top: 0.75rem; }
+    dd { margin: 0.15rem 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .box { background: var(--accent-soft); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .warn strong { color: var(--warn); }
+    code { font-family: var(--mono); font-size: 0.88em; }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="kicker">Quick reference for lesson 0001 &middot; objective O3</p>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Context window</dt>
+    <dd>The full set of tokens that count toward one model call's limit: system prompt, message history, tool definitions, tool results, and the model's own output.</dd>
+
+    <dt>Token</dt>
+    <dd>A small chunk of text, roughly a word or part of one; the window's limit is measured in tokens, not characters.</dd>
+
+    <dt>Session</dt>
+    <dd>One continuous run of the agent loop, from the first question to wherever it currently stands — one open chat, not a fixed number of steps.</dd>
+
+    <dt>Context rot</dt>
+    <dd>The more tokens in the window, the less reliably the model can recall any one piece of it — true even for relevant text, and worse when text is irrelevant.</dd>
+
+    <dt>Compaction</dt>
+    <dd>Summarizing older turns into a short note and starting a new window with that summary in place of the full text, so recent material still fits.</dd>
+
+    <dt>Structured note-taking / memory tool</dt>
+    <dd>Writing a durable note — to a file, a database, or a memory tool — that a later session reads back in. This is what makes something "memory" across sessions.</dd>
+
+    <dt>Just-in-time retrieval</dt>
+    <dd>Searching for and pulling in only the specific piece of information needed right now, instead of pre-loading everything that might be relevant.</dd>
+  </dl>
+
+  <h2>What's in the window, and what's not</h2>
+  <table>
+    <tr><th>Counts toward context</th><th>Does not count (unless loaded in)</th></tr>
+    <tr><td>System prompt</td><td>Any document never retrieved or loaded</td></tr>
+    <tr><td>Every message, including tool results</td><td>Anything from a previous, separate session (unless saved and reread)</td></tr>
+    <tr><td>Every tool's definition, used or not</td><td>The model's training data (fixed, not part of context)</td></tr>
+    <tr><td>The model's own output for this call</td><td></td></tr>
+  </table>
+
+  <h2>Deciding what to do</h2>
+  <div class="box">
+    <strong>Window getting full mid-session?</strong> Compact: summarize older turns, keep the newest ones intact, start the next call from the summary.
+  </div>
+  <div class="box">
+    <strong>Need something to survive to the next session?</strong> Write it as a short, deliberate note to storage — and make sure the next session's first step reads it back in.
+  </div>
+  <div class="box">
+    <strong>Need one fact from a long document?</strong> Retrieve just the relevant piece at the moment it's needed, instead of pre-loading the whole thing — relevance and size both affect recall.
+  </div>
+
+  <div class="warn">
+    <strong>The one mix-up to remember:</strong> nothing persists between sessions on its own. "Remembering" only happens when a program deliberately saves a note <em>and</em> a later session loads it back into context. Writing the note without reading it back in is the same as not remembering at all.
+  </div>
+</main>
+</body>
+</html>

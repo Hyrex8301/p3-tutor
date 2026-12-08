@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 561567,
+  "stop_reason": "end_turn",
+  "session_id": "1e38d4ae-b4d7-4cf6-ac63-b575ff46f2b8",
+  "total_cost_usd": 1.1164170000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14440,
+    "cache_read_input_tokens": 419006,
+    "output_tokens": 9488,
+    "output_tokens_details": {
+      "thinking_tokens": 3906
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14440,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 342,
+        "cache_read_input_tokens": 73803,
+        "cache_creation_input_tokens": 5405,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5405
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 50,
+      "outputTokens": 52851,
+      "cacheReadInputTokens": 1106710,
+      "cacheCreationInputTokens": 110160,
+      "webSearchRequests": 0,
+      "costUSD": 1.1164170000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 37533,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded and done. Here's the rundown on quiz 0001, submission s2:\n\n**Correct:** q1 (what makes an agent), q2 (model outputs a request, doesn't act), q5 (why a result goes back as the next input).\n\n**Still shaky:**\n- **q3** (wrong, M6) — picked \"it'll eventually work\" over a step limit for a stuck loop.\n- **q4** (partial, M4) — got the count right (4 model calls) but described the model as running each tool itself, when really it just requests one per call and the program runs it.\n- **q6** (partial) — said tool selection is \"by the name\" alone; it's actually the full description (name, purpose, parameters).\n\nThe grades went through two review passes (the max) — the reviewer caught uneven feedback length and a summary that overclaimed mastery on the exact point q4 showed was shaky, both fixed. Final grades are at `grades/0001-s2.json`, with learning records and a NOTES.md retest list for q3/q4/q6.\n\nWant a retake quiz on just those three?",
+  "ttft_ms": 19549,
+  "type": "result",
+  "duration_ms": 103498,
+  "uuid": "8babbf22-255c-4976-971f-c370c9cab52b",
+  "ttft_stream_ms": 1194,
+  "time_to_request_ms": 10,
+  "first_content_frame_ms": 1195,
+  "queued_turn_count": 0,
+  "result_index": 2
+}

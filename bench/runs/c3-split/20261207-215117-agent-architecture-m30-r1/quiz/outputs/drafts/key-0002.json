@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The dividing line is who decides the next step: in a workflow the code fixes the path in advance, and in an agent the model chooses at each step what to do, based on what came back from the last one. Option b shows M7, the idea that call count by itself tells workflows from agents, when a workflow can call the model many times. Option c shows M3, confusing memory across sessions with who controls the steps. Option d shows M12, confusing an agent's live reasoning with being retrained on new data.",
+      "distractors": {"b": "M7", "c": "M3", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "This is a workflow even though the model is called three times, because the code decided in advance that these three steps happen in this order; the model never chooses what runs next. Options a and c both show M7, the idea that call count by itself makes something an agent, whether that means any count above one or some larger threshold. Option d shows M8, the idea that a workflow cannot call a language model at all; it can, as long as the code, not the model, decides the order.",
+      "distractors": {"a": "M7", "c": "M7", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "When the steps and their order are already known, writing them into code is simpler, cheaper to run and predictable every time, which is exactly what a fixed workflow is for. Option a shows M9, treating one architecture as always better regardless of whether the task's steps are predictable. Option b shows M10, the idea that only an agent can call more than one tool; a workflow can call as many tools as its fixed steps need. Option d shows M12, confusing an agent's live reasoning with retraining itself on new data.",
+      "distractors": {"a": "M9", "b": "M10", "d": "M12"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When you cannot know ahead of time which steps are needed or in what order, there is no fixed path to hardcode, so the model has to decide step by step as new information comes in; that is what an agent is for. Option a shows M11, the belief that a workflow's branches can be written in advance to cover an open-ended task, when you cannot enumerate every question a student might ask. Option b shows M9, treating one architecture as always the cheaper or better fit regardless of whether it matches the task. Option c shows M6, the belief that an agent needs no stopping condition once it starts.",
+      "distractors": {"a": "M11", "b": "M9", "c": "M6"}
+    },
+    {
+      "id": "q5",
+      "answer": "control flow",
+      "accepted": ["the control flow", "control-flow"],
+      "rationale": "\"Control flow\" is the term for what decides which step runs next. A workflow fixes it in code ahead of time; an agent leaves it to the model, decided fresh at each step. An answer like \"memory\" or \"tools\" names something both kinds of systems can have, not the thing that tells them apart."
+    },
+    {
+      "id": "q6",
+      "answer": "it is more predictable",
+      "accepted": ["predictability", "it's predictable", "more predictable", "you know exactly what it will do", "it always does the same thing"],
+      "rationale": "Because every step and its order are fixed in code rather than chosen live by the model, a workflow does the same thing every time it runs on the same kind of task, so you can know in advance what it will do. An agent facing the same task might take a different path from one run to the next, trading away that certainty for flexibility this task does not need."
+    }
+  ]
+}

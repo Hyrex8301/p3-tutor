@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace bot has three tools defined (check_calendar, search_manuals, check_training_record). A student asks about the band saw's training requirement; the model calls search_manuals, gets back just the band-saw safety page, and writes its final answer. Which of these is NOT part of the context window for that final-answer call?",
+      "options": [
+        {"id": "a", "text": "The check_calendar tool definition, even though it wasn't called this turn"},
+        {"id": "b", "text": "The rest of the safety manual, beyond the one page search_manuals returned"},
+        {"id": "c", "text": "The system prompt that sets up the bot's role"},
+        {"id": "d", "text": "The final answer the model is about to write"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A session has had one question, then 5 tool-call/result pairs, each appended rather than replacing the one before it. No compaction has happened yet. On the next model call (step 7 of this session), how many of those 5 earlier tool results are included in the model's input?",
+      "unit": "tool results"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, in your own words: why can adding a long, mostly irrelevant document to an agent's context make its answers worse, even though nothing relevant was taken away?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with the makerspace bot on Tuesday about the 3D printer. No program saves anything after that chat ends. On Wednesday, the student opens a brand-new chat and asks a follow-up. What does the bot know about Tuesday's chat on Wednesday?",
+      "options": [
+        {"id": "a", "text": "Nothing — a new session starts with an empty window, and nothing was saved"},
+        {"id": "b", "text": "Everything — it remembers every past chat with a student automatically"},
+        {"id": "c", "text": "Only the final answer it gave Tuesday, since that much sticks on its own"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "After Monday's visit, a program writes \"trained: laser cutter\" to a student's file. On Thursday, a new session starts, and the program answers a new question without reading that file back in first. Does the bot's answer reflect the student being trained on the laser cutter?",
+      "options": [
+        {"id": "a", "text": "No — writing the file isn't enough; it has to be read back into context to matter"},
+        {"id": "b", "text": "Yes — once a fact is saved anywhere, the model always has access to it"},
+        {"id": "c", "text": "Yes, but only because fewer than 20 steps have passed since Monday"}
+      ]
+    }
+  ]
+}

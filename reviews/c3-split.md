@@ -49,42 +49,42 @@ The back-to-back paragraphs bother me the most. The plan already said no two par
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261207-215117-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
+When I asked the tutor to explain context again, the reply was short, it used a Catan analogy, and it ended with a question to check that I understood. I was able to follow along and answer it.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson still missed one of the facts, F3.2, and it stated 0 wrong ideas, which is perfect. The reviewers, again, are fixing technical correctness very well, and everything looks technically correct.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+It is very easy to read and follow. The reading time was about 23 minutes, which I think is good; even though I asked for around 30, I prefer it to be a little bit shorter.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Everything follows the learning goal.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The lesson looks pretty good, and the quality is solid. It is split up nicely, it includes all the bold text, and there are no multiple paragraphs in a row that keep the reader going for lots of lines and getting distracted, instead of just scrolling through and being able to summarize everything pretty easily and quickly.
 
 ### Compared with the previous step
 
-TODO
+It all looked pretty similar, except that it cost more and took longer: the teach time was 40 minutes instead of 35, the cost was $6.14 instead of $5.61, and it used 6 subagents instead of 5. It missed the same number of facts, stated 0 wrong ideas, and had 0 dead links, which is all pretty similar.
 
 ### What the next step should fix
 
-TODO
+The next step should fix the facts that the lesson missed, for example F3.2.

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - the loop is what makes it an agent: the model picks an action, the program runs it, the result comes back, and that repeats until it's done. Not a longer prompt, a bigger context, or memory; it's that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model reads the calendar entries itself - but it never touches the booking system. Like a game character pressing a button, it only requests the action: a call to check_calendar with the laser cutter and tomorrow's date. Watch for that request-vs-run split on the retake."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, a step limit is the fix. It's like setting a fall limit before a climbing attempt: without one, a loop stuck repeating the same failing edit has nothing to make it stop and hand the problem to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4: one call for the question, one per tool result, one for the final answer. You said 1, as if the model ran all three tools itself in a single turn, but each result coming back is its own turn. Count the turns, not the tools, on the retake."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: yes, the result goes back to the model. But you left out why - the program feeds it into the model's next input so it can decide the next step or write the final answer. Give both the what and the why next time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Good on the real mechanism - the model picks from the tool descriptions it's given, name and purpose, matching what fits the request. The extra bit - that it remembers which tool it picked in past sessions - isn't true: every call starts fresh, and that's what the retake checks."
+    }
+  ],
+  "summary": "You've nailed the loop structure (q1, q3). The one thing to work on is the model/program boundary - in q2 and q4 you had the model running tools or reading data itself, when it only ever requests them. Retake those two, and we'll circle back to q6's memory slip and q5's missing why once that's locked in."
+}

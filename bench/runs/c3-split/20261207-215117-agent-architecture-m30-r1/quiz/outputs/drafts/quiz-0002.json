@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who controls the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant has two parts. Part A always checks the calendar, then books the slot, in that exact order every time. Part B decides for itself, step by step, which tool to call next until it is done. Which one sentence best describes the real difference between Part A (a workflow) and Part B (an agent)?",
+      "options": [
+        {"id": "a", "text": "In Part A, the code fixes what happens at each step in advance; in Part B, the model decides at each step what happens next"},
+        {"id": "b", "text": "Part A usually takes fewer model calls to finish than Part B typically needs for the same kind of student request"},
+        {"id": "c", "text": "Part A keeps track of each student's training history across visits, while Part B starts fresh each time with no memory of earlier visits"},
+        {"id": "d", "text": "Part A was written by the team in advance, while Part B learns what to do next by training on new booking data each time it runs"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "To answer a student's question, your assistant calls the model three times in a fixed order: first to pull out keywords, then to pick the matching manual section, then to write the final answer. Your teammate says, \"That's an agent, since it calls the model three times.\" What is the best response?",
+      "options": [
+        {"id": "a", "text": "Agree: calling the model more than once in a single turn, on its own, is what makes a system an agent rather than a workflow"},
+        {"id": "b", "text": "Disagree: it is a workflow, because the code fixed the order of these three steps in advance, so the model never decides what happens next"},
+        {"id": "c", "text": "Agree, but only once there are at least three calls to the model; with just one or two, it would still be a workflow"},
+        {"id": "d", "text": "Disagree: it is a workflow, because workflows are the pattern engineers reach for specifically when no single step needs to call a language model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Checking whether a student is trained before booking equipment always happens the same way. First, look up the student's training record. Then check the calendar. Then reserve the slot. Which is the better choice for this part of the assistant, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because an agent can generally find a better way through a task than a fixed workflow, even one like this with few steps"},
+        {"id": "b", "text": "An agent, because calling more than one tool in a row is something that workflows, by their fixed nature, are not well suited to do"},
+        {"id": "c", "text": "A fixed workflow, because the steps and their order are already known, so writing them into code keeps the result the same every time"},
+        {"id": "d", "text": "An agent, because it can learn from each new booking and update its own rules over time, without anyone editing code"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student can ask the assistant almost anything. It might be a manual question, a booking question, both, or neither. There is no fixed order to what it might need to look up. Which is the better choice for this part of the assistant, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the branches can be written in advance to cover the different kinds of questions a student might ask"},
+        {"id": "b", "text": "A fixed workflow, because writing the logic as code ahead of time tends to cost less to run than calling a model to decide each step"},
+        {"id": "c", "text": "An agent, because an agent that is already running can be trusted to find its own way to a good stopping point"},
+        {"id": "d", "text": "An agent, because the number and order of steps needed cannot be known in advance, so the model has to decide them as it goes"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Workflows and agents can both call a language model and use tools. For a workflow, one thing is fixed in advance; for an agent, the model decides it live, at each step. In one or two words, name that thing: the one that decides which step happens next."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Picture a task whose steps and their order are always the same. A fixed workflow and an agent could both be built to do it. In a few words, name the main advantage the fixed workflow has, in terms of how sure you can be about what it will do before you run it."
+    }
+  ]
+}

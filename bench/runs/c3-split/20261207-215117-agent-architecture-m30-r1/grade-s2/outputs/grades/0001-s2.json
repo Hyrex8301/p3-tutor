@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is defined by the loop itself, where the model picks an action, it runs, and the result comes back, not by a bigger model or a longer prompt. That loop is exactly what turns your booking assistant from something that answers into something that acts."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, the model's output at that moment is a structured request naming check_calendar and its arguments; it never touches the booking system itself. That request is the thing the program around it reads and actually runs."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The fix is a step limit that ends the loop and hands it back to a person, since repeating the same failing step won't suddenly work differently on try forty-one. Picking \"run longer\" assumes effort alone fixes it, like a climber repeating a failed move instead of resetting - that's what we'll retest."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool calls plus the final-answer call. But you wrote that the model \"runs\" each tool itself - it's the program that runs check_calendar, search_manuals and check_training_record, and the model only requests one per call; that's the part we'll check again."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Nailed both halves: the result goes back into the model's next input, and that's precisely so it can decide what to do next or write the final answer. Your group-chat comparison fits well - each model call is like taking your turn once you've seen what came before."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got half of it: the model does read the tool's name. But it's given the whole description - name, purpose and parameters - and matches on all of that, like reading a Development Card in Catan instead of judging it by its title alone - that's the half we'll retest."
+    }
+  ],
+  "summary": "You've got the agent loop down, and that a tool's result flows back into the model's next input so it can decide what's next. Two things to lock in: knowing when to stop a loop that isn't making progress, and being exact that the model only requests a tool by its full description - it doesn't run the tool, and it doesn't pick by name alone. We'll retake both next time."
+}

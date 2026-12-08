@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Everything that counts toward the window is listed: the system prompt, message history, tool definitions (used or not), tool results, and the model's own output. The only thing truly outside the window is text the agent never retrieved at all — the rest of the manual, which search_manuals didn't return, was never loaded in. Picking (a) shows the misconception that an unused tool's definition doesn't cost context; it is sent on every call regardless.",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "Inside one session, each step appends to the conversation instead of replacing it, so step 7's input carries the full history: the original question plus all 5 earlier tool results. Nothing is dropped automatically; only a deliberate step like compaction would shrink that history, and none has happened here. Answering fewer than 5 suggests the misconception that each step only sees the most recent result."
+    },
+    {
+      "id": "q3",
+      "answer": "Because more tokens in the window reduce how reliably the model can recall any one piece of it (context rot), and irrelevant tokens add nothing useful while still taking up some of that budget.",
+      "accepted": [
+        "Context rot: recall gets worse as the context grows, regardless of relevance, and irrelevant text adds tokens that crowd out what matters without helping.",
+        "More tokens make recall less reliable even if they're relevant; irrelevant ones make it worse for no benefit."
+      ],
+      "rationale": "Full credit needs both parts: that recall degrades simply from more tokens (context rot), and that irrelevant material makes this worse because it adds nothing in return. An answer that says only 'it distracts the model' without naming that volume itself degrades recall is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "A new session starts with an empty context window. Since nothing was written to storage after Tuesday's chat, there is nothing for Wednesday's session to read back in, so the bot knows nothing about it. Options (b) and (c) both assume the model itself retains something between sessions without anything being saved — the exact misconception this lesson corrects (M3), whether applied to the whole chat or just the final answer.",
+      "distractors": {"b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Memory across sessions needs two deliberate steps: a program writes the fact to storage, and a later session's program reads it back in before the next call. Writing alone does not change what the model sees; if Thursday's session never loads the file, the model has no way to know about it. Option (b) shows M3 (treating a saved fact as automatically available to the model), and (c) invents a step-count rule that has no basis in anything taught.",
+      "distractors": {"b": "M3"}
+    }
+  ]
+}
