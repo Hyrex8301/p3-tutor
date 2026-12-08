@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M3",
+        "why": "Alex picked giving slack so the fall is softer. On top rope, you take rope and lock off with your brake hand so they don't fall too far."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "60 meters is double the 30-meter route, the shortest rope that goes up and back down."
+      },
+      {
+        "id": "q3",
+        "verdict": "wrong",
+        "misconception": "M5",
+        "why": "Alex believes a Grigri locks by itself. The brake hand stays on the brake strand with a Grigri too, as the backup for when the cam doesn't grab."
+      },
+      {
+        "id": "q4",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Alex gives the right call but not why. Both parts are needed for full credit."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "\"They want a break\" means the climber wants to rest on the rope, and taking up all the slack and holding them makes the rope taut. Both parts are there, in climber's words."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Not getting pumped, with the skeleton holding you instead of the muscles, is conserving energy, said differently."
+      }
+    ]
+  }
+}

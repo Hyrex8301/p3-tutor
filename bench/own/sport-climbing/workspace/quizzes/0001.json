@@ -1,0 +1,80 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Top-rope safety",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "On top rope, your climber yells \"Falling!\" What should you do as the belayer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take rope and lock off with your brake hand so they don't fall too far."
+        },
+        {
+          "id": "b",
+          "text": "Grab the rope above the belay device to make sure that you are holding onto the rope with both hands."
+        },
+        {
+          "id": "c",
+          "text": "Yell \"I got you,\" and don't change anything."
+        },
+        {
+          "id": "d",
+          "text": "Give them slack so the fall is softer."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A route is 30 meters tall. What's the shortest rope, in meters, that lets you lower the climber back to the ground?",
+      "unit": "meters"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Why does the brake hand never leave the rope?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's more comfortable down there."
+        },
+        {
+          "id": "b",
+          "text": "Holding the brake strand is what stops the rope from running through the device, so it's the protection between the climber hitting the ground or not."
+        },
+        {
+          "id": "c",
+          "text": "A Grigri locks by itself, so the brake hand only matters with other belay devices."
+        },
+        {
+          "id": "d",
+          "text": "Your brake hand can leave the brake strand as long as you're holding the rope above the Grigri or belay device."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O1",
+      "stem": "What should you say to your belayer before you fall, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "What does \"Take!\" mean when your climber yells it, and what do you do?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Why should you climb with straight arms when you can?"
+    }
+  ]
+}

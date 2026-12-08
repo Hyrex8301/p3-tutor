@@ -1,0 +1,80 @@
+{
+  "id": "sport-climbing",
+  "title": "Learning to Lead",
+  "learner_summary": "Someone who has gone top-rope climbing with their friends, including outdoors, but has never done any of the setup themselves: their friends tie the knot for them and hook them up to all the gear they need. They trust their friends, who have been climbing for a long time, to make sure they don't fall off the wall and that everything is done correctly and safely. They don't know how to deal with an anchor at the top or use one yet.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Demonstrate safe rope management and proper climbing technique, know how belaying works, and fall in a controlled way."
+    },
+    {
+      "id": "O2",
+      "text": "Set up to lead: flake the rope, tie in properly, load the belay device, and complete partner checks."
+    },
+    {
+      "id": "O3",
+      "text": "Climb on lead: climb smoothly, clip every draw, avoid back-clipping and Z-clipping, manage the rope's position, and clip the anchors."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "Before climbing, run the rope through a carabiner or through your hands to check it for damage, such as core shots."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Tie a stopper knot at the end of the rope."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "The climber ties the rope directly into both tie-in points of their harness using a figure-8 knot."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "Do not belay unless the belay carabiner is locked: verify that its gate is locked."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "When lead climbing, the rope is already set up at the top, as it is on top rope.",
+      "correction": "When lead climbing, the climber carries the rope up with them; it is not set up at the top."
+    },
+    {
+      "id": "M2",
+      "text": "In sport climbing, the climber places their own gear.",
+      "correction": "In sport climbing, the climber does not set their own gear; climbing where you place your own gear is called traditional, or trad, climbing."
+    },
+    {
+      "id": "M3",
+      "text": "On top rope, giving slack makes the fall softer.",
+      "correction": "On top rope, you take in as much rope as possible so they don't fall too far."
+    },
+    {
+      "id": "M4",
+      "text": "A rope as long as the route is enough.",
+      "correction": "The rope has to go up and back down, so it needs to be at least double the route's height."
+    },
+    {
+      "id": "M5",
+      "text": "A Grigri locks by itself, so the brake hand only matters with other belay devices.",
+      "correction": "The brake hand stays on the brake strand with a Grigri too: it's the backup for when the cam doesn't grab."
+    },
+    {
+      "id": "M6",
+      "text": "Holding the rope above the belay device is as good as holding the brake strand.",
+      "correction": "Only the brake hand on the brake strand, below the device, stops the rope from running through it."
+    }
+  ]
+}

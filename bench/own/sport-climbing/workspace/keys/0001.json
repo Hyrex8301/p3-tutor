@@ -1,0 +1,54 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "You want to take in as much rope as possible and lock off with your brake hand so they don't fall too far, since a shorter fall is less likely to hit the wall, a ledge or the ground, or end up scaring them.",
+      "distractors": {
+        "b": "M6",
+        "d": "M3"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 60,
+      "tolerance": 0.5,
+      "rationale": "It's at least 60 meters of rope because the rope has to go up and back down, so it needs to be double the route's height, and the more the merrier. An answer of 30 shows M4."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The brake hand is the protection between the climber hitting the ground or not: it's what stops the rope from running through the device, so you always have to be holding the brake strand, below the Grigri. With a Grigri, it's the backup for when the cam doesn't grab.",
+      "distractors": {
+        "c": "M5",
+        "d": "M6"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": "\"Take\" or \"Falling,\" because you want your belayer to know that you're about to fall so they can keep you safe.",
+      "accepted": [
+        "\"Falling,\" so your belayer knows you're about to fall and can keep you safe.",
+        "\"Take,\" so your belayer knows you're about to fall and can keep you safe."
+      ],
+      "rationale": "You want your belayer to know that you're about to fall, and they want to keep you safe, so it's important that they know you're going to fall. Both parts are needed for full credit: what you say (\"Take\" or \"Falling\") and why (so your belayer knows you're about to fall and can keep you safe); one part alone is partly right."
+    },
+    {
+      "id": "q5",
+      "answer": "It means the climber wants the rope taut, so you take in the rope and make it tight.",
+      "rationale": "When your climber yells \"Take,\" you're going to take in the rope, or make the rope taut and tight. Both parts are needed for full credit: what \"Take!\" means (the climber wants the rope taut) and what you do (take in the rope and make it tight); one part alone is partly right.",
+      "accepted": [
+        "Take in the rope, or make the rope taut and tight."
+      ]
+    },
+    {
+      "id": "q6",
+      "answer": "To conserve energy.",
+      "accepted": [
+        "It's a lot easier to climb with your arms straight and move your hips and feet, to conserve energy."
+      ],
+      "rationale": "It's a lot easier to climb with your arms straight and move your hips and feet and everything else, to conserve energy."
+    }
+  ]
+}
