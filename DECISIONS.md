@@ -45,7 +45,7 @@ I wouldn't say that any of the reviewers earned its cost, as they were much more
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+Against my own ratings, the lesson did not get better. However, when I'm looking at it, I do think that the lesson did get better. I think overall the lesson looks and feels better, but if we're going specifically off ratings, it did not improve. The split cost an extra 5 minutes, and it went from $5.61 to $6.14 in teach. It also went from 9.39 million tokens to 10.68 million tokens in teach. When looking at my ratings and at the cost, I don't think I would pay that price again, as the ratings did not go up.
 
 ---
 
