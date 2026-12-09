@@ -104,4 +104,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+What I tried is to run with Haiku instead of Sonnet. Only on the lesson writer, lesson reviewer, and grade reviewer. And with no quiz reviewer. We got rid of that. So I would be more likely to see a drop in the lesson quiz and grading, but the tutor replies use the same setup in both of them, so they should stay around the same. After this run was complete, out of all jobs, the final was $9.85, while the cheaper model was $6.43, or 35% less. The token cost was 26% fewer, going from 14 million to 10.4 million, and the time it took went from 71.1 minutes down to 47 minutes, which is 34% less. The largest savings were in the lesson and the quiz, and the grading saved $0.58. However, the cheaper model made the same grading mistake in both runs. It graded the answer as correct where the true grade is partial. However, I think due to it costing so much less and taking a lot less time, I think it would be worth it to include it.
