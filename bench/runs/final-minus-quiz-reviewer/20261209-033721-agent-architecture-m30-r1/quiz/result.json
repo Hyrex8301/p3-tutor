@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 323618,
+  "stop_reason": "end_turn",
+  "session_id": "2a9f429a-18c9-4514-8a56-7a4ea394bd66",
+  "total_cost_usd": 0.6440976,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 60494,
+    "cache_read_input_tokens": 491308,
+    "output_tokens": 30382,
+    "output_tokens_details": {
+      "thinking_tokens": 22223
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 60494,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 115,
+        "cache_read_input_tokens": 77551,
+        "cache_creation_input_tokens": 1441,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1441
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 20,
+      "outputTokens": 30382,
+      "cacheReadInputTokens": 491308,
+      "cacheCreationInputTokens": 60494,
+      "webSearchRequests": 0,
+      "costUSD": 0.6440976,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 22223,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019TXf7Qpb4qgvErbFp4ix6o",
+      "tool_input": {
+        "command": "echo \"--- ROOT ---\" && ls -la && echo \"--- learning-records ---\" && ls -la learning-records/ 2>/dev/null && echo \"--- lessons ---\" && ls -la lessons/ 2>/dev/null && echo \"--- quizzes ---\" && ls -la quizzes/ 2>/dev/null && echo \"--- keys ---\" && ls -la keys/ 2>/dev/null && echo \"--- grades ---\" && ls -la grades/ 2>/dev/null && echo \"--- submissions ---\" && ls -la submissions/ 2>/dev/null && echo \"--- drafts ---\" && ls -la drafts/ 2>/dev/null",
+        "description": "List workspace directory contents"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_017NqGo9phXuRf7xgDEkLjmj",
+      "tool_input": {
+        "file_path": "/private/var/folders/gd/fn5n_m6s6v7281dvk_26n7340000gn/T/p3-ny5umtm1/keys/0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz **0002** is written, on objective O4 (workflows vs. agents). It has 4 multiple-choice items and 2 short-answer items, 6 total. Since there's no lesson yet for O4, this checks the objective directly, ahead of the lessons.\n\nIt's graded once you hand in answers to all six items — want to take it now in the chat?",
+  "ttft_ms": 2191,
+  "type": "result",
+  "duration_ms": 324048,
+  "uuid": "fff5e776-342f-4c60-9562-19fc960620dd",
+  "ttft_stream_ms": 1170,
+  "time_to_request_ms": 87,
+  "first_content_frame_ms": 1170,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

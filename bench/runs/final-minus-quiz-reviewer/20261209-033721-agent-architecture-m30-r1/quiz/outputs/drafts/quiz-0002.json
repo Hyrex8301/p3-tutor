@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who decides the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says, \"Our booking tool calls a language model, so it must be an agent.\" What is the correct way to check whether a system is actually a fixed workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "Check whether a language model gets called anywhere in the system"},
+        {"id": "b", "text": "Check how many tools or possible actions the system has"},
+        {"id": "c", "text": "Check whether the code or the model's own output decides the next step"},
+        {"id": "d", "text": "Check whether a person approves every action before it runs"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant always does the same three things in the same order for a booking request: look up the student's training record, check the calendar, then write a confirmation. The order and the three steps never change, no matter what each lookup finds. Is this a fixed workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the code runs the same three steps in order regardless of findings"},
+        {"id": "b", "text": "An agent, because writing the confirmation step calls a language model"},
+        {"id": "c", "text": "An agent, because the task calls three different tools along the way"},
+        {"id": "d", "text": "An agent, because no person approves the booking before it gets confirmed"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your coding assistant is given a failing test and told to fix it. Each time it is called, it looks at what has happened so far and itself decides whether to read a file, edit code, rerun the test, or stop and report success. Is this a fixed workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the same language model is called every time it acts"},
+        {"id": "b", "text": "A workflow, because there are only four actions it can choose between"},
+        {"id": "c", "text": "A workflow, because it runs without a person approving each action first"},
+        {"id": "d", "text": "An agent, because the model itself picks the next action from what it currently sees, including when to stop"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For the makerspace assistant, booking a specific machine always takes the same three checks in the same order, and that order rarely needs to change based on what the checks find. Which is the better reason to build this part as a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow is always more accurate than an agent, so it is always the better choice"},
+        {"id": "b", "text": "The steps and their order are predictable, so a workflow gives the same result for less cost and is easier to test"},
+        {"id": "c", "text": "The task calls three different tools, and a workflow is needed whenever more than one tool is used"},
+        {"id": "d", "text": "A workflow never calls a language model, so it is always cheaper no matter the task"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what is the one difference that separates a fixed workflow from an agent, no matter how many tools or language-model calls either one uses?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "You're adding a part to the assistant that answers open-ended questions from a 200-page manual: it must decide for itself which sections to search and how many times to look before it has enough to answer, since that depends on the question. In one or two sentences, would you build this as a fixed workflow or an agent, and what about the task makes that the right call?"
+    }
+  ]
+}

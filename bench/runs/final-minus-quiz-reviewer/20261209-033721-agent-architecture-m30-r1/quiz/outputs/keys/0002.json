@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The real test is who decides the next step, not whether a model is called, how many tools exist, or whether a person signs off: a workflow's code picks the next step in advance, while an agent's model picks it from what it currently sees. Picking a treats any model call as proof of agency (M1), b treats the number of options as the test (M3), and d treats human oversight as the test (M4).",
+      "distractors": {"a": "M1", "b": "M3", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The three steps and their order never change no matter what each lookup finds, so the code is deciding the sequence in advance - that's a workflow, even though one step calls a model. Picking b treats the model call as proof of agency (M1), c counts tools instead of checking who decides (M3), and d treats the lack of human approval as proof of agency (M4).",
+      "distractors": {"b": "M1", "c": "M3", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "At each step the model looks at what has happened so far and itself picks the next action, including when to stop - that is what makes it an agent. Picking a points at the model call instead of who decides (M1), b points at the size of the option set (M3), and c points at the lack of a person approving each step (M4).",
+      "distractors": {"a": "M1", "b": "M3", "c": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Because the steps and their order are already known and don't need to change based on results, a workflow gives the same reliable behavior for less cost and is easier to test - that predictability, not a universal rule, is why it fits here. Picking a overgeneralizes that workflows are always better (M2), c assumes workflow-vs-agent is about how many tools are used (M3), and d wrongly assumes a workflow never calls a model (M1).",
+      "distractors": {"a": "M2", "c": "M3", "d": "M1"}
+    },
+    {
+      "id": "q5",
+      "answer": "who decides the next step: fixed code in a workflow, the model itself in an agent",
+      "accepted": [
+        "the workflow's next step is fixed in code ahead of time, the agent's model decides its own next step",
+        "who controls the next step - code for a workflow, the model for an agent",
+        "in a workflow the code picks the next step in advance; in an agent the model picks it at run time"
+      ],
+      "rationale": "The only thing that separates a workflow from an agent is who decides the next step at run time: a workflow's code picks it in advance no matter what happens, while an agent's model picks it from what it currently sees. An answer about tool counts or how many model calls happen is checking the wrong thing (M1/M3)."
+    },
+    {
+      "id": "q6",
+      "answer": "an agent, because how many searches it needs and where to look depends on the question and what earlier searches find",
+      "accepted": [
+        "an agent - the number of steps can't be fixed in advance because it depends on what it finds",
+        "agent, since it has to decide its own next search based on results so far"
+      ],
+      "rationale": "The number of searches and which sections to check can't be fixed in advance here - it depends on the question and on what earlier searches turn up - so the model has to decide its own next step, which is what makes this an agent. An answer that says workflow, or gives no reason tied to that unpredictability, misses the deciding factor."
+    }
+  ]
+}
