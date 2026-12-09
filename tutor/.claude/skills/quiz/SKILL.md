@@ -42,7 +42,7 @@ Use Read, Glob and Grep to look around and Write to create files; no part of thi
    Never put a draft in `quizzes/` or `keys/`.
 9. **Check it yourself:** answer every item from its stem alone and compare with the key; rewrite any item where you hesitate or a careful expert could argue for a second answer.
    Check that the quiz holds no answer, that no item gives away another, and that no item repeats a practice question from a lesson.
-10. **Have it reviewed** in the review loop below, and wait for each review before you go on.
+10. **Have it reviewed once** in the review loop below, and wait for the review before you go on.
 11. **Write the final files once,** with the Write tool and never the shell: the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, with the same number as the drafts.
 12. **Finish** with a short message: the quiz's number, how many items of each type, and that it is graded once they hand in all their answers.
     Never put an answer or a hint at one in the message.
@@ -55,8 +55,9 @@ The `quiz-reviewer` subagent reads the drafts with a fresh context and a checkli
    Do not pass it your own reasoning or your answers to the items; the point is a reading without them.
    Wait for its report before you do anything else.
 2. **Revise:** fix every finding in the drafts, or write down why a finding is wrong.
-3. **Review again** if you changed anything, with the same kind of task message; stop after at most two reviews in all, or as soon as a review reports `Findings: 0`.
-4. **Record the loop** in `review-records/NNNN-quiz.md`, with the quiz's number: how many reviews ran, each finding by check and item, and what you changed for it or why you did not.
+3. **Do not review again:** one review in all, so the quiz finishes well inside its time.
+   After revising, go straight to writing the final files.
+4. **Record the loop** in `review-records/NNNN-quiz.md`, with the quiz's number: each finding by check and item, and what you changed for it or why you did not.
 
 ## Retakes
 
