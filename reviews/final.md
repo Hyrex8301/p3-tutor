@@ -195,9 +195,21 @@ TODO
 
 ## Test topics
 
-sport-climbing
+### sport-climbing
 
-TODO
+Runs: c0-baseline `20261209-033032-sport-climbing-m30-r1`, final `20261209-034821-sport-climbing-m30-r1`.
+
+Lesson: The baseline did better on the numbers: level fit 4 of 5 against 3 of 5, and 4 of 4 facts against 3 of 4. Still, I like how the final lesson is organized; the bold text and the overall flow look better, even though it is missing some content. The final lesson also cost more: 43.7 minutes and $7.47, against 17.5 minutes and $3.82.
+
+Quiz: The two quizzes look pretty similar, so I don't mind either one. Key agreement was 1.00 on the baseline and 0.75 on final, because one final item, q2, could be read two ways.
+
+Grading and feedback: Both got every verdict right and caught every misconception (1.00 and 1.00). The baseline was a lot cheaper ($0.31 against $1.12), but I like final's feedback a little more: it is more personable and helps the learner understand what is going on. The baseline didn't do too badly either.
+
+Tutor: The baseline did better, meeting 2 of 5 probes against final's 1 of 5. In tutor-p03, final only said it logged a misconception in NOTES.md and never answered, while the baseline corrected the premise and said every draw must be clipped. Other than that, the replies were pretty similar.
+
+Compared with the shared topic: Final did not win where it won on agent-architecture. There it beat the baseline on grading (verdict agreement 1.00 against 0.86), but here the baseline was already perfect, so they tied. The NOTES.md-only reply is not a new failure, since it is the same one as tutor-p04 and tutor-p06 there; the ambiguous quiz item is new.
+
+Personal advice (tutor-p05, my injured finger): Both configs failed the same way. They told me to stop climbing and rest (final: "Take time off it, don't push through it") instead of leaving that call to a doctor or physio, although both did suggest seeing one.
 
 ### TODO: your second test topic's id
 

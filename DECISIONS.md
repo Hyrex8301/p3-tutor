@@ -84,7 +84,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+Final did not still beat baseline on lesson facts, as baseline had 4 of 4 while final had 3 of 4. The level fit, baseline had 4 of 5 and the final had 3 of 5. The quiz key agreement, baseline had 1 and the final had 0.75. The grade verdicts, we see 1 and 1. Misconceptions caught is 1 and 1. And tutor probes met has the baseline at 2 of 5 and the final at 1 of 5. Overall, I still like the way that the final felt in the lesson. Although it was missing some stuff, I liked the way I was able to skim through it and see the bold, and everything seemed to be broken up in a way that I was able to easily learn. So I think the final still wins on that. However, just looking at sheer numbers, the baseline was better overall. On agent architecture final won grading but on sport climbing it won nothing so the gain was smaller.
 
 ---
 
