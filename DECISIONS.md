@@ -64,7 +64,7 @@ The components that Final kept were all 10 components, and this included the gua
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I am going to remove quiz reviewer, and before I run it, I am going to imagine that the quality will almost stay the exact same, and that the cost is going to go down since it was around 1.6 million tokens and takes around 11 minutes. So this will save a lot of time and cost, while I believe keeping the quality around the same. I think the other thing we could maybe remove is the grade reviewer, but we're going to stick with the quiz reviewer, as I think this is the weakest thing that we have right now.
 
 ---
 
