@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "This is a workflow because your code fixes which step runs when: check_training, then check_calendar, then combine, always in that order. The model is used to write the final sentence, but it never decides what happens next. Picking 'agent' for using a model (a) or two tools (c) shows the model's involvement or the tool count is being used as the test instead of who controls the sequence; picking 'workflow' because it is simple (d) shows task size, not control, is being used as the test.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2",
+        "d": "M3"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "This is an agent because the model itself now decides which tool to call first, whether to call both, and when it has enough to answer, rather than your code fixing that sequence. Picking (a) or (d) treats a side effect - more tools, or 'more advanced' - as the defining feature; picking (b) treats the problem's difficulty, not who controls the steps, as the test.",
+      "distractors": {
+        "a": "M2",
+        "b": "M3",
+        "d": "M4"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "Who decides what happens next: the code, or the model?",
+      "accepted": [
+        "whether the code or the model decides the next step",
+        "who controls what happens next, the code or the model",
+        "who owns the control flow, the code or the model",
+        "does the code fix the sequence of steps, or does the model choose it",
+        "is the order of steps fixed in code, or chosen by the model at each step"
+      ],
+      "rationale": "The one question that sorts a workflow from an agent is who is in charge of the next step and the stopping point: fixed code (a workflow) or the model itself (an agent). How many tools are involved or how hard the task feels follows from that, but is not the test itself."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When both steps and their order are already known, a workflow has nothing left for the model to decide: it runs the same fixed path every time, which costs less than paying a model to re-decide a path that never changes. Picking (b) assumes cost comes only from tool count, ignoring that an agent pays for the model to decide the path itself; picking (c) treats one architecture as always safer regardless of the task, instead of matching the choice to whether the steps are fixed; picking (d) assumes a workflow can never let the model decide anything, when a workflow can still use the model at one fixed step, such as picking between two slots, as long as the surrounding path stays fixed in code.",
+      "distractors": {
+        "b": "M2",
+        "c": "M4",
+        "d": "M5"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Because the right mix and order of checks depends on each student's own situation, no single fixed path covers every case, so the model has to decide, case by case, what to check and in what order. Picking (a) treats tool count as the reason; picking (b) treats difficulty, not who decides the steps, as the reason; picking (c) assumes a workflow can only ever call the model once, when a workflow can run several fixed model steps in a row, such as a check-then-combine pipeline.",
+      "distractors": {
+        "a": "M2",
+        "b": "M3",
+        "c": "M5"
+      }
+    },
+    {
+      "id": "q6",
+      "answer": "more model calls",
+      "accepted": [
+        "it makes more model calls",
+        "extra model calls",
+        "it needs more calls to the model",
+        "additional calls to the model",
+        "more LLM calls",
+        "it costs more because of the extra model calls",
+        "it is slower",
+        "higher latency",
+        "it takes longer because of the extra calls",
+        "more time"
+      ],
+      "rationale": "An agent has to call the model again at every point where it decides what to do next, so for the same task it typically burns more model calls than a workflow whose path is already fixed in code - which shows up as both higher cost and higher latency. An answer like 'it's less accurate' or 'it's riskier' is vague and does not name the mechanism."
+    }
+  ]
+}

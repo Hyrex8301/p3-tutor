@@ -1,0 +1,100 @@
+{
+  "duration_api_ms": 464637,
+  "stop_reason": "end_turn",
+  "session_id": "a124111d-9803-412f-9813-c52145bceead",
+  "total_cost_usd": 0.929445,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 40886,
+    "cache_read_input_tokens": 555198,
+    "output_tokens": 9572,
+    "output_tokens_details": {
+      "thinking_tokens": 2442
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40886,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 403,
+        "cache_read_input_tokens": 58026,
+        "cache_creation_input_tokens": 1358,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1358
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 44,
+      "outputTokens": 45144,
+      "cacheReadInputTokens": 630090,
+      "cacheCreationInputTokens": 116228,
+      "webSearchRequests": 0,
+      "costUSD": 0.929445,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 30217,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 2,
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded quiz 0001's first submission (`grades/0001-s1.json`):\n\n- **q1, q3 — correct.** You've got the agent loop itself and a real-world safeguard (step limits beat a bigger model or a sterner prompt).\n- **q2, q4 — wrong**, both the same mix-up: the model only ever *requests* a tool call, it doesn't execute it itself. That means each tool call is its own model call (so q4's answer is 4, not 1).\n- **q5 — partial.** You had \"the result goes back to the model\" right, but missed *why* — it becomes the model's next input so it can decide what to do next.\n- **q6 — partial.** Nailed how tool selection actually works (matching name/description to the request), but added that the model \"remembers\" past sessions on its own — it doesn't, unless the program stores and re-feeds that.\n\nThe one thing worth drilling before anything else: **who does the work, model or program.** That's q2 and q4 both. The memory misconception (q6) is also worth a flag since it's directly relevant to the context-and-memory topic coming up next in your mission.\n\nWant a retake on just the parts you missed (the model/program split, plus a quick check on q5's \"why\" and q6's memory claim)?",
+  "ttft_ms": 2050,
+  "type": "result",
+  "duration_ms": 465133,
+  "uuid": "172b4f4e-04aa-400d-88ac-d9b1ba5fbf7d",
+  "ttft_stream_ms": 1415,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 1415,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

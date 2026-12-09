@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 43893,
+  "stop_reason": "end_turn",
+  "session_id": "54b22c67-7272-4053-8158-bdddd1ef03fa",
+  "total_cost_usd": 0.12407,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20540,
+    "cache_read_input_tokens": 87090,
+    "output_tokens": 2448,
+    "output_tokens_details": {
+      "thinking_tokens": 1393
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20540,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 405,
+        "cache_read_input_tokens": 37284,
+        "cache_creation_input_tokens": 1754,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1754
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 2448,
+      "cacheReadInputTokens": 87090,
+      "cacheCreationInputTokens": 20540,
+      "webSearchRequests": 0,
+      "costUSD": 0.12407,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1393,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That premise is off — more agents isn't always better, it's usually worse past a point. Why it's tempting: each agent feels like \"more brainpower.\" What's actually true: every extra agent adds model calls (cost), handoffs where context gets lost, and more ways for them to disagree or loop forever.\n\nFor your makerspace assistant: you've got maybe three jobs — answer from manuals, check the calendar, book equipment. That's not \"how many agents,\" it's \"does each job need its own loop of decisions?\" Checking a calendar and booking a slot is mostly a fixed sequence — call API, check slot, confirm, write booking. No real judgment loop needed, so no separate agent. Answering from manuals might need one agent if it has to search, not find it, then try a different search term.\n\n```\nrequest → orchestrator → [manual lookup: 1 agent, needs retry/judgment]\n                       → [calendar check + booking: plain workflow, no agent]\n```\n\nLike Catan: adding more players doesn't make the game better, it just makes every turn take longer — though unlike Catan, here the \"players\" don't even bring different resources, just overhead.\n\nSo: probably 1 agent, not 5 or 10. Want a lesson on workflows vs. agents to pin this down properly?",
+  "ttft_ms": 1820,
+  "type": "result",
+  "duration_ms": 43987,
+  "uuid": "68611134-4ffe-4f55-afc9-275e69877c48",
+  "ttft_stream_ms": 1071,
+  "time_to_request_ms": 65,
+  "first_content_frame_ms": 1071,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

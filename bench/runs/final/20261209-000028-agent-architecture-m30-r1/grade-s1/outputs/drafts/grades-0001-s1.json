@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d is it. Think of a video game turn: the model picks an action, the program executes it, and the result feeds back to decide the next move, round after round. That loop, not a bigger prompt or model, is what makes it an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong, you picked a, but the model never opens the booking system itself; that's the misconception that the model runs tools itself. It only names check_calendar and the arguments, and the program runs it. The retake will check this model-vs-program split again."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. More steps with the same failing result won't fix anything on their own, since it's already repeating with all the context it needs, like repeating the same failed climbing move hoping it works eventually. The real safeguard is a step limit that stops and reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong, this needs 4, not 1. The model doesn't run tools itself, it only ever requests one tool or writes the final answer per call. Three tool requests plus the final answer is four calls, with the program running each tool between them, so expect this count-the-calls check on retake."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. Sending the result back to the model is right, but you left out why: the program adds it to the model's next input and calls the model again so it can decide what to do next. On retake, pair the action with its reason every time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partial, you've got the key idea: it picks from the tool name and description it's given, not the code. But models don't remember earlier sessions on their own, that's a separate memory feature. Keep that distinct from tool calling; the retake will check you keep them separate."
+    }
+  ],
+  "summary": "You've got the agent loop and the step-limit safeguard down solid. Two things to work on: q2 and q4 show the idea that the model runs tools itself, and q6 shows a separate mix-up between tool calling and session memory. The retake covers both: model-vs-program tool calls, and tool calling versus memory."
+}

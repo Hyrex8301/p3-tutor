@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the assistant, \"How many hours of drill-press training do I still need?\" The program calls check_training_hours(student) and gets back a result. Which of these does NOT count toward that call's token total?",
+      "options": [
+        {"id": "a", "text": "The system prompt describing the assistant's role"},
+        {"id": "b", "text": "The training-hours result the tool just returned"},
+        {"id": "c", "text": "A page of the drill-press manual that was never sent"},
+        {"id": "d", "text": "The student's question, typed just now"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A booking request takes four tool-call steps in one run before the assistant answers. Compared to the first call, what does the fourth call send, by default?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result, since older ones are no longer needed"},
+        {"id": "b", "text": "A short summary the model wrote of the earlier three steps"},
+        {"id": "c", "text": "Everything the first three calls sent, plus the fourth step's new content"},
+        {"id": "d", "text": "Nothing extra; token use stays flat across every step of one run"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run, call 1 sends 300 tokens in total. For call 2, the program resends everything call 1 sent, adds the first tool's 150-token result, and adds 80 tokens of new assistant text. How many tokens does call 2 send in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant needs two things: the exact torque spec from page 40 of the drill-press manual, and a running count of how many students are currently certified on the drill press. Which pairing is right?",
+      "options": [
+        {"id": "a", "text": "Torque spec from retrieval; certified count from a note the agent keeps"},
+        {"id": "b", "text": "Torque spec from a note the agent keeps; certified count from retrieval"},
+        {"id": "c", "text": "Both should come from retrieval, since both are factual"},
+        {"id": "d", "text": "Both should come from a note, since both must be exact"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student finishes laser-cutter training on Monday. On Thursday, a new session starts and the assistant correctly says the student is already trained, without asking again. In one or two sentences, what must the program have done between Monday and Thursday for that to be possible?"
+    }
+  ]
+}

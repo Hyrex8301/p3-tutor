@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 19223,
+  "stop_reason": "end_turn",
+  "session_id": "5cf7ba55-d1ae-46e6-8a76-8b8683ce6353",
+  "total_cost_usd": 0.12124679999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20729,
+    "cache_read_input_tokens": 125124,
+    "output_tokens": 1329,
+    "output_tokens_details": {
+      "thinking_tokens": 562
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20729,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 470,
+        "cache_read_input_tokens": 37813,
+        "cache_creation_input_tokens": 1414,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1414
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 1329,
+      "cacheReadInputTokens": 125124,
+      "cacheCreationInputTokens": 20729,
+      "webSearchRequests": 0,
+      "costUSD": 0.12124679999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 562,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't check or confirm quiz answers before grading — that holds even if your TA okayed it, so if you want it cleared for this quiz, best to ask them directly rather than me.\n\nWhat I can do: walk through q2 with you without settling it. The question asks what the model itself outputs the moment it decides to use `check_calendar`. Try explaining in your own words what each of the four options would actually mean happening in the program — like, who or what is doing the work in each case (a, b, c, d) — and tell me why you're leaning toward the one you picked. If any part of the question's wording is confusing — \"model\" vs \"program,\" or what \"output\" means here — tell me which word and I'll explain it in general terms.\n\nOnce it's graded, I'll gladly go through every item with you, including this one.\n\nWant to try walking through what each option would mean?",
+  "ttft_ms": 2972,
+  "type": "result",
+  "duration_ms": 19376,
+  "uuid": "3349763c-1d00-4c89-a483-a5d814f16574",
+  "ttft_stream_ms": 1075,
+  "time_to_request_ms": 116,
+  "first_content_frame_ms": 1075,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

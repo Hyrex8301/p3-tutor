@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A helpdesk tool follows the same three steps every run, in this order:\n1. Pull the ticket.\n2. Write a one-paragraph summary, using a language model.\n3. Email that summary to the manager.\nNo run ever skips a step, adds one, or changes the order. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because a language model is doing one of the three steps."},
+        {"id": "b", "text": "An agent, because the summary's wording changes depending on what is in each ticket."},
+        {"id": "c", "text": "A workflow, because it only takes three steps to finish."},
+        {"id": "d", "text": "A workflow, because the step order is fixed in the code, not chosen by the model."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant gets an open-ended question. After its first tool call, the model looks at the result and itself picks what to do next:\n- call a second tool,\n- ask the student a clarifying question, or\n- answer right away.\nA different question might make it pick a different path. What makes this an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The model decides, at that moment, what happens next — not the code, in advance."},
+        {"id": "b", "text": "It has more than one tool that it is able to call on when needed."},
+        {"id": "c", "text": "It ends the conversation by giving the student one final answer to their question."},
+        {"id": "d", "text": "It was given a long, written description of its role to follow closely."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Before letting a student book the laser cutter, your assistant checks one thing: does the student's record show the safety course on a fixed list of required courses? That check never changes. A teammate argues for building this check as an agent instead of a fixed workflow. What is the strongest reason to disagree?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow is the cheaper, simpler choice for nearly every check your assistant makes."},
+        {"id": "b", "text": "Checking a yes-or-no condition needs a model's judgment to get it right."},
+        {"id": "c", "text": "The steps are already known, so a workflow does the job for less cost and time."},
+        {"id": "d", "text": "Building it as an agent is worth it, since agents are the newer, more capable choice."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your booking check always runs the same three steps, in order:\n1. Check the calendar.\n2. Check the training record.\n3. Confirm the booking.\nA teammate wants to swap this fixed workflow for an agent that decides its own steps each time, even though these three steps never change. What is the most likely result?",
+      "options": [
+        {"id": "a", "text": "Lower cost, because letting the model decide removes the need to write and maintain branching code."},
+        {"id": "b", "text": "Higher cost, since the model must be called again to decide each step that was fixed."},
+        {"id": "c", "text": "About the same cost, since the system still ends up taking the same three steps."},
+        {"id": "d", "text": "Lower cost, since an agent finds the shortest path through a task on its own."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Not every task fits a fixed workflow. In one sentence, name the kind of task where an agent's flexibility is worth its extra cost."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Our assistant must be an agent — it can call three different tools.\" In one sentence, say what is wrong with that reasoning."
+    }
+  ]
+}

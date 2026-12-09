@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Within one run, each new call carries forward everything added so far; the second call sees the original question plus the tool request and result that just came back, not a reset or an unrelated flood of other data.",
+      "distractors": {"a": "treats the model as stateless within its own run, as if each call starts over"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A bigger window raises the ceiling but does not change what's actually put into it; unrelated or stale text still dilutes the model's attention (context rot), so the confusion persists until the context itself is trimmed to what the question needs.",
+      "distractors": {"a": "assumes a bigger window is always used well, the core context-rot mix-up"}
+    },
+    {
+      "id": "q3",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "The first tool's result is added to context starting with call 2 (the call right after it comes back) and stays present in call 3 as well, since context only grows within a run; it is not present in call 1, before the tool ran."
+    },
+    {
+      "id": "q4",
+      "answer": "the assistant has to read the notes file back in at the start of that new session",
+      "accepted": ["it must load the notes file when the session starts", "the program has to reload the file at the start of the session", "the new session has to read that file back in"],
+      "rationale": "A session's context window is empty when it starts; a fact written to disk only reaches the model if something explicitly reads it back in as part of that session's first steps. An answer that says the model 'remembers' without mentioning a read step shows the cross-session mix-up from the lesson."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Embeddings represent meaning, and similarity search ranks chunks by how close their meaning is to the question, so a differently worded question can still land on the right section; plain keyword search, which only matches exact words, would miss it.",
+      "distractors": {"a": "treats similarity search as random rather than meaning-ranked", "c": "confuses retrieval from the manual's current text with the model's training-time knowledge"}
+    }
+  ]
+}

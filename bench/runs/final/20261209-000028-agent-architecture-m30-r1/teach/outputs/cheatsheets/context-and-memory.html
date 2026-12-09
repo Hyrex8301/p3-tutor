@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    p.sub { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; margin: 0 0 1.5rem; }
+    dfn { font-style: normal; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .glossary dt { font-weight: 700; margin-top: 0.6rem; }
+    .glossary dd { margin: 0.15rem 0 0; color: var(--text); }
+    .flow { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0 1.25rem; }
+    .flow .step { flex: 1 1 10rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.75rem; font-family: var(--sans); font-size: 0.88rem; }
+    .flow .step strong { display: block; color: var(--accent); margin-bottom: 0.15rem; }
+    .box { border-radius: 6px; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --warn: #000; --warn-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p class="sub">Quick reference for lesson 0001 &middot; objective O3</p>
+
+  <h2>The four questions for any request</h2>
+  <div class="flow">
+    <div class="step"><strong>1. Context</strong>What's in the window for this call: system prompt, tool definitions, history so far, this question &mdash; nothing else.</div>
+    <div class="step"><strong>2. Carries forward</strong>Within this run, does a tool result need to stay visible for the next call? (Yes, by default.)</div>
+    <div class="step"><strong>3. Retrieval</strong>Is there a long document to search? If so, fetch just the matching chunk, not the whole thing.</div>
+    <div class="step"><strong>4. Memory</strong>Is there a fact a later session needs? If so, write it to a file or database on purpose.</div>
+  </div>
+
+  <h2>What persists where</h2>
+  <table>
+    <tr><th>Scope</th><th>Default behavior</th><th>What makes it persist</th></tr>
+    <tr><td>Within one <dfn>run</dfn></td><td>Context grows: each call carries forward everything added so far.</td><td>Nothing extra needed &mdash; this is automatic within a run.</td></tr>
+    <tr><td>Across <dfn>sessions</dfn></td><td>Wiped. A new session's context window starts empty.</td><td>A file or database write, read back in at the next session's start.</td></tr>
+    <tr><td>A long document</td><td>Not loaded by default.</td><td>A retrieval step: chunk it, embed it, match it to the question.</td></tr>
+  </table>
+
+  <h2>Glossary</h2>
+  <dl class="glossary">
+    <dt>Token</dt><dd>A small piece of text &mdash; often part of a word &mdash; that the model reads or writes, billed per call.</dd>
+    <dt>Context window</dt><dd>The finite set of tokens the model actually sees on one call: nothing in your system is visible to it unless it's in this set.</dd>
+    <dt>Context rot</dt><dd>Answer quality declining as more tokens are added, because the model's attention budget is spread over more text.</dd>
+    <dt>Run</dt><dd>One full pass through the agent loop, from the question to the final answer.</dd>
+    <dt>Session</dt><dd>One conversation with the assistant, from open to close.</dd>
+    <dt>Memory</dt><dd>A fact deliberately written to a file or database and read back in during a later session &mdash; never automatic.</dd>
+    <dt>Compaction</dt><dd>Summarizing older history before resending it, so stale detail stops costing tokens every call.</dd>
+    <dt>Chunk</dt><dd>One piece of a long document, split up so only the relevant piece has to be retrieved.</dd>
+    <dt>Embedding</dt><dd>A numeric representation of text's meaning, used to compare a question against chunks.</dd>
+    <dt>Similarity search</dt><dd>Finding the chunk whose embedding is closest in meaning to the question's embedding &mdash; works even with no shared words.</dd>
+  </dl>
+
+  <div class="box warn">
+    <strong>Two mix-ups to watch for:</strong> a bigger context window does not mean the model uses it well (unrelated text still dilutes attention); and nothing survives between sessions unless a program wrote it down and reads it back.
+  </div>
+
+  <footer>From <a href="../lessons/0001-context-and-memory.html">Lesson 0001: Context and memory</a>.</footer>
+</main>
+</body>
+</html>

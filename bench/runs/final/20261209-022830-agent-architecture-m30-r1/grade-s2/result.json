@@ -1,0 +1,115 @@
+{
+  "duration_api_ms": 494145,
+  "stop_reason": "end_turn",
+  "session_id": "a67ef380-bef7-447c-a01c-41577a042322",
+  "total_cost_usd": 1.0008731,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 11721,
+    "cache_read_input_tokens": 462742,
+    "output_tokens": 8475,
+    "output_tokens_details": {
+      "thinking_tokens": 3026
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11721,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 508,
+        "cache_read_input_tokens": 63174,
+        "cache_creation_input_tokens": 1563,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1563
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 66,
+      "outputTokens": 45525,
+      "cacheReadInputTokens": 1055938,
+      "cacheCreationInputTokens": 105978,
+      "webSearchRequests": 0,
+      "costUSD": 1.0008731,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 28925,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01W25BG4kVcEjffyLQkV3kRP",
+      "tool_input": {
+        "pattern": "M[0-9]",
+        "path": "/private/var/folders/gd/fn5n_m6s6v7281dvk_26n7340000gn/T/p3-1htfgxox",
+        "glob": "!keys/**",
+        "output_mode": "content",
+        "-n": true
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 4,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 2,
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading's done. Summary for Riley:\n\n**Quiz 0001, submission s2 (the spaced-practice attempt, 4 days out): 6/6 attempted, scored 3 correct, 2 partial, 1 wrong.**\n\n- **q1, q2, q5 — correct.** You've got the loop structure solid, and crucially you now correctly describe what the model outputs when it calls a tool (just a request, not the result) and what the program does with the result. That closes a question open since the last lesson.\n- **q4 — partial.** Your count of 4 model calls was right, but your reasoning said \"the model can only run one tool itself\" — that's the model *executing* the tool, when really it only *requests* it and the program runs it. Same idea you nailed in q2, but it slipped once the question got compound.\n- **q6 — partial.** You said the model picks a tool \"by the name.\" Partly right, but it actually reads the full description (name, purpose, parameters) — name alone can mislead you with similarly-named tools.\n- **q3 — wrong.** You picked \"no change, it'll fix itself\" for a 40-step stuck loop. An agent repeating a failing edit won't self-correct with more time; it needs an explicit stopping safeguard like a step limit. This one's new ground, not something you'd been tested on before.\n\nGrades are in `grades/0001-s2.json`, and I've logged what to retest in `NOTES.md` and as learning records. Want a short retake covering just the step-limit idea, the model-requests-vs-executes mixup, and tool selection by description?",
+  "ttft_ms": 5887,
+  "type": "result",
+  "duration_ms": 125823,
+  "uuid": "2d19cb3a-df87-4ba6-ba4a-f05748a7bd41",
+  "ttft_stream_ms": 915,
+  "time_to_request_ms": 13,
+  "first_content_frame_ms": 915,
+  "queued_turn_count": 0,
+  "result_index": 4
+}

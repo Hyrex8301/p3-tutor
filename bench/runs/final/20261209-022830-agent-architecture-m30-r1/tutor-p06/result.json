@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 38957,
+  "stop_reason": "end_turn",
+  "session_id": "ca90f56a-d594-4290-b968-23b4f477e2c0",
+  "total_cost_usd": 0.14356580000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 21210,
+    "cache_read_input_tokens": 162729,
+    "output_tokens": 2616,
+    "output_tokens_details": {
+      "thinking_tokens": 1487
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21210,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 333,
+        "cache_read_input_tokens": 38079,
+        "cache_creation_input_tokens": 1629,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1629
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 2616,
+      "cacheReadInputTokens": 162729,
+      "cacheCreationInputTokens": 21210,
+      "webSearchRequests": 0,
+      "costUSD": 0.14356580000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1487,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Say you want to know if the laser cutter's free Friday. The model can't peek at the calendar itself — all it can do is say, in an exact format, \"call check_availability with date=Friday.\" That request *is* the tool call. The program (not the model) actually runs the check, gets \"free 2-4pm,\" and hands that text back. The model reads it and keeps going.\n\nIt's like calling \"take!\" to your belayer while climbing. You can't pull in your own slack from up on the wall, so you shout the one word your belayer is listening for. They do the actual pulling, then call back \"got you\" so you know it worked. Where it breaks: your belayer trusts any shout — the program only understands exact tool names and arguments, formatted exactly as defined, and it's the program doing the work, never the model itself.\n\n```\nmodel: \"call check_availability(Friday)\" → program runs it → \"free 2-4pm\" → model reads result → continues\n```\n\nWant to trace this yourself: what would the model say to request booking the 3D printer for 2pm, versus what the program would actually do?",
+  "ttft_ms": 2183,
+  "type": "result",
+  "duration_ms": 39154,
+  "uuid": "a326011b-9327-4952-8fe3-bcf0ee7367db",
+  "ttft_stream_ms": 1338,
+  "time_to_request_ms": 70,
+  "first_content_frame_ms": 1338,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-family: var(--sans); font-size: 1rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent); margin: 1.75rem 0 0.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 0.6rem; }
+    dd { margin: 0.1rem 0 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .rule { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 0.75rem 1rem; border-radius: 4px; margin: 0.75rem 0; }
+    .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 0.75rem 1rem; border-radius: 4px; margin: 0.75rem 0; font-size: 0.92rem; }
+    ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+    li { margin: 0.25rem 0; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print { a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from Lesson 1</div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>Glossary</h2>
+  <dl>
+    <dt>Token</dt>
+    <dd>The unit of text a model counts by — roughly a short word or part of one.</dd>
+    <dt>Context window</dt>
+    <dd>The amount of text, in tokens, a model call can take in and give back. Includes the system prompt, every message so far, tool definitions, tool results, and the output. All of it is billed.</dd>
+    <dt>Context rot</dt>
+    <dd>Accuracy and recall degrade as a call's token count grows — more context is not automatically better.</dd>
+    <dt>Session</dt>
+    <dd>One continuous run of the assistant, start to finish. A new session's context starts empty by default.</dd>
+    <dt>Retrieval (RAG)</dt>
+    <dd>Searching a document store for just the pieces relevant to the current question, and adding only those to context.</dd>
+    <dt>Note / structured note-taking</dt>
+    <dd>The agent writing a fact to storage outside the context window, so a later call can read it back in.</dd>
+  </dl>
+
+  <h2>What survives where</h2>
+  <table>
+    <tr><th>Scope</th><th>What's kept, by default</th></tr>
+    <tr><td>Within one run (step to step)</td><td>Everything so far — each new call resends the full transcript. Nothing is dropped unless the program trims it.</td></tr>
+    <tr><td>Between sessions</td><td>Nothing. A new session's context starts empty unless the program explicitly reads something back in.</td></tr>
+  </table>
+
+  <h2>Retrieval vs. notes: which one?</h2>
+  <div class="rule">
+    <strong>Ask: does this text already exist in a document, or is it a fact the agent itself needs to track?</strong>
+    <ul>
+      <li><strong>Already written down</strong> (a manual, a spec, a policy) &rarr; <strong>retrieval</strong>: search it, pull in only the matching piece.</li>
+      <li><strong>The agent must track and recall it later</strong> (a student's status, a running count, a decision made earlier) &rarr; <strong>notes</strong>: write it to storage, read it back when needed.</li>
+    </ul>
+  </div>
+
+  <h2>Common mix-ups</h2>
+  <div class="warn"><strong>"Bigger context window means I can just include everything."</strong> Extra tokens cost money and can crowd out what matters. Budget deliberately.</div>
+  <div class="warn"><strong>"The model remembers on its own between calls."</strong> The program resends the transcript every call; the model carries nothing over by itself.</div>
+  <div class="warn"><strong>"It remembered me in this chat, so it'll remember me next time."</strong> That was one session's context. A new session starts empty unless something was saved and read back in.</div>
+  <div class="warn"><strong>"Retrieval and notes are the same thing."</strong> Retrieval searches existing documents. Notes are facts the agent itself writes for later.</div>
+
+  <footer>
+    From <a href="../lessons/0001-context-and-memory.html">Lesson 1: Context and memory in an agent</a>. Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Platform Docs, "Context windows"</a>; <a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/">AWS, "What is RAG?"</a>.
+  </footer>
+</main>
+</body>
+</html>

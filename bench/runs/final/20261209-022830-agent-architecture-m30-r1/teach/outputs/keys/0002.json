@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only text actually included in the call counts toward its tokens; a manual page that was never sent costs nothing on this call. The system prompt, the tool result, and the new question are all part of what gets sent and counted, per the context window's components.",
+      "distractors": {"a": "M1", "b": "M1", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "By default, nothing is dropped between steps within one run: each new call resends everything sent before it, plus whatever is new, so the fourth call carries the first three steps' content as well as its own.",
+      "distractors": {"a": "M2", "b": "M2", "d": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": 530,
+      "tolerance": 5,
+      "rationale": "300 (everything call 1 sent) + 150 (the tool result) + 80 (new assistant text) = 530. The point is that call 2's total is call 1's total plus whatever is newly added, not just the new pieces on their own."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The torque spec is fixed text already written down in the manual, so retrieval (searching the manual and returning the matching section) is the right fit. The certified count is a fact the agent itself tracks and updates over time, which is exactly what a note is for. Swapping them (b), or routing both through the same mechanism (c, d), ignores the difference between searching an existing document and writing down a fact the agent maintains.",
+      "distractors": {"b": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "The program must have saved a note (a fact written to storage outside the context window) recording that the student finished training, and that note must be read back into the context at the start of Thursday's session.",
+      "accepted": [
+        "it saved a note about the training and read it back in on Thursday",
+        "the training status was written to persistent storage and loaded back before Thursday's session",
+        "a fact was saved outside the context window and fed back into Thursday's first call"
+      ],
+      "rationale": "A session's context does not carry forward on its own; by default Thursday's first call starts empty. For the assistant to know Monday's outcome, something must have been explicitly written to storage outside the context window on or before Monday, and the program must read it back in before answering on Thursday. An answer that says the model 'remembers' without mentioning a saved, re-loaded fact shows M2."
+    }
+  ]
+}

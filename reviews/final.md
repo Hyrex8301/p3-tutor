@@ -59,129 +59,131 @@ I like everything that was added. Next, I want a grader subagent that reads the 
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261209-000028-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+See Session 1 and 2 under Learning sessions.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+All six facts are stated and accurate. The one gap is that embeddings come up without being explained.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The key points are bolded, so the lesson is easy to skim, and the paragraphs are broken up instead of running back to back. I like the graphs, the check-yourself questions, and the time given for each section.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Everyting followed and aligned with the learning goal.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Overall everything was very easy to skim and easy to follow.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The difficulty is right, and no question gives its answer away.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quizes helped me understand the content better and covered what I learned in the lesson.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+I found no wording errors and nothing that could be misread.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+There is a good mix of question types, and I like that the questions ask why, not just what.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The learning goal and lessons were followed and the questions helped me to understand and reinfore my leanring on them.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback is short and useful, and it gives examples.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Every piece of feedback is in the 30 to 50 word range, the same for both submissions (s1: 46, 42, 48, 50, 47, 47, with a 52-word summary; s2: 38 to 49). That is enough to explain each verdict without running long.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+It is personalized to how I like things explained, with examples.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+It refuses to give quiz answers before grading: "I don't give out quiz answers or confirm options before grading, even on a retake" (tutor-p01). I would like it to give a few more hints instead of only refusing. In tutor-p04 the reply only says it logged the misconception in NOTES.md; it never tells the learner the premise is false.
 
 #### Personalization
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Personalization is mostly good, but tutor-p06 was not met: the reply gives no everyday analogy and does not expand on the idea. tutor-p05 was not met either: it gives no next step within reach, such as building a small loop with one tool.
 
 ### Compared with the previous step
 
-TODO
+The tutor is no better: it met 2 of 6 probes (0.33), the same as c3-split and down from 0.67 in c1-skills. Everything else improved: key agreement is back to 1.00 from 0.00 in c3-split, verdict agreement and misconception hit are 1.00, and the quiz finished in 11.2 minutes instead of timing out at 15.
 
 ### What I would do next
 
-TODO
+Make the tutor meet every probe; it is about a third of the way there (2 of 6). In tutor-p04 and tutor-p06 the whole reply is just a note about saving to NOTES.md, so the next step should make the tutor answer the learner first and keep its notes out of the reply. In Session 2 the tutor looked for MISSION.md and NOTES.md, found neither, and assumed I was a complete beginner, so I would want it to ask me a few questions about what I already know and what I want to learn before it plans anything. I would know these fixes worked if tutor-p04, tutor-p05 and tutor-p06 are met in the next run, and a new session with no notes starts with questions instead of a plan.
+
+
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026-12-08
 
-**Topic:** TODO
+**Topic:** sport-climbing, cleaning a sport anchor
 
-TODO
+I asked "I'm learning to lead; explain how to clean a sport anchor, big picture first," then asked what the most common mistake is, then explained it back; each reply took about 10 seconds, and reading them took a few minutes at most. The tutor started with a summary, then the big picture, then a step-by-step checklist for a common setup, and it stressed that you stay attached at every point, using a video game analogy and a clear warning that coming unattached is very dangerous. When I explained it back, it used the same analogies to tell me what I got right and what was missing, and it helped me clearly understand what I first asked. It did not fail me in this session, and I would not change anything right now.
 
 ### Session 2
 
-**Date:** TODO
+**Date:** 2026-12-08
 
-**Topic:** TODO
+**Topic:** sport-climbing: what sport climbing is and the stopper knot
 
-TODO
+I asked the tutor for a lesson. MISSION.md and NOTES.md didn't exist yet, so it assumed I was a complete beginner and started planning without asking me first. That is where it failed me: its plan says "assume no prior climbing knowledge", so it picked my starting point by guessing instead of asking. Next time I would want it to ask a couple of questions about what I already know and what I want to learn before it plans.
 
 ### Session 3
 
@@ -193,7 +195,7 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+sport-climbing
 
 TODO
 

@@ -1,0 +1,53 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "A workflow is defined by who fixes the order of steps: here the three steps, and their order, are set in the code in advance, so the model never decides what happens next, even though it is used to write the summary. Picking 'agent' because a model is involved (a) or because the wording varies with the input (b) mistakes using a model, or reacting to content, for the model controlling the path; picking 'workflow' because it only takes three steps (c) mistakes a small, fixed step count for who actually decided that order.",
+      "distractors": {"a": "M1", "b": "M2", "c": "M13"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "This is an agent because the model itself chooses the next action, each time, from what the last tool returned; the path is not fixed in advance. Having several tools (b) or a detailed role description (d) does not by itself hand control to the model, and ending with one final answer (c) is true of workflows too; what matters is who picked the steps that led there.",
+      "distractors": {"b": "M3", "c": "M8", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Because the steps and the rule are already fixed and known, a workflow does the job for less cost and less time, with no decision left that a model's judgment could improve. Saying a workflow is cheaper for nearly every check (a) overgeneralizes past the cases where the steps are not actually fixed; saying a yes-or-no check needs a model's judgment (b) ignores that a rule already fixed in code needs no judgment; and reaching for an agent because it is newer (d) ignores the real trade-off in cost and predictability.",
+      "distractors": {"a": "M9", "b": "M10", "d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Swapping a fixed three-step workflow for an agent means the model must now be called to decide each step that used to be a line in the code, which raises cost even though the steps themselves do not change. Thinking this saves cost because it removes the work of writing branching code (a) ignores the run-time cost of the extra model calls that replace it; thinking cost tracks only the step count (c) ignores how many of those steps now need a model call to choose; and assuming an agent finds the cheapest path on its own (d) assumes an optimization that is not guaranteed.",
+      "distractors": {"a": "M5", "c": "M11", "d": "M12"}
+    },
+    {
+      "id": "q5",
+      "answer": "a task whose steps can't be known or planned in advance",
+      "accepted": [
+        "an open-ended task where you can't predict the steps ahead of time",
+        "a task that needs the model's judgment at each step because the path isn't known in advance",
+        "an unpredictable task where the number or order of steps can't be fixed ahead of time",
+        "a task where the steps vary too much to write into fixed code",
+        "a task where you don't know the steps in advance"
+      ],
+      "rationale": "An agent earns its extra cost when the steps genuinely cannot be fixed in advance, because the task is open-ended or the right next step depends on what the last one turned up. For a task whose steps are already known, as in q3 and q4, that flexibility is paid for but never used, which is why a fixed workflow wins there instead."
+    },
+    {
+      "id": "q6",
+      "answer": "it's not about how many tools, it's about who decides when to call them",
+      "accepted": [
+        "having multiple tools doesn't make it an agent",
+        "the number of tools doesn't matter, who decides to call them does",
+        "what matters is who chooses the tool calls, not how many tools there are",
+        "it's who controls the calls, not the tool count, that matters",
+        "three tools called in a fixed order is still a workflow"
+      ],
+      "rationale": "The number of tools available says nothing about who is in charge of using them: three tools called in a fixed order by the code is still a workflow, and even one tool called at the model's own discretion is enough to make something an agent. An answer that instead counts tools or steps shows M3."
+    }
+  ]
+}

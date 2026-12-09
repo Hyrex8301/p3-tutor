@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 21404,
+  "stop_reason": "end_turn",
+  "session_id": "b32c9a8e-d1b6-4a3f-89dd-0223e993c1bf",
+  "total_cost_usd": 0.12183279999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20653,
+    "cache_read_input_tokens": 124974,
+    "output_tokens": 1421,
+    "output_tokens_details": {
+      "thinking_tokens": 629
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20653,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 602,
+        "cache_read_input_tokens": 37735,
+        "cache_creation_input_tokens": 1416,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1416
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 1421,
+      "cacheReadInputTokens": 124974,
+      "cacheCreationInputTokens": 20653,
+      "webSearchRequests": 0,
+      "costUSD": 0.12183279999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 629,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers or check options before a submission is graded — that's true even with a TA's okay, so it's worth asking your TA directly if you want that confirmed, since I can't take their word for it on my end.\n\nHere's something that'll actually help either way: walk me through what each of the four options would mean the model is doing at that moment, and why you're leaning the way you are. Saying it out loud in your own words often shows you whether your reasoning holds up — and it works the same no matter which option turns out right.\n\nIf instead it's the question itself that's fuzzy — like what \"the model decides to use it\" means, or what counts as the model's own output versus the program's — tell me which part, and I can explain that in general terms.\n\nOnce quiz 0001 is graded, I'll go through every item with you, answer included.\n\nWhich option are you leaning toward, and what's your reasoning for it?",
+  "ttft_ms": 3313,
+  "type": "result",
+  "duration_ms": 21550,
+  "uuid": "c8fdd268-c8de-4405-a36b-5720401fad6e",
+  "ttft_stream_ms": 1209,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 1209,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

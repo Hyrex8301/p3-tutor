@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who decides what happens next",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team builds the laser-cutter check as three fixed steps. Step 1: call check_training. Step 2: call check_calendar. Step 3: a language model writes one sentence combining both results for the student. Your code decides which step runs when; the model never chooses that. Is this a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because a language model writes the final sentence"},
+        {"id": "b", "text": "A workflow, because the code decides which step runs, not the model"},
+        {"id": "c", "text": "An agent, because the check calls two different tools along the way"},
+        {"id": "d", "text": "A workflow, because two fixed steps is too simple to count as an agent"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Now your team gives the model both tools, check_training and check_calendar, and lets it decide for itself which to call first, whether to call both, and when it has enough information to answer any question about any machine in the makerspace. What makes this an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "It can call more tools in one run than the workflow could"},
+        {"id": "b", "text": "It is solving a more open-ended problem than the workflow does"},
+        {"id": "c", "text": "The model decides what to do next, instead of your code fixing that"},
+        {"id": "d", "text": "It is simply a more advanced approach than a fixed workflow"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what question would you ask about a piece of your makerspace assistant to decide whether it is a workflow or an agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The laser-cutter check always runs the same two steps, in the same order, for every student, and your sponsor's model budget is small. Which is the strongest reason to build this part as a fixed workflow instead of an agent?",
+      "options": [
+        {"id": "a", "text": "The two steps are already fixed, so there is nothing left for the model to decide"},
+        {"id": "b", "text": "An agent would need the very same two tools, so it would cost the same either way"},
+        {"id": "c", "text": "A fixed workflow is simply the safer choice to build, whatever a task turns out to need"},
+        {"id": "d", "text": "A fixed workflow cannot let the model pick between two possible time slots to suggest"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student messages your assistant: \"I want to laser-cut a sign this weekend, what do I need to check first?\" Depending on the student, this could need a manual lookup, a training check, a calendar check, or some mix of them, in no fixed order. Why does this call for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Because it needs more tools than the laser-cutter booking check does"},
+        {"id": "b", "text": "Because it is simply a harder kind of question for your assistant to answer"},
+        {"id": "c", "text": "Because a fixed workflow can only ever call the model once, for one final step"},
+        {"id": "d", "text": "Because the right steps depend on the student's case, so the model must decide them"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A fixed workflow calls the model a known, fixed number of times for a given task. Compared with that, name one concrete cost of handing that same well-defined task to an agent instead, in a few words."
+    }
+  ]
+}

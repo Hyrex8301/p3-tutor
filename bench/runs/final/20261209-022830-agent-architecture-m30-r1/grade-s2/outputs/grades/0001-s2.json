@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d is the structural piece: a loop where the model picks an action, the program runs it, and the result feeds back in. A longer prompt or bigger model changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, c: the model just outputs a request naming check_calendar with the machine and date as arguments. The program then runs it and sends the result back - the model never touches the calendar or the tool's code itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The fix is a step limit that stops the loop and reports back, not running it longer. You picked 'no change, it'll fix itself eventually,' assuming an agent doesn't need a stopping condition. 40 identical failing steps won't improve; practice spotting what actually ends a stuck loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Right count, 4: three tool requests plus the final answer each take a separate model call. But saying the model 'runs' the tool itself overstates it - the model only requests it, the program executes check_calendar. A retake will check model requests versus program execution."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - the result goes back in as the model's next input, like checking the board before your next move in Catan, so the model can take its next turn and decide what to do with it. That's the whole loop in one sentence."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got part of it - the name is one clue. But the model actually reads the whole description it's given: name, purpose and parameters, and matches that to the request. A name like 'check_calendar' alone can still mislead, so practice using the full description to pick."
+    }
+  ],
+  "summary": "You've nailed the loop structure, tool-call outputs, and what the program does with a result - solid for a four-day gap without review. The gap is step limits: you still treat a stuck agent as something that just needs more time rather than something that needs a stopping condition. Expect a retake on that, and keep an eye on using the full tool description, not just its name, when picking a tool."
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - d. An agent is the loop itself: the model picks an action, the program runs it, and the result feeds back in, repeating until done. That loop structure is what separates an agent from a single model call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "When the model wants to use a tool, all it outputs is a structured request naming check_calendar plus the laser cutter and the date. The program is the one that actually runs it and sends back the result."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You said no change needed, but a loop repeating the same failing edit for 40 steps won't magically fix itself - that's the trap of assuming more steps always help. The real safeguard is a step limit that stops the loop and reports back. Next, focus on stopping conditions."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "You got 4, right call count. But the wording slips into the trap of thinking the model runs tools itself, like a game character grabbing a potion directly instead of asking the inventory system; really the program executes check_calendar and friends. Keep that split straight next time."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "The result goes into the model's next input, and the model gets called again so it can decide the next step or write the final answer. That's the whole loop in one sentence, and it's why the model always sees what its tools returned."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're half right - the name is part of it, but the model actually reads the whole tool description: name, what it does, and its parameters, then matches that to the request. A name alone can mislead. Review tool descriptions next."
+    }
+  ],
+  "summary": "You've got the agent loop solid: the structure, what the model outputs when it calls a tool, and how a result gets fed back in to continue the loop. The weak spot is stopping conditions: when a loop just repeats a failing step, more steps won't fix it, you need a limit that ends the loop. A retake on that is coming."
+}

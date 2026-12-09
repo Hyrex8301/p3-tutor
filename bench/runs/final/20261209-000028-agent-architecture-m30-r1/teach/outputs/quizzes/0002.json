@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the assistant, \"Is the embroidery machine free this afternoon?\" The assistant calls check_calendar and gets back an open slot at 2pm. On the very next model call, right after that result comes back, what does the model see that it didn't see on the first call?",
+      "options": [
+        {"id": "a", "text": "Nothing new — each call only ever sees the original question"},
+        {"id": "b", "text": "The check_calendar request it made and the result that came back"},
+        {"id": "c", "text": "Every other machine's booking history for the whole week"},
+        {"id": "d", "text": "The Python code that runs inside check_calendar"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate suggests fixing a confused answer by switching to a model with a much bigger context window, without changing what the assistant puts into that window. Based on what you learned about context rot, what's the most likely result?",
+      "options": [
+        {"id": "a", "text": "The confusion is fixed, because more room always helps the model think better"},
+        {"id": "b", "text": "The confusion isn't fixed, because unrelated text still dilutes the model's attention"},
+        {"id": "c", "text": "The cost per request drops, because bigger windows are always priced lower"},
+        {"id": "d", "text": "The assistant gains memory across sessions, because the window now holds more"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run makes 3 model calls: call 1 asks the question and requests a tool; call 2 receives that tool's result and requests a second tool; call 3 receives the second tool's result and gives the final answer. In how many of these 3 calls is the very first tool's result present in the context?",
+      "unit": "calls"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A notes file on disk says \"student 12: embroidery machine training completed.\" A new session starts tomorrow. In one sentence, what has to happen for the assistant to actually know this fact during that new session?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks, \"What do I do if the thread keeps snapping?\" The sewing machine manual's relevant section is headed \"Resolving Tension and Breakage Issues\" and shares no exact words with the question. Why can a retrieval system built on embeddings and similarity search still find that section, where a plain keyword search would fail?",
+      "options": [
+        {"id": "a", "text": "It guesses randomly among chunks until one looks right"},
+        {"id": "b", "text": "It compares the meaning of the question and each chunk, not their exact wording"},
+        {"id": "c", "text": "It memorized the entire manual word for word during training"},
+        {"id": "d", "text": "It loads the whole manual into context so nothing can be missed"}
+      ]
+    }
+  ]
+}

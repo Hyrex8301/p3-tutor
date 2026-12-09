@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d is it. An agent is defined by that loop: the model picks an action, the program runs it, and the result feeds back in, repeating until it's done. That loop structure, not prompt length or model size, is what makes it an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, as if the model opens the calendar itself — like a game character casting a spell directly instead of asking the game engine to resolve it. The model only outputs a request naming check_calendar, the laser cutter and date; the program runs it. Watch for that trap next time."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. Since the loop is just repeating the same failed edit with nothing new in the feedback, more steps won't help — a step limit that ends the loop and reports back is the real safeguard, not a bigger window or a sterner prompt."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4: each of the three tool requests is its own model call, plus one more call for the final answer — 3+1=4. Saying '1' treats the model as if it ran the tools itself inside one call; the program runs tools, not the model. Watch for that request-versus-execution split again."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got the first half: the result goes back to the model. Missing is the why — it's added to the model's next input and the model gets called again, so it can decide its next step or write the final answer. On the retake, include both the return and that purpose."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Good catch on the real mechanism — it picks from the name and description it's given, matching what the request needs. But models don't remember past sessions on their own; that memory claim is the automatic-memory misconception, not how tool selection works. Next, focus on the description match, not memory."
+    }
+  ],
+  "summary": "You've nailed the agent loop and the stopping-condition idea, and you're close on tool results and tool selection. The one gap to close is mixing up who does the work: the model only ever requests a tool or action; the program is what actually executes it. A retake will focus on just that."
+}
