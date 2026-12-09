@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 46143,
+  "stop_reason": "end_turn",
+  "session_id": "ad2192df-5649-4062-b9ee-d0f94e40e3c9",
+  "total_cost_usd": 0.1972886,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25462,
+    "cache_read_input_tokens": 212523,
+    "output_tokens": 2970,
+    "output_tokens_details": {
+      "thinking_tokens": 1297
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25462,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 400,
+        "cache_read_input_tokens": 42711,
+        "cache_creation_input_tokens": 1249,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1249
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 2970,
+      "cacheReadInputTokens": 212523,
+      "cacheCreationInputTokens": 25462,
+      "webSearchRequests": 0,
+      "costUSD": 0.1740766,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1297,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 11127,
+      "outputTokens": 417,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.023212,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's a top-rope habit talking, and it's worth catching now before you're actually on a wall: on lead, the rope does **not** start clipped to anything up top. It just runs from your harness down to the belayer. The anchor only gets the rope at the very end, once *you* climb up there and clip it yourself.\n\nSo yes — you have to clip every draw on the way up, no exceptions. Each clipped draw is what turns your fall from \"all the way to the last clip\" into \"a few feet past it.\"\n\nConcrete example: say bolts 1, 2, 3 are spaced up the route. You clip draw 1, climb past it, and fall before reaching bolt 2. You fall back down to draw 1 and then some (rope stretch, slack) — not to the anchor, because there isn't one yet up there holding anything. If you'd skipped clipping draw 1 entirely, that fall goes all the way to the ground.\n\nThis is exactly why lead climbing feels different from top rope: you're building your own protection as you go, bolt by bolt, instead of climbing below a rope that's already secured above you.\n\nQuick check: on a route with 8 bolts, if you clip bolts 1 through 4 and then fall just below bolt 5, roughly how far do you fall?",
+  "ttft_ms": 2682,
+  "type": "result",
+  "duration_ms": 46335,
+  "uuid": "785b6b0d-6e67-447b-8f6c-73c12763e007",
+  "ttft_stream_ms": 1230,
+  "time_to_request_ms": 126,
+  "first_content_frame_ms": 1230,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

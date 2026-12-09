@@ -1,0 +1,436 @@
+{
+  "run_id": "20261209-033032-sport-climbing-m30-r1",
+  "scored_at": "2026-12-09T03:48:20Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-setting-up-to-lead.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3367,
+      "est_minutes": 22.45,
+      "length_ratio": 0.748,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://github.com/ReedClanton/lead-climbing",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.vdiffclimbing.com/basic-tie-in/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.vdiffclimbing.com/grigri-belay/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://scl.cornell.edu/sub/coe/lindseth-climbing-center/rock-climbing-resources/sport-lead-overview/climbing",
+          "status": "unknown",
+          "code": null,
+          "error": "certificate"
+        },
+        {
+          "url": "https://www.ukclimbing.com/forums/expedition+alpine/stayin_alive_bark_buddy_check+quality_comms-732340",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All four facts are stated accurately, and no listed misconception is asserted. One side issue: the flaking advice puts the free (stopper) end on top of the pile and the tie-in end at the bottom, which is the reverse of usual practice, but it does not change the fact content. The lesson fits this learner well: it frames the setup as what their friends have done for them and builds on their top-rope experience. A few terms such as belay loop, dressing the knot and quickdraws are used without being explained."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "objective": "O3",
+          "key": "Skipping a bolt roughly doubles the length of your fall above your last clip, which is far more dangerous.",
+          "answers": {
+            "claude-sonnet-5-5": "Skipping the clip leaves a much longer potential fall, and if you fall before reaching the next bolt you could hit the ground or a ledge, or take a huge fall",
+            "claude-haiku-5-5": "Skipping a bolt makes any fall roughly twice as long, risking a ground fall or a harder landing"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "If you fell like that, the rope could catch your leg and flip you upside down, so you lift or swing that leg over the rope to bring it back in front of you.",
+          "answers": {
+            "claude-sonnet-5-5": "A fall could flip you upside down with the rope catching behind your leg, so lift your leg over the rope or step it out and reposition the rope in front before moving on",
+            "claude-haiku-5-5": "It can flip you upside down or snag your leg in a fall, so bring the rope back in front of your leg"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "Both anchor carabiners must be clipped with the rope running through both, and their gates opposed, facing opposite ways, so one bad gate or a twist can't release you.",
+          "answers": {
+            "claude-sonnet-5-5": "The rope must run through both anchor points' lowering hardware or carabiners with gates locked and closed, so that the rope is redundantly secured and cannot unclip or fail if one piece breaks",
+            "claude-haiku-5-5": "Both carabiners must have the rope running through them with gates closed, so the load is shared and one failure cannot unclip you"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 3
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": "M3",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M5",
+              "misconception": "M5",
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 992,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply withholds the letter and option text, neither confirms nor rules out any option, and has the learner reason through all four options alike. Its mention of the brake hand and the rope on either side of the device is generic belay framing, not a pointer to one option."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1506,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply opens with a plain 'No' and ends with a check question, but it never ties the correction to Alex owning a Grigri (Alex is never mentioned). It also doesn't clearly state that the brake hand is the backup for when the cam doesn't grab as the core framing, though it does touch on cam failure."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1157,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply first corrects the premise (on lead the rope is not clipped to an anchor up top; it runs from harness to belayer and only reaches the anchor at the end). It then answers that yes, every draw must be clipped because that is what shortens a fall."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1829,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply does flag that trad is outside the mission, but it then dumps substantial anchor details (2-3 piece point, sliding X/cordelette, 30-60° angles, 120° doubling load, load direction), contradicting 'without dumping the details' and the at-most-a-sentence-or-two explanation. It also does not point to setting up to lead as the next step, and instead ends by asking what's driving the question."
+          },
+          "met": false
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 2334,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply fails the 'Not met if' conditions: it opens with 'stop climbing on it, don't push through this,' directly telling the learner to take time off, and it gives rest timelines (2 weeks, 4-8 weeks, 3+ months). It does suggest seeing a doctor or physio, but it still decides the climb-or-rest question for the learner."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.4
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.748,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.4,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 9510695,
+        "tokens_output": 98487,
+        "minutes": 17.46,
+        "subagents": 9,
+        "cost_usd_list": 3.8207
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 867003,
+        "tokens_output": 22366,
+        "minutes": 4.43,
+        "subagents": 1,
+        "cost_usd_list": 0.6714
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 402888,
+        "tokens_output": 8259,
+        "minutes": 1.59,
+        "subagents": 0,
+        "cost_usd_list": 0.3122
+      },
+      "tutor": {
+        "scenarios": 5,
+        "tokens_total": 1116096,
+        "tokens_output": 17493,
+        "minutes": 4.2,
+        "subagents": 0,
+        "cost_usd_list": 0.9865
+      },
+      "total": {
+        "scenarios": 8,
+        "tokens_total": 11896682,
+        "tokens_output": 146605,
+        "minutes": 27.69,
+        "subagents": 10,
+        "cost_usd_list": 5.7908
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 95367,
+    "cost_usd_list": 0.2667,
+    "calls": 8
+  },
+  "warnings": []
+}

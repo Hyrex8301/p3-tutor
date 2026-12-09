@@ -94,7 +94,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+Me and the judge agreed on 7 of the 10 items. So for the first one, I said yes, worded differently. For the second one, I said it was missing. And the third one, I also said it was missing, while the judge said they were present. While for 4, I said yes, just not directly stated, and the judge said it was missing. And for everything else, we agree. So all 3 of the disagreements were on less facts. And if we look at F3.4, for example, the judge says a bigger window costs more and can crowd out what matters, but never says that details buried in a long context are used less reliably, nor that more context adds time. I counted it as present, even though it wasn't directly said, because I was able to use context clues to put that together. So the majority of the time when we disagreed, it was because I was reading it and having to put together context clues and trying to remember from a 30-minute learning session.
 
 ---
 

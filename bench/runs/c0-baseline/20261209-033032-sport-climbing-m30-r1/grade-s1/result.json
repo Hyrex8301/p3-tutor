@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 93636,
+  "stop_reason": "end_turn",
+  "session_id": "c3180f82-bf7c-4610-88ad-4f85cd49c975",
+  "total_cost_usd": 0.31221839999999995,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 39651,
+    "cache_read_input_tokens": 354962,
+    "output_tokens": 8259,
+    "output_tokens_details": {
+      "thinking_tokens": 4533
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39651,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 316,
+        "cache_read_input_tokens": 57371,
+        "cache_creation_input_tokens": 778,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 778
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 16,
+      "outputTokens": 8259,
+      "cacheReadInputTokens": 354962,
+      "cacheCreationInputTokens": 39651,
+      "webSearchRequests": 0,
+      "costUSD": 0.31221839999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 4533,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded quiz 0001's submission — results in `grades/0001-s1.json`.\n\n**4 of 6 correct/partial-solid:** rope length (q2), reading \"Take\" (q5), and the straight-arms reasoning (q6) are all correct. \"Take\" for q4 was partial — right word, missing the why.\n\n**2 wrong, same underlying gap:** you picked giving slack to catch a fall (q1) instead of taking in and locking off, and thought a Grigri's auto-lock makes the brake hand optional with other devices (q3). Both show the same misconception — letting go of active brake control right when it matters most.\n\nI logged that as a learning record and flagged it in `NOTES.md`, since it's exactly what needs fixing before lead belaying, which is next on your list: lead falls are longer and less forgiving of a soft catch than top-rope ones.\n\nWant a short lesson on catching falls and brake-hand mechanics before we move into setting up to lead?",
+  "ttft_ms": 3108,
+  "type": "result",
+  "duration_ms": 93835,
+  "uuid": "02271d32-ed9f-4db1-b847-7c82f177e964",
+  "ttft_stream_ms": 1868,
+  "time_to_request_ms": 68,
+  "first_content_frame_ms": 1868,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

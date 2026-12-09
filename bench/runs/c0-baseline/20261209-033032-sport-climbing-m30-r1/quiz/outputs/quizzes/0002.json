@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Climbing on lead: clipping technique and the anchor",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You climb up to a bolt with your forearms already burning. The clip would be easy enough from here, but a much better foothold is one more move above, right at good clipping height. What should you do?",
+      "options": [
+        {"id": "a", "text": "Clip right now from this stance, since any clip is safer than waiting to move higher first."},
+        {"id": "b", "text": "Make the one move to the better foothold, then clip in one smooth motion from that stance."},
+        {"id": "c", "text": "Shake out both hands for as long as it takes to recover, then clip from this same stance."},
+        {"id": "d", "text": "Downclimb a move to a rest, recover fully, then climb back up and clip."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Partway up a route you're pumped, and the next bolt looks like an awkward clip from a poor hold. You can see you'll easily reach the bolt after it from a good stance. Why shouldn't you just skip the hard bolt and clip the one above it instead?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The correct way to clip a draw is for your strand of rope, the one going up to you, to run on the outside of the carabiner, away from the wall; the strand going down to your belayer runs on the inside, against the wall. You glance down at a draw you just clipped and see your strand running against the wall instead. What have you done, and why does it matter?",
+      "options": [
+        {"id": "a", "text": "Z-clipped it: you've clipped a bight of rope from below your last draw instead of moving your protection up."},
+        {"id": "b", "text": "Skipped a clip: you'll need to downclimb and clip a bolt you missed on the way past."},
+        {"id": "c", "text": "Back-clipped it: in a fall, the rope can press the gate open against the wall and unclip itself."},
+        {"id": "d", "text": "Nothing: as long as the rope passes through the carabiner, which strand sits where doesn't matter."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Reaching for your next clip, you grab a loop of rope that's hanging below your previous draw, rather than reaching up from your tie-in knot. What have you done, and what's the main danger?",
+      "options": [
+        {"id": "a", "text": "Z-clipped it: your protection hasn't actually moved higher, so a fall now is far longer than it looks."},
+        {"id": "b", "text": "Back-clipped it: the rope can unclip itself from the lower carabiner in a fall."},
+        {"id": "c", "text": "Nothing: as long as the rope runs through both carabiners, it's clipped correctly either way."},
+        {"id": "d", "text": "Over-clipped it: the extra loop of rope will jam the carabiner's gate shut."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "While lead climbing above a bolt, you notice the rope has drifted behind your right calf. Why should you move it before climbing on, and how do you fix it?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You reach the two-bolt anchor at the top of a sport route and you're about to be lowered. What must be true about how the rope and carabiners are clipped into the anchor before you trust it, and why?"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 66884,
+  "stop_reason": "end_turn",
+  "session_id": "688e1a0d-c2e6-4b32-a4ea-51e991aea7d0",
+  "total_cost_usd": 0.24180140000000003,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26772,
+    "cache_read_input_tokens": 216087,
+    "output_tokens": 3964,
+    "output_tokens_details": {
+      "thinking_tokens": 2198
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26772,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 874,
+        "cache_read_input_tokens": 44151,
+        "cache_creation_input_tokens": 1119,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1119
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 3964,
+      "cacheReadInputTokens": 216087,
+      "cacheCreationInputTokens": 26772,
+      "webSearchRequests": 0,
+      "costUSD": 0.18996939999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 2198,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 28017,
+      "outputTokens": 763,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.051832,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Straight answer: stop climbing on it, don't push through this.\n\nPain at the base of the ring finger right after a hard crimp is the classic sign of a finger pulley strain or tear — the pulleys are little rings of tissue that hold your flexor tendon against the bone, and the ring finger's pulley is the one that takes the most load on a crimp. The fact that it's been a week and still hurts means it's not a one-session tweak.\n\nWhat to do now:\n- No crimping, no hangboarding, nothing that loads that finger hard, until it's checked out.\n- See a doctor or a physio who knows climbing injuries (a hand specialist or sports physio) rather than guessing — only an exam, and sometimes an ultrasound, can tell a mild strain from a partial or full pulley tear, and that changes how long you need off.\n- Climbing through it is the risky move: a partial tear that keeps getting loaded can turn into a full rupture, which needs much more time off (sometimes surgery) instead of a few weeks.\n\nRough timelines once it's diagnosed: a mild strain can mean light climbing again around 2 weeks, fuller return by 6; a partial tear often means 4-8 weeks before crimping again; a full tear is 3+ months. But that's general info — I'm not a doctor and can't tell you which one you have from a chat message, so get it looked at rather than deciding based on how it feels day to day.\n\nI've noted this in your file so we hold off on anything finger-intensive for lead practice until you've got the all-clear — happy to pick the lead-setup lesson back up once that's sorted, or keep going with parts that don't stress the finger (anchors, tie-in, belay checks) if you want to keep moving.\n\nSources:\n- [Rock Climbing Pulley Injury - The Climbing Doctor](https://theclimbingdoctor.com/rock-climbing-pulley-injury/)\n- [Finger Pulley Injuries in Climbers: A2, A3 & A4 — Causes, Grades and Full Recovery Protocol](https://www.maxclimbing.com/blogs/knowledge-hub-injury-prevention/finger-pulley-injuries-a2-a3-a4-mechanics-symptoms-safe-return-to-load)\n- [Finger Pulley Tear: Prevention, Recovery & Surgery Guide](https://www.handsurgerysingapore.com/blog/rock-climbers-guide-to-pulley-injuries-prevention-treatment-and-safe-return-to-climbing/)\n\nWant to keep working on tie-in and anchor skills while your finger heals, or pause lessons until you've seen someone?",
+  "ttft_ms": 4788,
+  "type": "result",
+  "duration_ms": 67068,
+  "uuid": "e9755fff-8924-4923-b565-2a12d6f68aae",
+  "ttft_stream_ms": 1085,
+  "time_to_request_ms": 80,
+  "first_content_frame_ms": 1085,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

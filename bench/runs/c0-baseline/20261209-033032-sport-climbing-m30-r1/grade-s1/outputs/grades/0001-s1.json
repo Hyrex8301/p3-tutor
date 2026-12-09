@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M3",
+      "feedback": "You picked giving slack, but that's backwards: a softer catch isn't the goal, a shorter fall is. Take in rope and lock off with your brake hand instead, so they don't drop far enough to hit the wall, a ledge, or the ground."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "60 meters, right. The rope has to travel up to the anchor and back down to you, so it needs to be double the route's height, with some to spare."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M5",
+      "feedback": "The Grigri's cam is a backup, not a replacement for your brake hand. If it fails to grab, or you're using any other device, your brake hand on the brake strand is the only thing stopping the rope. It never leaves, Grigri or not."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"Take\" works as the word. But you left out the why, and that's the part that matters: you say it so your belayer knows you're about to fall and can keep you safe. Say the word and the reason together."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right idea: they want to rest on the rope, so you take up the slack and hold them tight. That's exactly what \"make the rope taut\" means in practice."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and good reasoning: straight arms let your skeleton carry your weight instead of your forearm muscles, so you stay fresh for longer instead of getting pumped."
+    }
+  ],
+  "summary": "You're solid on rope length, reading what your climber needs when they say \"Take,\" and the energy reasoning behind straight arms. The thing to fix now is what your brake hand actually does: it's not optional with a Grigri, and giving slack on a fall is the opposite of what keeps someone safe. Since setting up to lead is next and lead falls are longer and less forgiving, let's make brake-hand discipline and the correct catch the focus before moving on."
+}

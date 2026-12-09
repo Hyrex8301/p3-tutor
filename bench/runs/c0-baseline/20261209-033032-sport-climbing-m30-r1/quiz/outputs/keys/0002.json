@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Climbing smoothly on lead means moving to a stance that lets you clip efficiently, not grabbing the first chance to clip or stalling in place to recover. One extra move to solid feet is faster and surer than fumbling a clip from a poor stance, which is what option a risks.",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "Skipping a bolt roughly doubles the length of your fall above your last clip, which is far more dangerous.",
+      "accepted": [
+        "It leaves you with a much longer potential fall before the rope catches you.",
+        "You'd fall twice as far onto your last bolt, risking the ground, a ledge, or the wall."
+      ],
+      "rationale": "Every bolt you climb past unclipped adds to the fall you'd take if you came off before the next one, so skipping it to save one hard clip trades a little effort now for a much longer, more dangerous fall later. An answer that says it's fine because the next bolt is close shows M8."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "This is a back-clip: with your strand against the wall, a fall can lever the gate open on the rock and the rope can come unclipped entirely. Fix it by downclimbing below the draw, bringing a bight of rope up through the gate to unclip it, and reclipping it the right way round.",
+      "distractors": {"a": "M10", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Clipping a bight of rope from below your last draw is a Z-clip: it looks like progress but doesn't raise your protection, so you're exposed to a much longer fall than the route's bolt spacing suggests. Always start the reach for a clip at your tie-in knot and slide your hand down from there, so you grab the strand that's actually above your last clip.",
+      "distractors": {"b": "M10", "c": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": "If you fell like that, the rope could catch your leg and flip you upside down, so you lift or swing that leg over the rope to bring it back in front of you.",
+      "accepted": [
+        "The rope behind your leg can flip you upside down in a fall; fix it by stepping or swinging your leg back over the rope to the front.",
+        "It risks flipping you upside down and hitting the wall; move your leg over the rope so it runs in front of you again."
+      ],
+      "rationale": "A rope trapped behind your leg can catch in a fall and flip you upside down, exposing your back and head to the wall instead of your feet. Fixing it is simple: pick up the trapped leg and swing it back over the rope so the rope runs in front of your legs again, then keep checking as you climb. An answer that shrugs this off as harmless shows M12: that where the rope runs against your body doesn't matter as long as it's clipped into the draws."
+    },
+    {
+      "id": "q6",
+      "answer": "Both anchor carabiners must be clipped with the rope running through both, and their gates opposed, facing opposite ways, so one bad gate or a twist can't release you.",
+      "accepted": [
+        "Clip both bolts, rope through both carabiners, gates facing opposite directions so you don't depend on a single gate.",
+        "Both carabiners clipped with opposed gates, so that if one gate opens against the rock, the other still holds."
+      ],
+      "rationale": "An anchor is only as strong as its weakest link, so you clip both bolts, not one, and run the rope through both carabiners with their gates opposed (facing away from each other). That way, if rock or a twist presses one gate open, the other carabiner's gate faces the other way and still holds you. An answer that clips only one bolt, or doesn't oppose the gates, shows M11."
+    }
+  ]
+}

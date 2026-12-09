@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Flaking pulls the whole rope through your hands, which is exactly when you'd feel a flat spot or see exposed core. Finding damage on the ground, before anyone is on the rope, is the second job flaking does alongside getting it ready to feed.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A stopper knot stops an already-correct figure-eight's tail from slipping back through; it can't add length to a figure-eight that was tied too close to the end. The only fix for a short tail is to untie and retie with more rope fed through first, so the finished tail is at least 25 cm.",
+      "distractors": {
+        "b": "M7",
+        "d": "M7"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The standard setup is one locking carabiner, through the belay loop, gate closed and then locked, confirmed by trying to open it with a thumb. Tape, a second non-locking carabiner, or 'any carabiner' are all ways the gate could still open under load.",
+      "distractors": {
+        "c": "M9"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": "That their belay device (GriGri) is loaded correctly, matching its engraved diagram, and that the locking carabiner attaching it to their belay loop is closed and locked.",
+      "accepted": [
+        "The belayer's GriGri is loaded the right way round, and their locking carabiner is closed and locked.",
+        "GriGri loaded correctly and locking carabiner locked."
+      ],
+      "rationale": "The climber's half of the partner check is the belayer's device and its carabiner: the GriGri loaded to match its diagram, and the locking carabiner through the belay loop closed and locked. (The belayer, in turn, checks the climber's harness and knot.) An answer naming only one of the two is partly right."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A flat or soft spot under the sheath can mean the core underneath is damaged, which flaking is partly designed to catch while the rope is still on the ground. Flipping the rope or tying a knot over the spot doesn't fix the damage, it just relocates or hides it.",
+      "distractors": {
+        "b": "M8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: setting up to lead</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .sub { font-family: var(--sans); color: var(--muted); font-size: 0.85rem; margin: 0 0 1.5rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    ol, ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+    li { margin-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.75rem 0; font-family: var(--sans); }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .sequence { display: flex; flex-wrap: wrap; gap: 0.4rem; font-family: var(--sans); font-size: 0.9rem; margin: 0.5rem 0 1rem; }
+    .sequence span.step { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0.3rem 0.8rem; font-weight: 600; }
+    .warn { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 0.5rem 0.9rem; border-radius: 4px; font-size: 0.9rem; margin: 0.6rem 0; }
+    a { color: var(--accent); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; }
+      body { font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Setting up to lead</h1>
+  <p class="sub">Cheat sheet for objective O2 &middot; from <a href="../lessons/0001-setting-up-to-lead.html">lesson 1</a></p>
+
+  <div class="sequence">
+    <span class="step">Flake</span><span class="step">Tie in</span><span class="step">Load</span><span class="step">Check</span>
+  </div>
+
+  <h2>1. Flake</h2>
+  <ol>
+    <li>Tie a stopper knot in the free end (the end nobody ties into) &mdash; stops the belayer ever lowering off the end of the rope.</li>
+    <li>Pull the rope end-to-end into a loose pile, free end on top, tie-in end at the bottom.</li>
+    <li>Feel and look for flat spots, fuzzy patches, or exposed white core as it passes through your hands.</li>
+    <li>Keep the pile clear of where anyone will stand or walk.</li>
+  </ol>
+  <div class="warn">Flat or soft spot in the sheath? Stop. Inspect closely. Don't climb on it until you've ruled out damage.</div>
+
+  <h2>2. Tie in</h2>
+  <ol>
+    <li>Loose figure-eight, about a metre from the end.</li>
+    <li>Thread the end through <strong>both</strong> tie-in points on your harness.</li>
+    <li>Re-trace the figure-eight exactly, all the way back to the start.</li>
+    <li>Dress it: every strand flat and parallel, nothing crossed.</li>
+    <li>Leave &ge; 25 cm of tail, then tie a stopper knot snug against the figure-eight.</li>
+  </ol>
+  <div class="warn">Tail under 25 cm? Untie completely and retie with more rope fed through. A stopper knot cannot fix a short tail.</div>
+
+  <h2>3. Load (GriGri)</h2>
+  <ol>
+    <li>Open the device, thread the rope to match its engraved diagram, close it.</li>
+    <li>Climber strand near the climber icon; brake strand near the fist icon, to the belayer's brake hand.</li>
+    <li>Clip a locking carabiner through the GriGri and the belay loop; close and lock the gate; try the gate with a thumb.</li>
+    <li>Handle points away from the rock.</li>
+  </ol>
+  <div class="warn">Loaded backwards is the single most dangerous mistake here, and can look completely normal until someone falls. Check it against the diagram, every time.</div>
+
+  <h2>4. Partner check &mdash; out loud, both directions</h2>
+  <table>
+    <thead><tr><th>Belayer checks on climber</th><th>Climber checks on belayer</th></tr></thead>
+    <tbody>
+      <tr><td>Harness buckles doubled back</td><td>Harness buckles doubled back</td></tr>
+      <tr><td>Figure-eight through both tie-in points, dressed</td><td>GriGri loaded correctly, matching diagram</td></tr>
+      <tr><td>Stopper knot snug, tail &ge; 25 cm</td><td>Locking carabiner closed and locked</td></tr>
+      <tr><td>&mdash;</td><td>Rope flaked clean; free-end stopper knot tied</td></tr>
+    </tbody>
+  </table>
+  <p>Say each item, then touch it: "harness" &middot; "knot" &middot; "device" &middot; "biner" &middot; "rope" &mdash; five words, five touches, under a minute. Every partner, every time, regardless of experience.</p>
+</main>
+</body>
+</html>

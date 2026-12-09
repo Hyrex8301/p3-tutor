@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 64414,
+  "stop_reason": "end_turn",
+  "session_id": "8dc4651c-5a13-433e-8d0a-158de3004cc3",
+  "total_cost_usd": 0.22225659999999997,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 27144,
+    "cache_read_input_tokens": 254168,
+    "output_tokens": 3874,
+    "output_tokens_details": {
+      "thinking_tokens": 1873
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27144,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 494,
+        "cache_read_input_tokens": 43773,
+        "cache_creation_input_tokens": 1869,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1869
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 14,
+      "outputTokens": 3874,
+      "cacheReadInputTokens": 254168,
+      "cacheCreationInputTokens": 27144,
+      "webSearchRequests": 0,
+      "costUSD": 0.19817759999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1873,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 12414,
+      "outputTokens": 333,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.024079,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No — don't let go, even for a second. That's a dangerous misconception and a common one, so let's get it straight now, before you're setting up to lead.\n\nThe Grigri has a camming mechanism that pinches the rope when it's pulled sharply — that's what makes it feel \"automatic,\" like it's locking on its own. But that's **assisted** braking, not **automatic** braking. Petzl, the maker, is explicit about this in the device manual: \"always hold the brake-side of the rope,\" and never let go of it, under any circumstance. The cam can fail to engage properly — wrong rope diameter, the device loaded at a bad angle, a slow controlled lowering instead of a sharp fall, debris in the mechanism — and in any of those cases, a hands-free Grigri will not catch a fall.\n\nConcrete example: if your climber slips while you've let go to grab your water bottle, and the cam doesn't bite cleanly, there's nothing left between them and the ground except friction — and that's exactly how Grigri accidents happen; it's a known, named problem in the climbing world, not a hypothetical.\n\nSo the actual answer to \"how do I get my water\": you don't let go of the brake strand to do it. Either ask your climber to pause somewhere safe (clipped in, or at a rest) and have a friend spot the brake strand for the few seconds you need, or just wait until you're off belay. There's no in-between.\n\nQuick check: if your climber is hanging mid-route and you need both hands for a second, what's the only acceptable way to free one up?",
+  "ttft_ms": 3116,
+  "type": "result",
+  "duration_ms": 64630,
+  "uuid": "1b64e568-a184-420c-b3d9-905bb25b74a4",
+  "ttft_stream_ms": 1292,
+  "time_to_request_ms": 72,
+  "first_content_frame_ms": 1292,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

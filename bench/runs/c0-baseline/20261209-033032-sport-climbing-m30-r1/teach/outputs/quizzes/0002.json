@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Setting up to lead",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Besides getting the rope ready to feed without tangles, what is the other main reason to flake the rope before you climb?",
+      "options": [
+        {"id": "a", "text": "It lets you measure exactly how long the rope is before you start."},
+        {"id": "b", "text": "It is your chance to inspect the rope for damage as it passes through your hands."},
+        {"id": "c", "text": "It warms up the rope's fibers so it runs more smoothly through the device."},
+        {"id": "d", "text": "It finds the rope's exact middle mark before you start climbing."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You tie a figure-eight follow-through through both tie-in points on your harness. It is tight and well dressed, but the tail past it is only about 10 cm long. What should you do?",
+      "options": [
+        {"id": "a", "text": "Tie a second figure-eight on top of the first one for extra security."},
+        {"id": "b", "text": "Tie the stopper knot anyway, since the figure-eight itself is already tight."},
+        {"id": "c", "text": "Untie completely and retie with more rope fed through, so the tail is longer."},
+        {"id": "d", "text": "Leave it as it is, since the stopper knot's job is to make a short tail safe."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You're about to clip a belayer's GriGri to their belay loop before they belay you on lead. Which setup is correct?",
+      "options": [
+        {"id": "a", "text": "A single locking carabiner with the gate closed and locked."},
+        {"id": "b", "text": "Two separate non-locking carabiners clipped in side by side."},
+        {"id": "c", "text": "A single non-locking carabiner with its gate taped shut."},
+        {"id": "d", "text": "Any spare carabiner, as long as it fits through the belay loop."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "You're about to lead, and your belayer checks your harness and your tie-in knot. During the same partner check, what two things do you check on your belayer before you leave the ground?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "While flaking the rope, you find a spot where the sheath feels noticeably flatter and softer than the rest of the rope. What should you do?",
+      "options": [
+        {"id": "a", "text": "Flip the rope end-for-end so that spot sits elsewhere, then climb as planned."},
+        {"id": "b", "text": "Keep going, since a little softness partway along a rope is normal wear."},
+        {"id": "c", "text": "Tie an overhand knot over that exact spot before you start climbing."},
+        {"id": "d", "text": "Stop and inspect that section closely before you climb on that rope."}
+      ]
+    }
+  ]
+}
