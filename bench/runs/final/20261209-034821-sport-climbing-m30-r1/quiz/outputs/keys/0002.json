@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The climber's strand should run on the outside of the carabiner and the belayer's strand on the inside, against the rock; here it's reversed, which is a back-clip, so a is wrong to call it safe. In a fall, the rope can push the gate open against the rock and unclip. Picking c (M2) mixes up back-clipping with Z-clipping, a different mistake with a different cause. Picking d (M1) wrongly treats gate orientation as the whole story and ignores which strand sits where.",
+      "distractors": {"c": "M2", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Moving to the side of your last draw can put the rope behind your leg; if you fall, that strand goes taut and can flip you upside down, possibly head-first. Picking a (M3) treats lead belaying like top-rope belaying, where instead the belayer should feed smooth, appropriate slack rather than keep the rope tight. Picking b worries about reach instead of the real hazard: a little slack for the reach is normal and not itself dangerous. Picking d assumes hand-side matters most, but the risk here is the rope's path around your body, not which hand you clip with.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "opposite",
+      "accepted": ["opposed", "facing opposite directions", "opposite ways", "reversed", "facing each other oppositely", "gates opposed"],
+      "rationale": "With gates opposed, the two carabiners can't both be loaded or gate-flagged the same way, so if one somehow fails, the other still holds the rope. Gates facing the same way removes that redundancy."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Grabbing the nearest hanging strand instead of starting at your tie-in knot risks clipping a loop of rope that is still below your last protection, which is a Z-clip: it adds drag and leaves the lower draw nearly useless. Picking b (M2) confuses this with back-clipping, a different mistake with a different cause. Picking c (M5) treats speed as more important than clipping the correct strand. Picking d invents a risk that doesn't follow from this mistake; the real danger is the rope's path, not your grip on the wall.",
+      "distractors": {"b": "M2", "c": "M5"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Finding or making a stable stance to clip from, even if it costs a few seconds, keeps the climb controlled and keeps every draw clipped, so a fall stays short. Picking a (M4) skips protection and turns a short fall into a much longer one. Picking b (M6) trades control for speed and raises the odds of falling while unclipped. Picking c (M7) swaps a free hand for your teeth, risking a mouth or tooth injury if you fall or have to let go suddenly.",
+      "distractors": {"a": "M4", "b": "M6", "c": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "a fast, jerky pace makes it harder to control your body and the rope, so you're more likely to miss a clip or let the rope land somewhere unsafe",
+      "accepted": [
+        "rushing makes it easier to climb past a bolt without clipping it or let the rope get into a bad position",
+        "moving fast and out of control makes a missed clip or a rope problem more likely",
+        "a smooth, controlled pace keeps you from skipping a clip or mishandling the rope",
+        "going fast and jerky makes you more likely to blow a clip or mess up the rope's position"
+      ],
+      "rationale": "Smooth, controlled movement keeps you aware of your body and the rope the whole time, so you're less likely to climb past a bolt without clipping it or let the rope slip into a bad position, such as behind your leg. Rushing trades that awareness for speed, which raises exactly those risks."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A coding agent is 15 tool calls into fixing a bug, in one continuous session. Its context window is nearly full. The agent condenses the last 10 steps' raw tool outputs into a short summary, then keeps working in the same session with that summary in place of the raw outputs. Which technique is this?",
+      "options": [
+        {"id": "a", "text": "Retrieval: fetching a relevant page from documentation on demand"},
+        {"id": "b", "text": "Compaction: summarizing older context to free up room in the window"},
+        {"id": "c", "text": "Memory: writing notes to a file to reload in a future session"},
+        {"id": "d", "text": "Window growth: the model's context window expanded to fit it all"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student messages the makerspace assistant at 3:00 pm and gets an answer; that session ends. At 3:05 pm, in a brand-new session, the same student sends another message. Nothing was written to any notes file or database in between. How much of the 3:00 pm exchange can the model see at 3:05 pm?",
+      "options": [
+        {"id": "a", "text": "All of it, since so little time passed between the two sessions"},
+        {"id": "b", "text": "None of it: a new session starts with its own empty context window"},
+        {"id": "c", "text": "Only the student's question, not the assistant's answer"},
+        {"id": "d", "text": "Only whatever fit in the earlier, smaller context window"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one agent session, the model calls a tool at each of 4 steps, and each tool result adds exactly 1,500 tokens to the context; nothing is ever removed. Not counting the original question or anything else, how many tokens from these four tool results alone are being resent in the context by the time of the 5th model call?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A plain chatbot, with no tools and no memory feature, answers your question in one API call. You then send a second, separate API call with a new question, without including your first question or its answer in this new call. In one or two sentences: does the model know what you asked the first time? Why or why not?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The makerspace assistant keeps a file, student-notes.md, where it writes one line whenever a student passes a safety certification, and reloads that file at the start of every new session. Is student-notes.md best described as part of the current session's context window, or as memory?"
+    }
+  ]
+}

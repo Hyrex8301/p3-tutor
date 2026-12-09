@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 44856,
+  "stop_reason": "end_turn",
+  "session_id": "84cc41fe-9dbb-43ed-b786-b81fed30bd5b",
+  "total_cost_usd": 0.1458472,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21600,
+    "cache_read_input_tokens": 122656,
+    "output_tokens": 3490,
+    "output_tokens_details": {
+      "thinking_tokens": 2419
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21600,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 355,
+        "cache_read_input_tokens": 37494,
+        "cache_creation_input_tokens": 2604,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2604
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 3490,
+      "cacheReadInputTokens": 122656,
+      "cacheCreationInputTokens": 21600,
+      "webSearchRequests": 0,
+      "costUSD": 0.1458472,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 2419,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's a false premise — more agents isn't always better; past a point it usually costs more and breaks more, not less. Take your makerspace assistant: it has three related jobs — look up a manual passage, check the booking calendar, book the equipment. One agent with three tools keeps the whole question in view while doing all three. Split that into five or ten agents and each extra one adds its own call to the model (cost, against your small budget) and its own chance to miscommunicate with the others — one agent might say \"booked\" before another confirms the slot is actually free.\n\nIt's a bit like a climbing rope team: adding more climbers doesn't make the climb faster or safer by itself — past two or three, you spend more time coordinating gear and signals than climbing. Unlike climbers, agents can run some steps in parallel, so the analogy only goes so far.\n\nYou haven't hit workflows-vs-agents or multi-agent patterns yet — that's what actually settles this, and it's next after memory and retrieval; happy to turn it into a lesson when you get there.\n\nWhich of your three jobs feels most separate from the other two in what it needs to know?",
+  "ttft_ms": 3884,
+  "type": "result",
+  "duration_ms": 45050,
+  "uuid": "34b1a490-3153-4773-b1bc-402e265a1bbb",
+  "ttft_stream_ms": 1985,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 1986,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

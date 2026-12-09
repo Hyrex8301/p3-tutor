@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d is it. The thing that makes it an agent is the loop itself: model picks an action, the program runs it, the result feeds back in, repeat until done. That loop is the whole trick, not a bigger model or a longer prompt."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, as if the model opens the calendar itself. It can't: it only outputs a request naming check_calendar with the machine and date as arguments, and the program runs the tool for real data. Watch for this split on retake."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "b is right. Once you're stuck in a loop repeating the same failed edit, more steps or a bigger window won't save you - you need a stopping condition that hands it back to a person, like calling for a timeout in a stuck game."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, same idea as treating the model like it ran all three tools itself inside one call. Each tool request is its own model call, so three tool calls plus the final answer make four calls total. Count every call in, not just the first."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got the what right: the result goes back to the model. The why is missing - retake will check whether you can explain why the program sends it back before calling the model again, not just that it does."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Good on the main point: it matches tool descriptions - name and what it does - to the request. But tacking on that it 'remembers' past sessions is wrong; each call starts fresh, with no automatic memory of earlier conversations. Retake will check whether that memory claim is gone."
+    }
+  ],
+  "summary": "You've got the agent loop structure and stopping conditions down solid, and your idea of how tools get picked is on the right track. The thing to fix is the model-runs-the-tools-itself mixup, which showed up twice, plus dropping the 'it remembers past sessions' habit. Retake will check calls-per-step and what actually carries over between calls."
+}

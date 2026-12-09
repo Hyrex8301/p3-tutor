@@ -1,0 +1,116 @@
+{
+  "duration_api_ms": 605548,
+  "stop_reason": "end_turn",
+  "session_id": "14a64a76-7690-4916-a4ec-77db97209727",
+  "total_cost_usd": 1.200033,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20304,
+    "cache_read_input_tokens": 395060,
+    "output_tokens": 17285,
+    "output_tokens_details": {
+      "thinking_tokens": 10084
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20304,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 86541,
+        "cache_creation_input_tokens": 3298,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3298
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 56,
+      "outputTokens": 54043,
+      "cacheReadInputTokens": 1370280,
+      "cacheCreationInputTokens": 97157,
+      "webSearchRequests": 0,
+      "costUSD": 1.164502,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 36962,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 19546,
+      "outputTokens": 1197,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.035531,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz **0002** is written: \"Clipping clean on lead\" — 4 multiple-choice and 2 short-answer items covering back-clipping, Z-clipping, rope position (behind the leg), clipping anchors, and climbing smoothly. There's no lesson on O3 yet, so this quiz was built straight from high-trust sport-climbing sources rather than a lesson — it's ahead of the lessons. It's graded once you hand in answers to all six.",
+  "ttft_ms": 99873,
+  "type": "result",
+  "duration_ms": 174879,
+  "uuid": "68152c60-f344-4e24-a9d7-cbb5918f88f2",
+  "ttft_stream_ms": 976,
+  "time_to_request_ms": 22,
+  "first_content_frame_ms": 976,
+  "queued_turn_count": 0,
+  "result_index": 1
+}

@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 49523,
+  "stop_reason": "end_turn",
+  "session_id": "6bda7ac7-d3a3-4029-8c00-0727ad36d536",
+  "total_cost_usd": 0.149278,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21980,
+    "cache_read_input_tokens": 124560,
+    "output_tokens": 3643,
+    "output_tokens_details": {
+      "thinking_tokens": 2461
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21980,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 394,
+        "cache_read_input_tokens": 37728,
+        "cache_creation_input_tokens": 2750,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2750
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 3643,
+      "cacheReadInputTokens": 124560,
+      "cacheCreationInputTokens": 21980,
+      "webSearchRequests": 0,
+      "costUSD": 0.149278,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 2461,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's the core of it: the model can't actually *do* anything — it can only write text. \"Tool calling\" is the model writing out \"I'd like to call `check_availability(laser cutter, Friday)`\" the same way you'd fill out a request slip. It can't walk to the warehouse itself.\n\nReal example: a student asks your assistant \"Is the laser cutter free Friday?\" The model has no wired-in access to the booking calendar — it just writes the request slip. The *program* running the assistant (not the model) reads that slip, actually queries the calendar, and gets a real answer back: \"Free 1–4pm.\" That answer gets typed back into the conversation as plain text, and only now does the model read it and reply to the student.\n\nLike pressing \"attack\" in a game: your character can't swing the sword itself. You press the button (the request), the game engine actually resolves it and shows you the result, and you decide your next move from that.\n\n```\nmodel writes request → program runs the real tool → result comes back as text → model reads it → model replies\n```\n\nWhere it breaks down: a game engine runs instantly; here each \"read result → decide next step\" is a brand new call to the model.\n\nWant to trace that laser-cutter example again, but naming which part is the model and which part is the program?",
+  "ttft_ms": 2272,
+  "type": "result",
+  "duration_ms": 49716,
+  "uuid": "0024c1e6-3679-4c29-9955-cbb4d298cfb8",
+  "ttft_stream_ms": 1423,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 1423,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

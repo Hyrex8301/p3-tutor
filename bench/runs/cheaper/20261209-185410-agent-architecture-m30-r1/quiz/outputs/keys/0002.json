@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What makes something a workflow or an agent is who decides the next step: fixed code in a workflow, the model itself in an agent. Calling the model, using several tools, or taking actions are all things either kind of system can do.",
+      "distractors": {"a": "M4", "c": "M2", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The three possible blocks, and the fact that the run stops after one of them, are all fixed in your code before the run starts; the model only chooses among paths you already wrote. That is a workflow with a model call in it, not an agent.",
+      "distractors": {"a": "M1", "b": "M2", "d": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps are known ahead of time, fixing them in code costs less and behaves the same way every time, which suits a small budget better than letting the model re-decide each step. A workflow can still call the model and still call tools.",
+      "distractors": {"a": "M3", "b": "M5", "c": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Because the relevant steps and their number can't be known in advance, the model has to decide its own path as it goes; that need for an unpredictable number of steps is exactly when an agent earns its extra cost. Pre-writing a branch for every case is not realistic, and plain-English input by itself does not require an agent.",
+      "distractors": {"b": "M7", "c": "M6", "d": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "a workflow",
+      "accepted": ["workflow", "it is a workflow", "a fixed workflow"],
+      "rationale": "The two steps and their order never change no matter what the model finds along the way, so the control flow is fixed in code before the run starts. That is a workflow, even though one of its steps calls the model. Answering 'agent' here usually shows M1, treating any model call as proof of an agent."
+    },
+    {
+      "id": "q6",
+      "answer": "the workflow",
+      "accepted": ["workflow", "the fixed workflow"],
+      "rationale": "A workflow's steps, and so its model calls, are fixed and known before the run starts; an agent keeps calling the model until it decides to stop, which for the same finished task is usually the same number of calls or more, never fewer. Answering 'agent' usually shows M3, that an agent is simply the stronger choice."
+    }
+  ]
+}

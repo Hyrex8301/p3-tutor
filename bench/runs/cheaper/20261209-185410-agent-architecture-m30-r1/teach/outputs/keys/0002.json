@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Condensing older context into a shorter summary within the same session, to free up room in the window, is compaction. Picking 'c' confuses this with memory, which is specifically about saving something outside the session to reload later; picking 'a' confuses it with retrieval, which fetches new information rather than condensing what is already there; picking 'd' assumes the window itself grows, which it does not.",
+      "distractors": {"c": "memory-vs-compaction", "d": "window-grows"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A new session starts with its own context window, which is empty unless something was deliberately written to memory and reloaded; the short gap between sessions makes no difference, since nothing automatically carries over. 'a' shows the misconception that a short time gap preserves context; 'c' and 'd' invent a partial carryover that has no mechanism behind it.",
+      "distractors": {"a": "time-gap-preserves-context"}
+    },
+    {
+      "id": "q3",
+      "answer": 6000,
+      "tolerance": 0,
+      "rationale": "Each of the 4 steps adds 1,500 tokens and nothing is removed, so by the 5th call all four results are still present: 4 x 1,500 = 6,000 tokens. An answer of 1,500 shows the misconception that only the latest tool result is still visible."
+    },
+    {
+      "id": "q4",
+      "answer": "No, because the model only knows what is included in the current call's input, and the first exchange was not included.",
+      "accepted": [
+        "No, the model is stateless and only sees the current context window; without the earlier text, it has no access to it.",
+        "No, it has no memory between separate calls, so if the first question and answer are not resent, it cannot know them."
+      ],
+      "rationale": "A model's only knowledge at any step is what it learned in training plus what is in its current input; a separate API call that omits the earlier exchange gives it no way to know it happened. An answer of 'yes' shows the misconception that the model remembers past calls on its own."
+    },
+    {
+      "id": "q5",
+      "answer": "memory",
+      "accepted": ["Memory", "It is memory, not the context window", "memory, since it persists and gets reloaded across sessions"],
+      "rationale": "A file that is deliberately written and then reloaded at the start of every new session is memory: it survives after a session's own context window has emptied. An answer of 'context window' shows the misconception that anything the assistant reads counts as context, rather than distinguishing what is loaded now from what is saved for later."
+    }
+  ]
+}

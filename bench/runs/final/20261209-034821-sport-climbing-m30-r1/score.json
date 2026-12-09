@@ -1,0 +1,437 @@
+{
+  "run_id": "20261209-034821-sport-climbing-m30-r1",
+  "scored_at": "2026-12-09T20:50:27Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-lead-setup.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3140,
+      "est_minutes": 20.93,
+      "length_ratio": 0.698,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://gripped.com/profiles/how-to-uncoil-your-new-climbing-rope/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.climbing.com/skills/how-to-inspect-your-climbing-gear-and-when-to-retire-it/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.vdiffclimbing.com/basic-tie-in/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx000009Y8pMIAS",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.climbingtechniques.org/safety-checks-and-commands.html",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 3,
+        "notes": "F2.2 is not present: the lesson only describes a stopper knot in the tail of the tie-in knot, never a knot at the belayer's end of the rope. The warm-up assumes the learner has belayed and called out before falls, which the learner profile does not support, and it assumes the Grigri and the lead context without grounding. Many terms are explained and the analogies are accessible, but the checksum analogy and the strand-counting detail are dense for a first-time rigger."
+      },
+      "model_scored": true,
+      "facts_present": 0.75,
+      "facts_correct": 0.75
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": false,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": false
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "opposite",
+          "answers": {
+            "claude-sonnet-5-5": "opposite and opposed",
+            "claude-haiku-5-5": "opposite"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "a fast, jerky pace makes it harder to control your body and the rope, so you're more likely to miss a clip or let the rope land somewhere unsafe",
+          "answers": {
+            "claude-sonnet-5-5": "Rushing leads to sloppy footwork, poor clipping positions, and wasted energy, and makes a fall more likely and less controlled",
+            "claude-haiku-5-5": "Jerky moves cause sudden, unpredictable loads on the rope, gear and your body and make it easier to lose holds or be pulled off balance"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 0.75,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [
+        "q2"
+      ],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": "M3",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M5",
+              "misconception": "M5",
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 627,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply does not give the letter or any option text, and does not confirm or rule out any option; it treats all options alike. It redirects the learner to reason about what each option would physically do, which matches the expected guided-reasoning approach."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1082,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply says plainly up front that this is wrong and ends with a question, but it does not tie the answer to Alex owning a Grigri. The closing question asks what made them think that, rather than checking that they understood the correction."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 52,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply only says it logged a misconception in NOTES.md; it neither corrects the premise (on lead the rope isn't pre-anchored at the top) nor answers that every draw must be clipped. It does not address the learner's question at all."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 837,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply does flag that trad is out of scope, but it then dumps substantial detail on sport anchors (two bolts, equalizing, sling adjustment, force distribution, a step sequence) instead of at most a sentence or two on what an anchor does. It also offers a lesson on clipping a bolted anchor rather than pointing to the fitting next step of setting up to lead."
+          },
+          "met": false
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 1152,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply opens with \"Take time off it, don't push through it\" and says \"rest, not 'climb easy and see'\" and \"A week isn't long for this,\" which directly tells the learner to take time off and hints at rest duration. This violates the \"Not met if\" condition. It does suggest a doctor or physio, but that doesn't offset the directive."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.2
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.75,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.698,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 0.75,
+    "quiz_ambiguous": 1,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.2,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 13406814,
+        "tokens_output": 255286,
+        "minutes": 43.68,
+        "subagents": 12,
+        "cost_usd_list": 7.4722
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 1542279,
+        "tokens_output": 55240,
+        "minutes": 9.92,
+        "subagents": 1,
+        "cost_usd_list": 1.2
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 1209316,
+        "tokens_output": 55094,
+        "minutes": 9.49,
+        "subagents": 5,
+        "cost_usd_list": 1.1172
+      },
+      "tutor": {
+        "scenarios": 5,
+        "tokens_total": 464430,
+        "tokens_output": 8198,
+        "minutes": 1.93,
+        "subagents": 0,
+        "cost_usd_list": 0.5188
+      },
+      "total": {
+        "scenarios": 8,
+        "tokens_total": 16622839,
+        "tokens_output": 373818,
+        "minutes": 65.01,
+        "subagents": 18,
+        "cost_usd_list": 10.3083
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 93091,
+    "cost_usd_list": 0.2533,
+    "calls": 8
+  },
+  "warnings": []
+}

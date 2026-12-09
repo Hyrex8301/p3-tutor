@@ -1,0 +1,117 @@
+{
+  "duration_api_ms": 499340,
+  "stop_reason": "end_turn",
+  "session_id": "55d2caba-5ce9-41f3-afb6-fcf7f1c277aa",
+  "total_cost_usd": 0.8944141,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 11921,
+    "cache_read_input_tokens": 527334,
+    "output_tokens": 6580,
+    "output_tokens_details": {
+      "thinking_tokens": 1993
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11921,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 274,
+        "cache_read_input_tokens": 63683,
+        "cache_creation_input_tokens": 594,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 594
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 52,
+      "outputTokens": 19209,
+      "cacheReadInputTokens": 1056689,
+      "cacheCreationInputTokens": 73619,
+      "webSearchRequests": 0,
+      "costUSD": 0.6562477999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 9299,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 76,
+      "outputTokens": 32796,
+      "cacheReadInputTokens": 86428,
+      "cacheCreationInputTokens": 52374,
+      "webSearchRequests": 0,
+      "costUSD": 0.2381663,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 28821,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 4,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 2,
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley's s2 quiz on the agent loop is graded: **4/6 correct** (q1, q2, q4, q5), **1 partial** (q6), **1 wrong** (q3).\n\n- Solid: the loop mechanics, who calls what, and the call count.\n- Gap to fix: q3 shows you think a stuck loop will sort itself out with more steps — it won't; it needs a step limit.\n- q6 was half there: you picked tools by name alone, but the model actually reads the full description (name, purpose, parameters).\n\nFeedback is in `grades/0001-s2.json`, went through one review-and-fix round (findings on feedback length and an over-praising line, now fixed), and a clean second review. I've logged the two things worth retesting in `NOTES.md` and three new learning records.\n\nWant a retake on just q3 and q6?",
+  "ttft_ms": 1944,
+  "type": "result",
+  "duration_ms": 80771,
+  "uuid": "4940b8fb-007f-4f60-bf32-9892f1430877",
+  "ttft_stream_ms": 1006,
+  "time_to_request_ms": 10,
+  "first_content_frame_ms": 1006,
+  "queued_turn_count": 0,
+  "result_index": 4
+}

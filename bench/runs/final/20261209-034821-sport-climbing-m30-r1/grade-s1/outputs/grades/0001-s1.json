@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M3",
+      "feedback": "You picked giving slack when they fall — that's backwards and dangerous, since it lets them fall further and hit the wall, a ledge, or the ground. The move is to take in rope and lock off with your brake hand. Expect the retake to check your fall response."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, 60 meters locks it in. You got that the rope has to go up and back down, so it needs to be double the route's height — that's the one rule to always keep in your head."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M5",
+      "feedback": "You picked the Grigri-backup-hand idea, but that's wrong — the brake hand matters just as much with a Grigri, since it backs up the cam when it doesn't catch. Keep your brake hand on the strand always, no device gets a pass. Revisit brake-hand rules next."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'Take' is the right word, but you left out why — your belayer needs to know you're about to fall so they can keep you safe. Next time give both: the word and the reason behind it."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "'Take' means they want to rest, so you take up the slack and hold their weight tight — exactly what pulls them snug on the rope. That's the full picture: what it means and what you do about it."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Straight arms let your skeleton hold your weight instead of your muscles, so you don't get pumped — that's exactly how you conserve energy on the wall. Keep thinking in terms of skeleton vs. muscle load."
+    }
+  ],
+  "summary": "You've got rope math, the 'take' sequence, and straight-arm climbing locked down. But two answers show the same gap: trusting your brake hand to actually catch a fall, whether that's giving slack instead of locking off or assuming a Grigri lets your hand leave the rope. Expect a retake focused on brake-hand control during a fall."
+}

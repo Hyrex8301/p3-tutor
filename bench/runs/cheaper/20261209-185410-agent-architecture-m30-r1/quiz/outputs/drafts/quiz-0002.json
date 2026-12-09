@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who is in control",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your teammate says, \"As soon as our assistant calls the language model, it's an agent, not a workflow.\" What is the actual difference between a workflow and an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls the language model, while an agent calls it at every step"},
+        {"id": "b", "text": "In a workflow, code fixed in advance decides what happens at each step; in an agent, the model decides what happens next as it goes"},
+        {"id": "c", "text": "A workflow uses one tool at most, while an agent can use several tools in the same run"},
+        {"id": "d", "text": "A workflow can only answer questions, while an agent can also take actions such as booking a slot"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your code asks the model to read a student's question and output one label: \"manual\", \"booking\", or \"other\". Your code then runs one of three fixed blocks you wrote, one per label, and stops. Is this a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because a call to the model decided which block to run"},
+        {"id": "b", "text": "An agent, because the system has more than one possible path through it"},
+        {"id": "c", "text": "A workflow, because the three blocks and when the run stops are fixed in your code; the model only picks which fixed block runs"},
+        {"id": "d", "text": "An agent, because matching a question to a label is a task that only an agent can do"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The \"book equipment time\" feature always needs the same three pieces of information, collected in the same order, and always ends the same way. Your team's model budget is small. Is a fixed workflow or an agent the better choice here, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because agents are always more capable than a fixed sequence of steps, whatever the task"},
+        {"id": "b", "text": "An agent, because only an agent is allowed to call a tool such as the booking calendar"},
+        {"id": "c", "text": "A workflow, because a workflow can never call the language model, so it would run for free"},
+        {"id": "d", "text": "A workflow, because the steps are known in advance, so fixing them in code is cheaper and more predictable than letting the model decide each one"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"My print failed halfway through, what's wrong and what should I do?\" Answering well might need checking the printer's error log, the manual, or a part's stock level, in no fixed order, and nobody can say in advance how many of these apply. Is a fixed workflow or an agent the better fit, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the needed steps and how many of them apply can't be predicted in advance, so the model needs to decide its own path as it goes"},
+        {"id": "b", "text": "A workflow, with one fixed branch pre-written for every possible printer problem"},
+        {"id": "c", "text": "An agent, because agents are required whenever a student's question is asked in plain English"},
+        {"id": "d", "text": "A workflow, because troubleshooting questions are always better handled by a fixed sequence of steps"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your \"manual lookup\" feature always does the same two steps in the same order: search the manual, then format the answer, no matter the question. In one phrase, is this a workflow or an agent?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A fixed workflow and an agent each complete the same simple booking task successfully. In one phrase, which one makes fewer calls to the language model to get there, in general: the workflow or the agent?"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context, memory and retrieval</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.3rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; font-family: var(--sans); color: var(--accent); }
+    p.sub { color: var(--muted); margin-top: 0; font-family: var(--sans); font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1.5rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    dl { margin: 0.5rem 0 1.5rem; }
+    dt { font-weight: 600; margin-top: 0.75rem; }
+    dd { margin: 0.2rem 0 0; color: var(--text); }
+    .box { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 0.9rem 1.1rem; border-radius: 6px; margin: 1rem 0; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context, memory and retrieval</h1>
+  <p class="sub">Companion to lesson <a href="../lessons/0001-context-and-memory.html">0001, "Context and memory: how AI agents hold information"</a> (objective O3).</p>
+
+  <h2>The three places information can live</h2>
+  <table>
+    <tr><th>Place</th><th>What it holds</th><th>How long it lasts</th><th>Makerspace example</th></tr>
+    <tr><td><strong>Context</strong></td><td>Everything sent to the model this turn: prompt, tools, messages, results</td><td>One session; empties when it ends</td><td>Today's calendar check for Friday's slot</td></tr>
+    <tr><td><strong>Memory</strong></td><td>Facts deliberately saved outside the window, then reloaded</td><td>Across sessions, until updated</td><td>A student's certification, saved last month</td></tr>
+    <tr><td><strong>Retrieval</strong></td><td>One relevant piece of a large source, fetched on demand</td><td>Just this turn, from a source that persists on its own</td><td>One page of a 300-page manual</td></tr>
+  </table>
+
+  <div class="box">
+    <strong>The one question to ask:</strong> Is this a live fact needed only for this turn (context), a fact about the past that must survive to a future session (memory), or one piece of a large reference I can look up when needed (retrieval)?
+  </div>
+
+  <h2>Glossary</h2>
+  <dl>
+    <dt>Token</dt>
+    <dd>A small piece of text, smaller than a word on average; the unit the model reads, and the unit billed.</dd>
+    <dt>Context window</dt>
+    <dd>The fixed maximum number of tokens one request can hold (for example 200k or 1M, depending on the model); it does not grow, and it empties when the session ends.</dd>
+    <dt>Context rot</dt>
+    <dd>Degraded performance from a window crowded with old or irrelevant tokens; more context is not automatically better.</dd>
+    <dt>Compaction</dt>
+    <dd>Summarizing older content in the current session to free up room in the same context window.</dd>
+    <dt>Memory</dt>
+    <dd>Facts an agent deliberately saves outside the context window (notes, a record, a file) so they can be reloaded in a later session.</dd>
+    <dt>Retrieval</dt>
+    <dd>Fetching just the relevant piece of a large source at the moment it's needed, instead of pre-loading the whole thing.</dd>
+  </dl>
+
+  <h2>Quick check before you build</h2>
+  <table>
+    <tr><th>If the fact...</th><th>Then it is...</th></tr>
+    <tr><td>Is only true for this one exchange, right now</td><td>Context</td></tr>
+    <tr><td>Needs to be true again next week, with no re-asking</td><td>Memory</td></tr>
+    <tr><td>Lives inside a document too big to ever fully preload</td><td>Retrieval</td></tr>
+  </table>
+
+  <footer>From lesson 0001 (objective O3). Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>.</footer>
+</main>
+</body>
+</html>

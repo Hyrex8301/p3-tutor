@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 244817,
+  "stop_reason": "end_turn",
+  "session_id": "0b0e5e89-d42f-4d18-aeea-02bb3379d343",
+  "total_cost_usd": 0.48343459999999994,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 50885,
+    "cache_read_input_tokens": 365183,
+    "output_tokens": 19989,
+    "output_tokens_details": {
+      "thinking_tokens": 12967
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 50885,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 186,
+        "cache_read_input_tokens": 65697,
+        "cache_creation_input_tokens": 3686,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3686
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 16,
+      "outputTokens": 19989,
+      "cacheReadInputTokens": 365183,
+      "cacheCreationInputTokens": 50885,
+      "webSearchRequests": 0,
+      "costUSD": 0.47649859999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 12967,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 5471,
+      "outputTokens": 293,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.006936,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01LkJbDarAHdXXSqWxpTdkpv",
+      "tool_input": {
+        "pattern": "keys/*"
+      }
+    },
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01EEwnpMbuDF3DiUgotUAScr",
+      "tool_input": {
+        "pattern": "O1|O2|O3|O4",
+        "path": "/private/var/folders/gd/fn5n_m6s6v7281dvk_26n7340000gn/T/p3-wn7i2gw6",
+        "output_mode": "files_with_matches"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written: 4 mcq + 2 short items, all on objective O4 (`quizzes/0002.json`, key in `keys/0002.json`).\n\nOne flag: there's no lesson on O4 yet (NOTES.md confirms workflows-vs-agents hasn't been taught), so this quiz is ahead of the lessons — it checks the objective itself, grounded in Anthropic's \"Building Effective Agents\" framework, using makerspace scenarios from your mission.\n\nIt's graded once you hand in answers to all six items — want to take it now?",
+  "ttft_ms": 12894,
+  "type": "result",
+  "duration_ms": 245500,
+  "uuid": "21f63ea1-08fe-4451-b01c-c810c33dbe59",
+  "ttft_stream_ms": 11592,
+  "time_to_request_ms": 82,
+  "first_content_frame_ms": 11592,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

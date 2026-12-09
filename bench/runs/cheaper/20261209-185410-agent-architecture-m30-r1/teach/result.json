@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 1191323,
+  "stop_reason": "end_turn",
+  "session_id": "182c3ab6-7ce1-41f5-9e3c-0b5973ba7c59",
+  "total_cost_usd": 2.4321855,
+  "usage": {
+    "input_tokens": 50,
+    "cache_creation_input_tokens": 137308,
+    "cache_read_input_tokens": 2234002,
+    "output_tokens": 44396,
+    "output_tokens_details": {
+      "thinking_tokens": 9111
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 137308,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 455,
+        "cache_read_input_tokens": 154720,
+        "cache_creation_input_tokens": 1086,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1086
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 58,
+      "outputTokens": 63183,
+      "cacheReadInputTokens": 2287434,
+      "cacheCreationInputTokens": 178323,
+      "webSearchRequests": 0,
+      "costUSD": 1.7412023,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 19440,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 85543,
+      "outputTokens": 61093,
+      "cacheReadInputTokens": 729202,
+      "cacheCreationInputTokens": 149644,
+      "webSearchRequests": 4,
+      "costUSD": 0.6909832000000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 29602,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01Q17PQPrsgMRMgfmAv7j93W",
+      "tool_input": {
+        "pattern": "keys/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 46,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything's in place. Here's the wrap-up.\n\n**Lesson 0001** (`lessons/0001-context-and-memory.html`, objective O3, ~30 min) is ready. It covers:\n- Tokens — the unit the model reads and is billed for\n- The context window — a fixed per-request budget, not a growing store\n- How context accumulates step by step within a session, and what that costs\n- Context rot and compaction\n- Memory — what's deliberately saved and reloaded across sessions\n- Retrieval — fetching one relevant page of a manual on demand instead of preloading the whole thing\n\nIt's built around the makerspace assistant throughout (calendar checks, student certifications, machine manuals), cites Anthropic's own engineering and research articles plus the Claude Platform Docs, and went through two review passes (one grammar fix and one unverifiable-quote fix, then clean).\n\nA quiz (`quizzes/0002.json`, 5 items — 2 mcq, 1 numeric, 2 short) is ready whenever you want to take it, and there's a one-page cheat sheet at `cheatsheets/context-and-memory.html` for looking up the context/memory/retrieval distinction later.\n\nOne thing hanging from before: quiz 0001 has two ungraded submissions (`s1`, `s2`) — want me to grade those next, or take quiz 0002 on today's lesson first?",
+  "ttft_ms": 1913,
+  "type": "result",
+  "duration_ms": 1170643,
+  "uuid": "d9894396-4a20-4e24-bb80-e48a810d94aa",
+  "ttft_stream_ms": 1173,
+  "time_to_request_ms": 129,
+  "first_content_frame_ms": 1174,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

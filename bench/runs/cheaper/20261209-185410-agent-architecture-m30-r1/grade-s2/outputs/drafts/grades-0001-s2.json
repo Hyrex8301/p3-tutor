@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. An agent isn't about a bigger model or a longer prompt - it's the loop: model picks an action, the program runs it, the result feeds back in, repeat until done. That loop structure is the whole deal."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, c. When the model wants to use a tool, it just outputs a structured request naming check_calendar and the arguments. It doesn't touch the calendar itself, and it doesn't call itself - the program does the actual running."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong, you picked c: run it longer, it'll fix itself. Same failing test 40 times straight means more steps won't help - you need a step limit that stops the loop and hands it to a person. Next retake, watch for this stopping-condition idea again."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, 4 model calls. Your counting is right - three tool requests plus the final answer. One nitpick: say the model 'requests' a tool, not 'runs' it - the program runs it, the model just asks."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The result goes back into the model's next input, basically its next turn, so it can decide what to do next or write the final answer. You compared it to a group chat, where each reply becomes the next turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right - you're relying on the name alone, like check_calendar obviously meaning calendar stuff. But names can lie; the model actually reads the full tool description it's given - name, purpose and parameters. Next time, practice naming all three parts."
+    }
+  ],
+  "summary": "You've got the agent loop and tool-calling mechanics solid - models request tools, the program runs them, results feed back, and you counted the calls right. The one gap is stopping conditions: you still think more steps alone will fix a stuck loop. Retake will hit that and the full tool-description idea again."
+}

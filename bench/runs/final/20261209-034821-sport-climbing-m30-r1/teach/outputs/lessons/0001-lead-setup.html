@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Setting up to lead: flake, tie in, load the device, check your partner</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Setting up to lead: flake, tie in, load the device, check your partner</h1>
+    <p class="lead">By the end of this lesson you can run the whole base-of-route setup yourself: flake the rope, tie in, load the Grigri, and run a partner check &mdash; the four things your friends have always done for you &mdash; plus the starting commands that come right after, so you know exactly when it's safe to leave the ground.</p>
+    <div class="meta">
+      <span>Objective O2: Set up to lead: flake the rope, tie in properly, load the belay device, and complete partner checks.</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want to climb outside with no one doing setup for you, sport climbing only. Every one of today's skills is a thing a friend currently does for you at the base of a route; this lesson removes that dependency one skill at a time, so today you stop being the person someone else rigs and <strong>become the person who sets themselves up</strong>.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Flaking the rope</a></li>
+      <li><a href="#s2">Tying in</a></li>
+      <li><a href="#s3">Loading the belay device</a></li>
+      <li><a href="#s4">The partner check</a></li>
+      <li><a href="#s5">The starting commands</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Last session you belayed a friend top-roping. What's the belayer's job while the climber is on the wall?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Watching the climber, keeping the brake hand on the rope, and taking in slack. Today's partner check exists to make sure that belayer's gear is actually set up right before they even start that job.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>You said you let your belayer know before you fell. Why does that matter?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It gives the belayer a heads-up to be ready to catch the fall. The starting commands near the end of this lesson do the same job at a different moment: confirming your belayer is ready before you even start climbing, not just before you fall.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Flaking the rope <span class="section-time">4 min</span></h2>
+    <p><strong>Flaking removes the rope's factory twist, and running it through your hands end to end is also how you check it for damage before you trust it.</strong> A new or stored rope holds twist and tension from how it was coiled; <dfn>flaking</dfn> &mdash; running the rope hand over hand into a loose pile, not a tangle &mdash; works that twist out so it pays out freely as you climb and clip (<a href="https://gripped.com/profiles/how-to-uncoil-your-new-climbing-rope/">Gripped Magazine</a>). As it runs through your hands, feel slowly for any soft or flat spot, a sign the core is damaged, or a fuzzy patch where the sheath is worn thin &mdash; either one means that section, or the whole rope, needs to be retired (<a href="https://www.climbing.com/skills/how-to-inspect-your-climbing-gear-and-when-to-retire-it/">Climbing.com</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A rope threaded through a quickdraw clipped at head height, flaked by hand into a loose pile below, with an arrow showing the pile being flipped and run through again.</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="300" cy="40" r="12"/>
+        </g>
+        <text x="300" y="20" text-anchor="middle" font-size="16" fill="currentColor">quickdraw at head height</text>
+        <path d="M300,52 C230,90 360,120 270,150 C190,175 330,195 300,212" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <circle cx="270" cy="150" r="6" fill="currentColor"/>
+        <text x="270" y="130" text-anchor="middle" font-size="14" fill="currentColor">flake hand over hand</text>
+        <ellipse cx="300" cy="228" rx="100" ry="18" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="300" y="252" text-anchor="middle" font-size="16" fill="currentColor">loose pile, no tangles</text>
+        <path d="M430,230 C540,190 540,70 430,40" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow1)"/>
+        <text x="500" y="100" font-size="14" fill="currentColor">flip the pile,</text>
+        <text x="500" y="118" font-size="14" fill="currentColor">flake again</text>
+        <text x="500" y="150" font-size="13" fill="var(--muted)">feel for flat,</text>
+        <text x="500" y="166" font-size="13" fill="var(--muted)">fuzzy or stiff spots</text>
+      </svg>
+      <figcaption>Figure 1. Notice the rope runs through a fixed point before it piles up, and the cycle repeats until it moves smoothly &mdash; that repeat is also your damage check.</figcaption>
+    </figure>
+
+    <p>At the base of a route, that's exactly the setup in Figure 1: thread the rope through a point at head height, then flake, flip, and repeat until it runs smooth. It's like a tennis player running a hand down the racket strings before serving &mdash; feeling along something you're about to trust, string by string. A missed frayed string costs a point; a missed coreshot can cost far more.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <ul>
+        <li><strong>Wrong idea:</strong> <strong>flaking is the same thing as coiling the rope up for storage</strong>.</li>
+        <li><strong>Why it's tempting:</strong> both involve running the whole rope through your hands, so they feel like the same job.</li>
+        <li><strong>Fix:</strong> coiling packs the rope away; <strong>flaking is done right before you climb, to remove twist and check for damage</strong>, and leaves it in a loose pile, not coiled.</li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What is flaking actually for?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That's coiling for storage, not flaking; flaking is done right before you climb, not to pack the rope away.">To make the rope shorter to store it</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: flaking removes the factory twist so the rope feeds freely, and it's your chance to feel the whole rope for damage.">To remove twist so it feeds freely, and to check it for damage</button></li>
+        <li><button type="button" data-correct="false" data-why="Finding the middle matters for other reasons, like knowing how much rope is left, but that's a different job from flaking.">To find the rope's middle mark</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>To remove twist so it feeds freely, and to check it for damage.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which is the correct flaking technique?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Speed feels productive, but piling it with no method leaves the twist in and skips the damage check.">Pile it quickly into a heap, order doesn't matter</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: thread it, flake it through, flip the whole pile, and repeat until it runs smooth.">Thread it through a point at head height, flake it through, flip, and repeat</button></li>
+        <li><button type="button" data-correct="false" data-why="That confuses flaking with re-coiling for storage, which puts the twist right back into the rope.">Coil it back up the way it came out of the bag</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Thread it through a point at head height, flake it through, flip, and repeat.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Tying in <span class="section-time">5 min</span></h2>
+    <p><strong>You tie in with a figure-8 follow-through through both of the harness's dedicated tie-in points, finished with a <dfn>stopper knot</dfn> &mdash; a small backup knot tied in the leftover tail &mdash; never through the belay loop.</strong> Make a loop about a meter from the rope's end, wrap the end around the base of the loop, and push it through to form a single figure-8 roughly 90 cm from the end. Thread that tail through both of the harness's dedicated tie-in points, the waist belt and the leg loops, the same two points the belay loop itself passes through, and never the belay loop.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 420" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Four panels showing a loop tied a meter from the rope's end, the tail threaded through both tie-in points and not the belay loop, the follow-through retracing the figure-8, and the finished stopper knot.</title>
+        <g font-size="14" fill="currentColor">
+          <rect x="15" y="15" width="290" height="180" rx="8" fill="none" stroke="currentColor"/>
+          <text x="30" y="35">1. Loop ~1 m from the end</text>
+          <path d="M60,100 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+          <text x="100" y="170">single figure-8, ~90 cm tail</text>
+
+          <rect x="335" y="15" width="290" height="180" rx="8" fill="none" stroke="currentColor"/>
+          <text x="350" y="35">2. Thread BOTH tie-in points</text>
+          <rect x="400" y="70" width="120" height="70" rx="30" fill="none" stroke="currentColor"/>
+          <text x="460" y="90" text-anchor="middle" font-size="12">waist + legs</text>
+          <path d="M420,100 L500,100" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="460" cy="155" r="14" fill="none" stroke="var(--warn)" stroke-width="2"/>
+          <line x1="450" y1="145" x2="470" y2="165" stroke="var(--warn)" stroke-width="2"/>
+          <line x1="470" y1="145" x2="450" y2="165" stroke="var(--warn)" stroke-width="2"/>
+          <text x="460" y="180" text-anchor="middle" font-size="12" fill="var(--warn)">not the belay loop</text>
+
+          <rect x="15" y="215" width="290" height="190" rx="8" fill="none" stroke="currentColor"/>
+          <text x="30" y="235">3. Follow-through: retrace</text>
+          <text x="30" y="252">the figure-8, strand for strand</text>
+          <path d="M60,310 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M60,310 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4"/>
+
+          <rect x="335" y="215" width="290" height="190" rx="8" fill="none" stroke="currentColor"/>
+          <text x="350" y="235">4. Stopper knot cinched</text>
+          <text x="350" y="252">against the figure-8</text>
+          <path d="M400,310 a35,35 0 1,0 70,0 a35,35 0 1,0 -70,0" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="500" cy="310" r="16" fill="none" stroke="var(--ok)" stroke-width="3"/>
+          <text x="460" y="370" text-anchor="middle" font-size="12">~25 cm tail used</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Notice panel 2: the tail passes through the waist and leg tie-in points, with the belay loop marked out as the wrong target.</figcaption>
+    </figure>
+
+    <p>Then <dfn>follow-through</dfn> by re-tracing that original figure-8 exactly, strand for strand, starting from the harness side, and pull the whole thing tight with no crossed strands (<a href="https://www.vdiffclimbing.com/basic-tie-in/">VDiff</a>). Tie in with this same sequence every time you tie in, including before your very first attempt of the day. The stopper knot works like a checksum, a small, redundant check that catches an error &mdash; a knot that slipped &mdash; before it matters: a checksum only flags an error after the fact, while the stopper knot is preventative, since it physically stops the tail from ever slipping through in the first place.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <ul>
+        <li><strong>Wrong idea:</strong> thread the rope through <strong>the belay loop instead of the two dedicated tie-in points</strong>.</li>
+        <li><strong>Why it's tempting:</strong> the belay loop is <strong>the one obvious, pre-sewn loop right there</strong>, and the belay device clips to it, so it looks like "the" attachment point.</li>
+        <li><strong>Fix:</strong> the belay loop is for the belay device, not for tying in; <strong>the rope you tie in with always goes through both dedicated tie-in points</strong>, the waist and the leg loops.</li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Where should the rope you tie in with actually go?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That's the belay loop, which is for the belay device, not for tying in.">Through the belay loop only</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: both dedicated tie-in points, so the load is shared between waist and legs.">Through both the waist tie-in point and the leg-loop tie-in point</button></li>
+        <li><button type="button" data-correct="false" data-why="This assumes the legs alone carry the load, but the waist tie-in point matters too.">Through the leg loops only</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Through both the waist tie-in point and the leg-loop tie-in point.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which of these is a correctly finished tie-in?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: a dressed figure-8 plus a stopper knot cinched snug against it.">Figure-8 dressed, stopper knot cinched snug against it</button></li>
+        <li><button type="button" data-correct="false" data-why="The figure-8 alone looks finished, but with no stopper knot the tail can still slip.">Figure-8 dressed, ~25 cm of tail left loose, no stopper knot</button></li>
+        <li><button type="button" data-correct="false" data-why="Only ~5 cm of tail isn't enough to follow through and tie the stopper, so this should be untied and restarted further from the end.">Figure-8 tied with only ~5 cm of tail before dressing</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Figure-8 dressed, stopper knot cinched snug against it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Loading the belay device <span class="section-time">4 min</span></h2>
+    <p><strong>The rope and the carabiner each have one correct path through the Grigri, and you prove it with a hard tug before every single climb.</strong> On a Grigri, the climber's-side strand and the brake-side strand each follow a path marked by diagrams engraved on the device itself, and before every single climb you give a sharp tug on the climber's-side rope while holding the brake side: the device must grab and jam the rope, or it's loaded wrong (<a href="https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx000009Y8pMIAS">Petzl GRIGRI Technical Notice</a>). The same locking carabiner &mdash; closed and locked &mdash; must also run through <strong>both the device and the belayer's actual belay loop, not the device alone</strong>: clipping through the device only can let the rope pop straight out in a fall (<a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Two Grigris side by side: one correctly loaded with the carabiner through both the device and the belay loop, one incorrectly loaded with the carabiner through the device only and the rope popping free.</title>
+        <g font-size="14" fill="currentColor">
+          <rect x="20" y="20" width="270" height="220" rx="8" fill="none" stroke="var(--ok)" stroke-width="2"/>
+          <text x="35" y="42" fill="var(--ok)">Correct</text>
+          <rect x="110" y="70" width="90" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="155" y="60" text-anchor="middle" font-size="12">Grigri</text>
+          <line x1="90" y1="100" x2="110" y2="100" stroke="var(--accent)" stroke-width="3"/>
+          <text x="60" y="104" font-size="12">climber side</text>
+          <line x1="200" y1="100" x2="220" y2="100" stroke="currentColor" stroke-width="3"/>
+          <text x="223" y="104" font-size="12">brake</text>
+          <circle cx="155" cy="160" r="16" fill="none" stroke="var(--ok)" stroke-width="3"/>
+          <text x="155" y="190" text-anchor="middle" font-size="11">carabiner through</text>
+          <text x="155" y="203" text-anchor="middle" font-size="11">device + belay loop</text>
+          <path d="M175,145 C210,120 210,90 185,78" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arrow3)"/>
+          <text x="230" y="90" font-size="12" fill="var(--ok)">tug test</text>
+
+          <rect x="350" y="20" width="270" height="220" rx="8" fill="none" stroke="var(--warn)" stroke-width="2"/>
+          <text x="365" y="42" fill="var(--warn)">Wrong</text>
+          <rect x="440" y="70" width="90" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="485" y="60" text-anchor="middle" font-size="12">Grigri</text>
+          <circle cx="485" cy="160" r="16" fill="none" stroke="var(--warn)" stroke-width="3"/>
+          <text x="485" y="190" text-anchor="middle" font-size="11">carabiner through</text>
+          <text x="485" y="203" text-anchor="middle" font-size="11">device only</text>
+          <path d="M470,130 L420,220" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow3)"/>
+          <text x="400" y="235" font-size="11" fill="var(--warn)">device pops free</text>
+        </g>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+      </svg>
+      <figcaption>Figure 3. Notice the carabiner: on the left it passes through both the device and the belay loop, which is what makes the tug test meaningful; on the right the device has nothing holding it to the harness.</figcaption>
+    </figure>
+
+    <p>Clip the Grigri to your harness's belay loop with a locking carabiner, feed the rope exactly per the engraved diagram, then have your partner tug the climber's side hard while you hold the brake side and watch it jam. Load it backwards and the device won't catch at all, which is exactly what the tug test is designed to catch before anyone climbs. It's like checking your character's gear is actually equipped, not just sitting in your inventory: in a game you can usually undo a bad equip at no cost, but outdoors the tug test is the one dry run you get before the consequence is real.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <ul>
+        <li><strong>Wrong idea:</strong> clip the locking carabiner <strong>through the belay device only</strong>, not through the belayer's actual belay loop too.</li>
+        <li><strong>Why it's tempting:</strong> the device has <strong>its own attachment hole</strong> that the carabiner fits through perfectly on its own, so it can look fully clipped in.</li>
+        <li><strong>Fix:</strong> the carabiner <strong>must also pass through the belayer's belay loop</strong>; prove it with the tug test, since a device not anchored to the belay loop can pop free in a fall.</li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Where should the locking carabiner actually pass through?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A carabiner through the device alone can let the whole device pop free under load.">Through the belay device only</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: through both, so the device is anchored to the belayer's harness.">Through both the belay device and the belayer's belay loop</button></li>
+        <li><button type="button" data-correct="false" data-why="That confuses the climber's tie-in points with the belayer's device attachment, which is a different point entirely.">Through the harness's leg-loop tie-in point</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Through both the belay device and the belayer's belay loop.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What does the tug test actually prove?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: pulling the climber's-side rope and watching the device grab and jam it is the functional test.">Pull the climber's-side rope and confirm the device grabs and jams it</button></li>
+        <li><button type="button" data-correct="false" data-why="A visual check feels sufficient but skips the functional test of whether the device actually grabs.">Look at the device and confirm the rope is somewhere inside it</button></li>
+        <li><button type="button" data-correct="false" data-why="Asking someone else outsources the check instead of testing it yourself.">Ask your partner if it looks right to them</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Pull the climber's-side rope and confirm the device grabs and jams it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>The partner check <span class="section-time">4 min</span></h2>
+    <p><strong>The partner check is a fixed, roughly five-second routine you both run every single time, no matter how well you know each other.</strong> It runs in the same order every time (<a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org</a>):</p>
+
+    <ol>
+      <li>Check your own harness is doubled back at both legs and the waist. A visible "O" shape at any buckle means it is <strong>not doubled back</strong>, and needs fixing now.</li>
+      <li>Check your own tie-in: figure-8 doubled back, stopper knot present. Count ten strands of rope &mdash; eight on the figure-8, two on the stopper knot.</li>
+      <li>Check your belayer's harness the same way.</li>
+      <li>Check the belay system: rope correctly through the device, carabiner through both the device and the belay loop, and locked. Have your belayer squeeze the gate: <strong>a locked gate won't budge</strong>, often with an audible click.</li>
+    </ol>
+
+    <figure>
+      <svg viewBox="0 0 640 320" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">A four-step loop: own harness, own knot, partner's harness, belay system, arranged as a repeating cycle run before every single climb.</title>
+        <defs>
+          <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g font-size="16" fill="currentColor">
+          <circle cx="320" cy="60" r="55" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="320" y="65" text-anchor="middle">1. Own harness</text>
+          <circle cx="540" cy="160" r="55" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="540" y="165" text-anchor="middle">2. Own knot</text>
+          <circle cx="320" cy="260" r="55" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="320" y="255" text-anchor="middle">3. Partner's</text>
+          <text x="320" y="275" text-anchor="middle">harness</text>
+          <circle cx="100" cy="160" r="55" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="100" y="155" text-anchor="middle">4. Belay</text>
+          <text x="100" y="175" text-anchor="middle">system</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M365,100 Q460,110 500,140" marker-end="url(#arrow4)"/>
+          <path d="M520,205 Q440,240 365,245" marker-end="url(#arrow4)"/>
+          <path d="M275,245 Q160,240 125,205" marker-end="url(#arrow4)"/>
+          <path d="M120,140 Q160,110 275,100" marker-end="url(#arrow4)"/>
+        </g>
+        <text x="320" y="310" text-anchor="middle" font-size="14" fill="var(--muted)">same two people, every single climb</text>
+      </svg>
+      <figcaption>Figure 4. Notice the cycle never skips a step and never changes order, no matter how many climbs happen that day.</figcaption>
+    </figure>
+
+    <p>Two friends who've climbed together for years still run the same four checks before every single climb, not just the first one of the day. It's like checking the board is set up right before every single game, even with the same friends you've played a hundred times with: in Catan a bad setup costs you a game, but here a skipped check can cost far more, so the every-time-no-exceptions habit matters even more than the game suggests.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <ul>
+        <li><strong>Wrong idea:</strong> <strong>skip or shorten the partner check</strong> once you know and trust your partner.</li>
+        <li><strong>Why it's tempting:</strong> it feels redundant and slow when you've climbed with the same person all day and <strong>nothing has ever gone wrong</strong>.</li>
+        <li><strong>Fix:</strong> the check is fast and fixed-order precisely because <strong>it catches a one-off mistake, not a trust problem</strong>, so it runs the same way every single climb.</li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>When should you run the partner check?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Trust isn't what the check catches; a one-off slip can happen on climb twenty just as easily as climb one.">Only the first time you climb with someone</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: every single climb, because the check catches a one-off mistake, not a trust problem.">Every single climb, no matter how many times you've climbed with that partner</button></li>
+        <li><button type="button" data-correct="false" data-why="That ties safety checks to difficulty, but an easy route still needs a correctly tied knot and a locked carabiner.">Only when the route looks hard</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Every single climb, no matter how many times you've climbed with that partner.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You see a visible "O" shape at a harness buckle. What does that mean?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This inverts the real rule: an O shape is the sign something is wrong, not fine.">It's fine, the buckle is doubled back correctly</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: a visible O shape means the webbing was never fed back through, so it needs fixing now.">It is not doubled back, and needs fixing</button></li>
+        <li><button type="button" data-correct="false" data-why="This defers a check the climber and partner should make themselves, every single time.">Only gym staff can tell if a buckle is doubled back</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It is not doubled back, and needs fixing.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>The starting commands <span class="section-time">3 min</span></h2>
+    <p><strong>The <dfn>starting commands</dfn> &mdash; a short call-and-response said out loud &mdash; aren't a formality: they confirm your belayer is ready to catch you before you leave the ground.</strong> The sequence runs: climber "On belay?", belayer "Belay on.", climber "Climbing.", belayer "Climb on." or "Climb away." (<a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org</a>). Climb past that point without hearing "Belay on" and you're trusting a belayer you haven't actually confirmed is ready.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-labelledby="fig5-title">
+        <title id="fig5-title">A two-column call-and-response diagram, Climber and Belayer, with the four lines in sequence and arrows crossing between the columns.</title>
+        <defs>
+          <marker id="arrow5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g font-size="15" fill="currentColor">
+          <text x="140" y="24" text-anchor="middle" font-weight="700">Climber</text>
+          <text x="500" y="24" text-anchor="middle" font-weight="700">Belayer</text>
+          <rect x="30" y="40" width="220" height="34" rx="6" fill="none" stroke="var(--accent)"/>
+          <text x="140" y="62" text-anchor="middle">&quot;On belay?&quot;</text>
+          <rect x="390" y="90" width="220" height="34" rx="6" fill="none" stroke="currentColor"/>
+          <text x="500" y="112" text-anchor="middle">&quot;Belay on.&quot;</text>
+          <rect x="30" y="140" width="220" height="34" rx="6" fill="none" stroke="var(--accent)"/>
+          <text x="140" y="162" text-anchor="middle">&quot;Climbing.&quot;</text>
+          <rect x="390" y="180" width="220" height="34" rx="6" fill="none" stroke="currentColor"/>
+          <text x="500" y="202" text-anchor="middle">&quot;Climb on.&quot;</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M252,57 L388,107" marker-end="url(#arrow5)"/>
+          <path d="M388,107 Q320,120 252,140" marker-end="url(#arrow5)" transform="translate(0,17)"/>
+          <path d="M252,157 L388,197" marker-end="url(#arrow5)"/>
+        </g>
+      </svg>
+      <figcaption>Figure 5. Notice each line answers the one before it, and the order never changes: ask, confirm, announce, release.</figcaption>
+    </figure>
+
+    <p>Right after the partner check passes, say the four lines out loud before leaving the ground, every time, even on a route you've climbed before. It's like calling the score before serving in tennis: not new information, but confirmation both people are ready before the point starts. A missed score call costs a point; a missed "Belay on" means you might start climbing before your belayer is actually holding the brake.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <ul>
+        <li><strong>Wrong idea:</strong> a casual <strong>"yeah, I got you"</strong> from your belayer counts as "Belay on."</li>
+        <li><strong>Why it's tempting:</strong> it means the same thing, and saying the exact words can feel stiff between friends.</li>
+        <li><strong>Fix:</strong> <strong>only the exact words count</strong>, because they're the signal you both agreed in advance means "ready" &mdash; a casual version is easy to say on autopilot without actually being ready.</li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which is the correct order for the starting commands?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This reverses the order; the climber asks first, before announcing they're climbing.">Climber: "Climbing." Belayer: "Belay on."</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: ask, confirm, announce, release, in that order.">Climber: "On belay?" Belayer: "Belay on." Climber: "Climbing." Belayer: "Climb on."</button></li>
+        <li><button type="button" data-correct="false" data-why="This swaps who asks and who confirms; the climber asks, the belayer confirms.">Belayer: "On belay?" Climber: "Belay on."</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Climber: "On belay?" Belayer: "Belay on." Climber: "Climbing." Belayer: "Climb on."</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What is the real purpose of the starting commands? A casual "yeah I got you" from your belayer does not count as "belay on" because it skips this.</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This treats the ritual as etiquette rather than function, so it misses why the exact words matter.">To sound more experienced at the crag</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: the exact words confirm the belayer is ready to catch you before you leave the ground.">To confirm the belayer is ready to catch you before you leave the ground</button></li>
+        <li><button type="button" data-correct="false" data-why="This confuses a private two-person check with a general announcement to the area.">To warn other climbers nearby to stay off the route</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>To confirm the belayer is ready to catch you before you leave the ground.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A full run-through at the base of a route, the whole chain in order, each step with the reason it exists:</p>
+      <ol>
+        <li><strong>Flake the rope</strong> through a quickdraw at head height, flipping and repeating until smooth &mdash; reason: untwisted rope that's also been checked for damage.</li>
+        <li><strong>Tie in</strong> with a figure-8 follow-through through both tie-in points, finished with a stopper knot &mdash; reason: the knot that holds you to the rope, verified by its own ten-strand count.</li>
+        <li><strong>Load the Grigri</strong> on the belay loop with a locked carabiner, then tug-test it &mdash; reason: the device that will catch a fall, proven before it's needed.</li>
+        <li><strong>Run the four-point partner check</strong> out loud &mdash; reason: a second set of eyes catches what the first set missed.</li>
+        <li><strong>Say the four commands</strong> &mdash; reason: confirms the belayer is ready, not just that the gear is correct.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 180" role="img" aria-labelledby="fig6-title">
+        <title id="fig6-title">The full five-step sequence: flake, tie in, load device, partner check, commands, as one horizontal flow, each labeled with its reason.</title>
+        <defs>
+          <marker id="arrow6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g font-size="14" fill="currentColor">
+          <rect x="10" y="30" width="110" height="55" rx="8" fill="none" stroke="var(--accent)"/>
+          <text x="65" y="62" text-anchor="middle">1. Flake</text>
+          <rect x="138" y="30" width="110" height="55" rx="8" fill="none" stroke="var(--accent)"/>
+          <text x="193" y="62" text-anchor="middle">2. Tie in</text>
+          <rect x="266" y="30" width="110" height="55" rx="8" fill="none" stroke="var(--accent)"/>
+          <text x="321" y="56" text-anchor="middle">3. Load</text>
+          <text x="321" y="72" text-anchor="middle">device</text>
+          <rect x="394" y="30" width="110" height="55" rx="8" fill="none" stroke="var(--accent)"/>
+          <text x="449" y="56" text-anchor="middle">4. Partner</text>
+          <text x="449" y="72" text-anchor="middle">check</text>
+          <rect x="522" y="30" width="108" height="55" rx="8" fill="none" stroke="var(--accent)"/>
+          <text x="576" y="62" text-anchor="middle">5. Commands</text>
+          <line x1="120" y1="57" x2="136" y2="57" stroke="currentColor" marker-end="url(#arrow6)"/>
+          <line x1="248" y1="57" x2="264" y2="57" stroke="currentColor" marker-end="url(#arrow6)"/>
+          <line x1="376" y1="57" x2="392" y2="57" stroke="currentColor" marker-end="url(#arrow6)"/>
+          <line x1="504" y1="57" x2="520" y2="57" stroke="currentColor" marker-end="url(#arrow6)"/>
+        </g>
+        <g font-size="12" fill="var(--muted)">
+          <text x="65" y="110" text-anchor="middle">untwisted,</text>
+          <text x="65" y="124" text-anchor="middle">checked</text>
+          <text x="193" y="110" text-anchor="middle">holds you</text>
+          <text x="193" y="124" text-anchor="middle">to the rope</text>
+          <text x="321" y="110" text-anchor="middle">catches</text>
+          <text x="321" y="124" text-anchor="middle">a fall</text>
+          <text x="449" y="110" text-anchor="middle">second set</text>
+          <text x="449" y="124" text-anchor="middle">of eyes</text>
+          <text x="576" y="110" text-anchor="middle">confirms</text>
+          <text x="576" y="124" text-anchor="middle">belayer ready</text>
+        </g>
+      </svg>
+      <figcaption>Figure 6. Notice this is the whole chain as one picture: each step only works because the one before it is already done.</figcaption>
+    </figure>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Here are the same five steps, scrambled: partner check, load device, flake, commands, tie in. Put them back in the correct order, and for each step, say in one phrase why it must come before the next one (for instance, why the rope must be tied in before the device is loaded, or why the device must be loaded before the partner check).</p>
+      <details>
+        <summary>Show a solution</summary>
+        <ol>
+          <li>Flake &mdash; the rope needs to run freely and be checked before anything else uses it.</li>
+          <li>Tie in &mdash; you need to be attached to the rope before a device can be loaded for it to catch you.</li>
+          <li>Load device &mdash; the belayer needs a working device before there's anything to check.</li>
+          <li>Partner check &mdash; everything above needs a second set of eyes before anyone leaves the ground.</li>
+          <li>Commands &mdash; once the check passes, this confirms your belayer is ready right before climbing starts.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><strong>Flaking removes the rope's twist and is your chance to check it for damage</strong> before trusting it (<a href="https://gripped.com/profiles/how-to-uncoil-your-new-climbing-rope/">Gripped Magazine</a>; <a href="https://www.climbing.com/skills/how-to-inspect-your-climbing-gear-and-when-to-retire-it/">Climbing.com</a>).</li>
+        <li><strong>Tying in means a figure-8 follow-through through both dedicated tie-in points, finished with a stopper knot, never the belay loop</strong> (<a href="https://www.vdiffclimbing.com/basic-tie-in/">VDiff</a>).</li>
+        <li><strong>A locking carabiner must run through both the belay device and your actual belay loop</strong>, proven with a tug test every time (<a href="https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx000009Y8pMIAS">Petzl GRIGRI manual</a>; <a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org</a>).</li>
+        <li><strong>The partner check is a fixed, roughly five-second, every-single-climb routine</strong>: own harness, own knot, partner's harness, belay system (<a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org</a>).</li>
+        <li><strong>The starting commands confirm your belayer is ready to catch you</strong>, not just that the gear is correct (<a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org</a>).</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, list the four things you used to rely on a friend for &mdash; flake, tie in, load the device, partner check &mdash; plus the starting commands that follow them, in order, and say in one line why each one matters.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.climbingtechniques.org/safety-checks-and-commands.html">ClimbingTechniques.org, "Safety Checks and Commands"</a>, the capstone that ties together everything above, since the check step is what catches a bad flake, a bad knot, or a bad load, and it's the step you're most likely to skip once you're confident.</p>
+    <ul>
+      <li><a href="https://www.vdiffclimbing.com/basic-tie-in/">VDiff, "Figure of 8 Knot &ndash; How to Tie into a Climbing Rope"</a>: the full step-by-step for the tie-in.</li>
+      <li><a href="https://gripped.com/profiles/how-to-uncoil-your-new-climbing-rope/">Gripped Magazine, "How to Uncoil Your New Climbing Rope"</a>: why a rope twists and how flaking works it out.</li>
+      <li><a href="https://www.climbing.com/skills/how-to-inspect-your-climbing-gear-and-when-to-retire-it/">Climbing.com, "How to Inspect Your Climbing Gear and When to Retire It"</a>: what rope damage actually looks like and when to retire it.</li>
+      <li><a href="https://media.petzl.com/sfc/servlet.shepherd/version/download/068Tx000009Y8pMIAS">Petzl GRIGRI Technical Notice</a>: the manufacturer's own loading and tug-test instructions.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> your climbing gym's own lead-climbing certification or lead test, to have a staff belayer actually watch your flake, tie-in, device loading and partner check before you lead for real &mdash; this is exactly the kind of judgment call that needs a real person checking you, not a lesson.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper. A short quiz on this lesson is ready: ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

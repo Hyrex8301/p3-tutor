@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Clipping clean on lead",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You're leading and clip a quickdraw on the wall above you. Looking at it, the strand of rope going down to your belayer runs on the outside of the carabiner, away from the rock, while the strand that continues up to your hand is pinched between the carabiner and the rock face. What have you done, and why does it matter?",
+      "options": [
+        {"id": "a", "text": "Nothing wrong: this clip is correctly oriented and safe to climb past."},
+        {"id": "b", "text": "A back-clip: in a fall, the rope can lever the gate open and come unclipped."},
+        {"id": "c", "text": "A Z-clip: the draw below this one will drag and go slack as you climb."},
+        {"id": "d", "text": "A fine clip, since what matters is only that the gate faces away from your path."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You climb up and slightly to the side of your last quickdraw to reach the next bolt. Before you clip, what should you check about the rope, and why?",
+      "options": [
+        {"id": "a", "text": "That your belayer has taken in all the slack, the way a top-rope belayer would."},
+        {"id": "b", "text": "That you have enough slack to make the reach, since a rope pulled tight could drag you off the holds."},
+        {"id": "c", "text": "That the rope isn't running behind your leg, since a fall could flip you upside down."},
+        {"id": "d", "text": "That the rope passes on the same side as your clipping hand, since that's required for a clean clip."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You climb to the fixed anchor at the top of a sport route: two bolts, each with its own hanging carabiner. You clip the rope through both to get lowered. In one word or short phrase, how should the two carabiners' gates face, relative to each other?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "To clip correctly, you start at your tie-in knot and slide your hand down to the strand you need. Instead, you reach down and grab whichever strand of rope is hanging below your last clipped draw. What should you watch for here, and why?",
+      "options": [
+        {"id": "a", "text": "A Z-clip: you may clip a loop of rope that's still below your last protection, leaving that draw nearly useless."},
+        {"id": "b", "text": "A back-clip: grabbing the wrong strand can reverse how the carabiner is loaded."},
+        {"id": "c", "text": "No mistake: grabbing whichever strand is closest is the quickest way to clip."},
+        {"id": "d", "text": "A missed clip: grabbing the wrong strand makes it harder to thread the gate cleanly."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your forearms are pumped and the next bolt is a stretch above you. What's the smart move, and why?",
+      "options": [
+        {"id": "a", "text": "Skip that draw and clip the one after it once you're closer, to save energy and time."},
+        {"id": "b", "text": "Lunge for the next bolt quickly, before you get too tired to hold on."},
+        {"id": "c", "text": "Steady yourself by holding the rope in your teeth while you make the high clip."},
+        {"id": "d", "text": "Find or make the best stance you can and clip from there, even if it costs a few seconds."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On lead, climbing fast and jerky from move to move is riskier than climbing at a smooth, controlled pace, even though both can get you up the route. In one sentence, why?"
+    }
+  ]
+}

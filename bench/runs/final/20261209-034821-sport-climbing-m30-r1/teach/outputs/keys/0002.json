@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A fuzzy sheath over a flattened spot is exactly the sign of damage the lesson's rope-inspection source describes (Climbing.com); the right move is to treat that section as compromised and retire the rope if there's any doubt, not to wait for a dramatic core-shot.",
+      "distractors": {"a": "M1", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "The stopper knot; it stops the figure-8's tail from ever slipping back through the knot.",
+      "accepted": [
+        "stopper knot, backs up the figure-8 so the tail can't slip through",
+        "a stopper/backup knot that prevents the main knot from slipping or working loose",
+        "stopper knot - protects against the tail pulling through the figure-8"
+      ],
+      "rationale": "The stopper knot is a small backup tied in the leftover tail after the figure-8. It doesn't make the figure-8 itself stronger; it physically stops the tail from slipping through the figure-8 if that knot isn't dressed or cinched perfectly."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A locking carabiner through the device alone has nothing holding the device to the belayer's harness; it can pop free the moment it takes a real load in a fall. The carabiner must run through both the device and the belayer's actual belay loop.",
+      "distractors": {"a": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": 5,
+      "tolerance": 3,
+      "rationale": "The partner check is described as a roughly five-second routine (ClimbingTechniques.org describes the whole sequence as taking 'maybe 5 seconds tops'), fast precisely because it's run every single climb, not something to linger over."
+    },
+    {
+      "id": "q5",
+      "answer": "No, because only the exact words count as confirmation, and a casual \"I got you\" can be said without the belayer actually being ready.",
+      "accepted": [
+        "no, the starting commands have to be the exact words; a casual acknowledgment doesn't prove the belayer is ready",
+        "no - you should wait for an actual 'belay on' since a casual phrase could be said on autopilot"
+      ],
+      "rationale": "The starting commands work because they're a fixed, agreed-on signal, not a vibe. A casual 'yeah I got you' can be said reflexively without the belayer actually being set, so it shouldn't be treated as equivalent to 'Belay on.'"
+    }
+  ]
+}

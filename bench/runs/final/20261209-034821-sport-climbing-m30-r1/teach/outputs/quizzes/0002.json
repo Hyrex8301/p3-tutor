@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Setting up to lead",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "While flaking your rope before a climb, you feel a spot where the sheath looks fuzzy and the rope underneath feels slightly flattened. What should you do?",
+      "options": [
+        {"id": "a", "text": "Keep climbing on it, since fuzz and flat spots are normal wear"},
+        {"id": "b", "text": "Treat that section as unsafe, and retire the rope if you're in doubt"},
+        {"id": "c", "text": "Tie a knot over the spot and keep using the rope as normal"},
+        {"id": "d", "text": "Only worry if you can actually see the white core through the sheath"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Besides the figure-8 follow-through itself, what second knot do you tie when you tie in, and in one phrase, what does it actually protect against?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Your belayer clips the Grigri's carabiner through the device's attachment hole, then closes and locks the gate, but never clips it to their harness's belay loop. What's wrong with this?",
+      "options": [
+        {"id": "a", "text": "Nothing; a closed, locked carabiner on the device is already correct"},
+        {"id": "b", "text": "The device isn't anchored to the belayer, so it can pop free in a fall"},
+        {"id": "c", "text": "The rope itself must be loaded backwards through the device"},
+        {"id": "d", "text": "The carabiner's gate direction is facing the wrong way"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Climbers usually describe the partner check as taking about how many seconds?",
+      "unit": "seconds"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Right after your partner check, your belayer says \"Yeah, I got you\" instead of \"Belay on.\" Should you start climbing? Answer in one sentence, with your reason."
+    }
+  ]
+}

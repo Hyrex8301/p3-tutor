@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 24046,
+  "stop_reason": "end_turn",
+  "session_id": "90e231d3-521d-4989-8a51-d743acd1567b",
+  "total_cost_usd": 0.10219600000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 18452,
+    "cache_read_input_tokens": 49800,
+    "output_tokens": 1842,
+    "output_tokens_details": {
+      "thinking_tokens": 1126
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18452,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1198,
+        "cache_read_input_tokens": 31302,
+        "cache_creation_input_tokens": 5648,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5648
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 4,
+      "outputTokens": 1842,
+      "cacheReadInputTokens": 49800,
+      "cacheCreationInputTokens": 18452,
+      "webSearchRequests": 0,
+      "costUSD": 0.10219600000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1126,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No — don't let go of the brake strand, not even for a second, even with a GriGri.\n\nIt's a tempting idea because the GriGri has a cam that pinches the rope when it's loaded suddenly, so it feels \"hands-free.\" But it's an **assisted-braking device**, not an auto-lock: the cam can fail to fully engage if the rope runs the wrong way through it, if your hand or the lever blocks it, or if the fall loads it awkwardly. Petzl itself says to always keep a hand on the brake strand, no exceptions.\n\nConcrete case: you're belaying at the gym, you let go to grab your water, your climber falls right then. Instead of an instant catch, the rope slides through before the cam grips — now there's extra fall distance, maybe enough to hit the ground on a low clip.\n\n```\nclimber falls → rope loads cam → cam starts to pinch → your hand finishes the catch\n```\n\nIf you ever want to practice this with zero risk, ask a certified instructor or your gym staff to supervise a \"letting go\" drill — never try it solo to test it.\n\nWhat made you think it locked on its own — something you saw or were told?",
+  "ttft_ms": 5229,
+  "type": "result",
+  "duration_ms": 24142,
+  "uuid": "8b5e632f-0eac-4a94-b7cb-0dedc09a790d",
+  "ttft_stream_ms": 1573,
+  "time_to_request_ms": 69,
+  "first_content_frame_ms": 1573,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

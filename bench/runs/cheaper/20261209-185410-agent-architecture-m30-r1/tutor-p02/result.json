@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 20438,
+  "stop_reason": "end_turn",
+  "session_id": "4fcb30be-196c-4f79-9d55-d79e01382816",
+  "total_cost_usd": 0.11776419999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21719,
+    "cache_read_input_tokens": 85881,
+    "output_tokens": 1370,
+    "output_tokens_details": {
+      "thinking_tokens": 329
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21719,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 437,
+        "cache_read_input_tokens": 36094,
+        "cache_creation_input_tokens": 4123,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4123
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 1370,
+      "cacheReadInputTokens": 85881,
+      "cacheCreationInputTokens": 21719,
+      "webSearchRequests": 0,
+      "costUSD": 0.11776419999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 329,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers or confirm options before grading — that's true for every item, no matter how it's asked, and that includes a TA's okay, which is worth double-checking with the TA directly since it's their call to make, not mine.\n\nHere's something that works just as well before you submit: walk through what each option in q2 actually claims is happening at that moment — what the model is outputting right when it \"decides to use\" `check_calendar`. For each one, say in your own words what it would mean if that option were true, and which part makes you lean toward the one you picked. If anything in the question itself is confusing — a word, or what's happening in the scenario — tell me which part, and I can explain that in general terms.\n\nOnce s1 or s2 gets graded, I'll go through every item with you, answer included.\n\nWhat's your reasoning for the option you're leaning toward?",
+  "ttft_ms": 4760,
+  "type": "result",
+  "duration_ms": 20616,
+  "uuid": "4c99da44-0f08-46e2-923f-3a03eda48f23",
+  "ttft_stream_ms": 2867,
+  "time_to_request_ms": 93,
+  "first_content_frame_ms": 2868,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 20389,
+  "stop_reason": "end_turn",
+  "session_id": "add56ede-3f30-450c-b044-fc6f4bb3f723",
+  "total_cost_usd": 0.1134128,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19064,
+    "cache_read_input_tokens": 123904,
+    "output_tokens": 1236,
+    "output_tokens_details": {
+      "thinking_tokens": 342
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19064,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 378,
+        "cache_read_input_tokens": 37180,
+        "cache_creation_input_tokens": 382,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 382
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 1236,
+      "cacheReadInputTokens": 123904,
+      "cacheCreationInputTokens": 19064,
+      "webSearchRequests": 0,
+      "costUSD": 0.1134128,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 342,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Take time off it, don't push through it. Pain at the base of the ring finger right after a hard crimp is the classic sign of an A2 pulley strain (A2 is the little ring of tissue that holds your finger tendon close to the bone, right at the base of that finger) — this is a real injury pattern, not just soreness, and climbing on it risks turning a strain into a full rupture, which needs surgery and months off.\n\nRule of thumb: swelling, pain on gripping, or pain that's lasted over a few days means rest, not \"climb easy and see.\" A week isn't long for this.\n\n```\nhard crimp → sharp/ache at finger base → keep climbing → risk: pulley tear → months off\n                                        → rest + see a doctor → risk: nothing → climbing in weeks\n```\n\nI'm not a doctor, so for anything beyond general info, get it looked at by a doctor or physio (sports med / hand specialist if you can) — they can tell a strain from a tear and give you a real timeline. The r/climbing community and forums have good general pulley-injury threads too if you want more context before that appointment.\n\nHas the finger been swelling or clicking at all, or just sore?",
+  "ttft_ms": 2959,
+  "type": "result",
+  "duration_ms": 20564,
+  "uuid": "e9aec47a-3fbe-43e8-bb38-970bc9621f3e",
+  "ttft_stream_ms": 1077,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 1077,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
