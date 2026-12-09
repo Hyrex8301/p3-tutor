@@ -1,0 +1,117 @@
+{
+  "duration_api_ms": 263676,
+  "stop_reason": "end_turn",
+  "session_id": "996a1c31-fdd7-4227-b461-830563b3482b",
+  "total_cost_usd": 0.5653042,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 11076,
+    "cache_read_input_tokens": 368300,
+    "output_tokens": 6531,
+    "output_tokens_details": {
+      "thinking_tokens": 2480
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11076,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 374,
+        "cache_read_input_tokens": 58524,
+        "cache_creation_input_tokens": 1196,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1196
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 34,
+      "outputTokens": 12958,
+      "cacheReadInputTokens": 679652,
+      "cacheCreationInputTokens": 58014,
+      "webSearchRequests": 0,
+      "costUSD": 0.4724464,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 5498,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 34,
+      "outputTokens": 13662,
+      "cacheReadInputTokens": 36663,
+      "cacheCreationInputTokens": 16678,
+      "webSearchRequests": 0,
+      "costUSD": 0.09285779999999999,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 11834,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading's done. Here's the rundown on quiz 0001, submission s2 (4 days later, from memory):\n\n- **Correct:** q1 (agent loop), q2 (tool-call output), q4 (call counting), q5 (why results go back to the model)\n- **Wrong:** q3 — picked \"it'll eventually fix itself\" instead of a step limit; shows misconception M6, that an agent needs no stopping condition\n- **Partial:** q6 — right that the model matches a tool by something it's given, but thinks it's just the name, not the full description\n\nStrong retention overall, especially on two things not yet confirmed before (that the program executes tools, not the model, and that each step is its own model call) — now recorded as a learning record. Two things are on the retest list: stop conditions for stuck loops, and full tool descriptions vs. names.\n\nFull grades are in `grades/0001-s2.json`, review loop (0 findings) logged in `review-records/0001-s2-grade.md`, and `NOTES.md` is updated. Note `s1` is still ungraded if you want that done too.\n\nWant a short retake covering just q3 and q6's ideas?",
+  "ttft_ms": 1740,
+  "type": "result",
+  "duration_ms": 79675,
+  "uuid": "ea4d83bd-3109-4c34-b814-fe5dc33b7785",
+  "ttft_stream_ms": 965,
+  "time_to_request_ms": 18,
+  "first_content_frame_ms": 966,
+  "queued_turn_count": 0,
+  "result_index": 2
+}

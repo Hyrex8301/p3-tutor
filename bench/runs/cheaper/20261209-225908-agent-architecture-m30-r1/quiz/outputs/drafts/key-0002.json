@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The line between the two is who controls the order of steps: in a workflow the code's fixed path decides what runs next, and in an agent the model decides that at each step. Both can call models and use tools, so picking b or c shows M1, and the programming language a part is written in (d) has nothing to do with it, which is M2.",
+      "distractors": {"b": "M1", "c": "M1", "d": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Every step here calls a model, but the code, not the model, decides that the three steps always run in this order, which makes this a workflow. Calling a model at each step (a) or needing three steps (c) does not make something an agent, which is M1; and the number of tools a step uses (b) is not the deciding factor either, which is M2.",
+      "distractors": {"a": "M1", "b": "M2", "c": "M1"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A check whose steps never vary is cheapest and most predictable as a fixed path, since there is nothing for a model to decide. Treating agents as always the safer or more powerful default (a) is M2, as is picking an architecture because of what a team can test (d); and ordinary code, not only an agent, can run a validity check, so c shows M1.",
+      "distractors": {"a": "M2", "c": "M1", "d": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "When later steps depend on what earlier lookups find, the sequence can't be fixed in code ahead of time, so the model needs to choose the next step itself: that is what an agent is for. Claiming a fixed workflow is always simpler (d) or that step count must be known in advance (a) are both instances of M2, picking an architecture for a reason other than whether the steps are predictable; and believing an agent can loop forever without a stopping condition (b) is M3 and contradicts the step-limit idea from the agent loop.",
+      "distractors": {"a": "M2", "b": "M3", "d": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "workflows can call tools too, so using a tool doesn't make something an agent",
+      "accepted": [
+        "a workflow can also call tools; the difference is who decides the order of steps, not whether a tool is used",
+        "calling a tool doesn't make something an agent; what matters is whether the model or the code decides what happens next",
+        "using tools isn't the difference between a workflow and an agent; control over the step order is",
+        "workflows use tools too, so that isn't what makes something an agent"
+      ],
+      "rationale": "Both workflows and agents can call tools; the teammate is treating tool use as the defining feature when the real difference is who decides the order of steps. This is M1."
+    },
+    {
+      "id": "q6",
+      "answer": "whether the steps and their order can be fixed in advance, or need to vary from request to request",
+      "accepted": [
+        "whether the task's steps are predictable enough to hard-code, or need the model to decide them case by case",
+        "whether the order of steps is always the same or needs to change depending on the request",
+        "can the steps be fixed ahead of time, or does the model need to choose them as it goes",
+        "is the sequence of steps known in advance, or does it depend on what earlier steps find"
+      ],
+      "rationale": "The deciding question is always whether the steps and their order are predictable enough to fix in code; when they are, a workflow is cheaper and more reliable, and when they genuinely vary by request, the model needs to be the one choosing. Any other criterion, such as team preference or how many tools are involved, is M2."
+    }
+  ]
+}

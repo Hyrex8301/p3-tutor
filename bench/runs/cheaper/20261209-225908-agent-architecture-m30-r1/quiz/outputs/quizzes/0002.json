@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who controls the steps",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team keeps mixing up the words \"workflow\" and \"agent\" for parts of the assistant. What is the real difference between the two, as this course uses the terms?",
+      "options": [
+        {"id": "a", "text": "In a workflow, the code fixes the step order in advance; in an agent, the model chooses it as it goes"},
+        {"id": "b", "text": "A workflow never calls a language model at any step; an agent calls one at every step"},
+        {"id": "c", "text": "An agent is any part of the assistant that uses more than one tool; a workflow uses at most one"},
+        {"id": "d", "text": "A workflow is written as plain code; an agent is written in a different programming language"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant runs the same three steps for every booking request, always in this order: ask a model to find the relevant manual section, ask a model to check the calendar, then ask a model to draft the booking confirmation. The code always runs these three steps in this order; the model is never asked to decide what happens next. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because a language model is called at each step"},
+        {"id": "b", "text": "A workflow, because each step only ever calls a single tool"},
+        {"id": "c", "text": "An agent, because the task takes three separate steps to finish"},
+        {"id": "d", "text": "A workflow, because the code fixes the step order, not the model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Before anything else happens, the assistant must check that a booking request's date is written in a valid format. This check is exactly the same every time and never needs to change. Should this step be a fixed workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because agents are always the more powerful choice, so they are the safer default"},
+        {"id": "b", "text": "A fixed workflow, because the steps never vary, so a fixed path is cheaper and more predictable"},
+        {"id": "c", "text": "An agent, because only an agent can carry out a check like this correctly"},
+        {"id": "d", "text": "A fixed workflow, because workflows are the only architecture a team is allowed to test"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"Can I use the laser cutter for a leather project tonight, and if not, what else is open?\" Which manual sections and calendar checks are needed, and in what order, depends on what the first lookup finds, and can't be fixed in advance. Which architecture fits this step best, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the number of steps must be fixed in advance for code to run"},
+        {"id": "b", "text": "An agent, because a model in charge can keep looping until satisfied, with no stopping condition needed"},
+        {"id": "c", "text": "An agent, because the model can decide which lookups to make next based on what each earlier lookup returns"},
+        {"id": "d", "text": "A fixed workflow, because fixed workflows are always simpler to build than agents"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Our assistant calls tools like check_calendar, so it must be an agent, not a workflow.\" In one sentence, what is wrong with that claim?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team is deciding whether the booking step of the assistant should be a fixed workflow or an agent. In one sentence, what question should decide it?"
+    }
+  ]
+}

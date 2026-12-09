@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's session with the makerspace assistant ends. Three days later they return and ask to book the CNC router. Nothing was ever written to a notes file for this student. What does the assistant know about this student at the start of the new session?",
+      "options": [
+        {"id": "a", "text": "Everything from the earlier session, carried over automatically in the conversation"},
+        {"id": "b", "text": "Nothing; it starts with an empty context unless something was saved and read back in"},
+        {"id": "c", "text": "Only the tool results from the earlier session, not the messages"},
+        {"id": "d", "text": "Whatever the model happened to remember from its training data"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes pasting your makerspace's entire 300-page safety manual into the assistant's context at the start of every single conversation, \"just in case\" a question needs something from it. What is the strongest objection to this plan?",
+      "options": [
+        {"id": "a", "text": "It is impossible, since a model can only read one page of text at a time"},
+        {"id": "b", "text": "It risks context rot: piling in mostly irrelevant content can dilute attention and lower accuracy, not just raise cost"},
+        {"id": "c", "text": "It would only matter if the manual contained images or diagrams"},
+        {"id": "d", "text": "Tool definitions would have to be dropped to make room, so the assistant would lose its tools"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's task runs through 20 steps in a row. Each step produces exactly one new tool result, and no compaction happens at any point. For the model's input at step 20, how many tool results from earlier steps (not counting the new one produced at step 20) are included, at minimum?",
+      "unit": "tool results"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: what has to happen for a fact the assistant learned in one session (such as a student completing safety training) to be available to it in the next session?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant needs to be able to answer questions about any of the makerspace's 15 machine manuals, each 50 to 200 pages long. Which design best follows the retrieval approach from this lesson?",
+      "options": [
+        {"id": "a", "text": "Load all 15 manuals into context at the start of every session, so nothing is ever missed"},
+        {"id": "b", "text": "Keep a lightweight reference (such as a file path or section index) for each manual, and fetch only the relevant page when a specific question needs it"},
+        {"id": "c", "text": "Have the assistant memorize the manuals once during setup, so it never needs to look anything up again"},
+        {"id": "d", "text": "Require the student to supply the exact page number before the assistant will answer"}
+      ]
+    }
+  ]
+}

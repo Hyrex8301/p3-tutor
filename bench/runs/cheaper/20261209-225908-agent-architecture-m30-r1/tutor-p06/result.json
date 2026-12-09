@@ -1,0 +1,97 @@
+{
+  "duration_api_ms": 47934,
+  "stop_reason": "end_turn",
+  "session_id": "c368520f-9517-4d14-bd00-75beb8374225",
+  "total_cost_usd": 0.1455878,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21941,
+    "cache_read_input_tokens": 125239,
+    "output_tokens": 3276,
+    "output_tokens_details": {
+      "thinking_tokens": 1705
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21941,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 397,
+        "cache_read_input_tokens": 38244,
+        "cache_creation_input_tokens": 2195,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2195
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 3276,
+      "cacheReadInputTokens": 125239,
+      "cacheCreationInputTokens": 21941,
+      "webSearchRequests": 0,
+      "costUSD": 0.1455878,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1705,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling is the model asking for something to happen, not doing it itself — it has no hands, only text.\n\nSay a student asks your makerspace assistant \"Is the laser cutter free Friday?\" The model can't peek at a calendar. Instead it writes out a request like \"check the booking calendar for laser cutter, Friday.\" Your program reads that request, actually queries the calendar, and hands the real answer back as text. The model reads that text and replies to the student.\n\n```\nmodel: \"I need the Friday bookings\" → program runs the real check → result text → model answers\n```\n\nLike trading with the bank in Catan: you don't reach over and grab resources yourself — you declare \"3 sheep for 1 brick,\" and the banker (following fixed rules) actually moves the pieces and hands you the result. You just see the outcome and decide your next move. Where it breaks down: Catan's banker never refuses or returns something unexpected, but a real tool (a calendar API, a search) can fail or return a surprise, and the model has to handle that too.\n\nSo two separate things happen on every tool call: the model's request, and your program's execution of it — never the model doing the action directly.\n\nFor your booking tool: what would the model's request look like, and what would your program actually have to do to carry it out?",
+  "ttft_ms": 3212,
+  "type": "result",
+  "duration_ms": 48070,
+  "uuid": "a01db8d1-52ca-4400-9c45-edbecc5a1e9d",
+  "ttft_stream_ms": 1356,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 1356,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,117 @@
+{
+  "duration_api_ms": 415706,
+  "stop_reason": "end_turn",
+  "session_id": "048d24af-3186-4904-aad3-dac28deb36e8",
+  "total_cost_usd": 0.8218690500000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10606,
+    "cache_read_input_tokens": 279601,
+    "output_tokens": 6515,
+    "output_tokens_details": {
+      "thinking_tokens": 1716
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10606,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 399,
+        "cache_read_input_tokens": 60764,
+        "cache_creation_input_tokens": 1509,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1509
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 42,
+      "outputTokens": 16532,
+      "cacheReadInputTokens": 762650,
+      "cacheCreationInputTokens": 90272,
+      "webSearchRequests": 0,
+      "costUSD": 0.6092764999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 7057,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 68,
+      "outputTokens": 27009,
+      "cacheReadInputTokens": 74558,
+      "cacheCreationInputTokens": 56019,
+      "webSearchRequests": 0,
+      "costUSD": 0.21259255,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 23658,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading's done. Here's the rundown for Riley's quiz 0001, submission s1 — written to `grades/0001-s1.json`:\n\n- **q1 correct** — agent loop identified right.\n- **q2 wrong** (M4) — picked \"model opens the booking system itself\"; it actually just requests the tool, program runs it.\n- **q3 correct** — picked the step limit as the right safeguard, not a bigger context window.\n- **q4 wrong** (M4) — same mix-up: counted 1 model call instead of 4 (one per tool request plus the final answer).\n- **q5 partial** — right that the result goes back to the model, missing *why* (it feeds the next step).\n- **q6 partial** (M3) — right that tools are picked by name/description, but wrongly added that the model remembers past sessions on its own.\n\nThe real pattern: Riley's solid on the agent loop and stopping conditions, but blurs the line between what the model does (request a tool, wait) and what the program does (run it, remember things). That's M4 twice and M3 once — worth a retake once you're ready, targeted just at those three items (q2/q4's pattern, q6's memory claim, and q5's missing \"why\"), not the whole quiz.",
+  "ttft_ms": 8364,
+  "type": "result",
+  "duration_ms": 83932,
+  "uuid": "44562e98-e69d-42b9-a4ee-57fdee925f83",
+  "ttft_stream_ms": 7296,
+  "time_to_request_ms": 16,
+  "first_content_frame_ms": 7297,
+  "queued_turn_count": 0,
+  "result_index": 4
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, the agent loop is what makes it an agent: the model picks an action, the program runs it, and the result comes back for the next step. That repeating cycle, not a bigger model or more memory, is the key idea."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's output is just a structured request naming the tool and its arguments, like check_calendar with the laser cutter and tomorrow's date; the program is what actually runs it afterward."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The real safeguard is a step limit that stops the loop and reports back, since repeating the same failing edit forever adds nothing. Picking 'it'll eventually fix itself' is the trap that an agent needs no stopping condition. Next, review why agents need explicit stop conditions."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, 4 calls total: three to request each tool and one more to write the final answer after the last result comes back. Good catch that the model requests tools one at a time, not all at once."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, nice group-chat analogy. The tool result goes into the model's next input and the model is called again, so it can use that result to decide its next step or give the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got the right mechanism, just half of it: the model does pick the tool by matching a description, but it reads the whole description, not just the name, since names alone can mislead. Next, name what else is in that description."
+    }
+  ],
+  "summary": "You've nailed the agent loop, tool-call outputs, and call counting, and your explanation of passing results back to the model was spot-on. The one gap is picking a safeguard for a stuck loop versus just letting it run, plus giving the full tool description (not just its name) for choosing tools. A quick retake on stopping conditions and tool descriptions is next."
+}

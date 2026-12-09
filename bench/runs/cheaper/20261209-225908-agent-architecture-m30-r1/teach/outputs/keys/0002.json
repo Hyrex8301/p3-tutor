@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Nothing is stored inside the model between sessions. Unless a note was explicitly written to a file during the earlier session and that file is read back in at the start of the new one, the new session's context starts empty of anything about this student. An answer of (a) treats the conversation as if it is kept somewhere automatically, which it is not."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Pasting a whole manual in by default risks both the hard token limit and context rot: once the relevant page is buried among hundreds of mostly irrelevant pages, the model's attention is diluted and accuracy can drop, not just the bill. An answer of (a) or (c) misunderstands what actually limits or breaks a model call."
+    },
+    {
+      "id": "q3",
+      "answer": 19,
+      "tolerance": 0.5,
+      "rationale": "Each step resends the whole transcript so far. By step 20, the context includes everything produced in steps 1 through 19, so 19 earlier tool results are present along with the brand-new one from step 20 itself. An answer of 0 or 1 suggests the misconception that only the latest tool result is kept; an answer of 20 double-counts the new result as 'earlier'."
+    },
+    {
+      "id": "q4",
+      "answer": "It must be written to a file (a note) and read back into context at the start of the next session.",
+      "accepted": [
+        "it has to be saved/written to a file and loaded back in at the start of the next session",
+        "write it to a notes file and read the notes file in again next time",
+        "save it outside the context window and read it back in when the next session starts",
+        "the agent has to write it down and then read that note back in later"
+      ],
+      "rationale": "Nothing persists between sessions automatically; the only way a fact survives is for something to write it to a persistent file during the first session and for the next session to read that file back into context at the start. An answer that only says 'the model remembers it' or 'it stays in the conversation' misses that each session is a fresh context with nothing carried over by default."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Keeping a lightweight reference to each manual and fetching only the page a specific question needs is just-in-time retrieval: it keeps context small and high-signal and avoids both the hard limit and context rot. Loading all 15 manuals up front (a) repeats the mistake from q2; 'memorizing' manuals (c) is not something an agent does, since nothing persists inside the model; and (d) pushes the lookup work onto the student instead of the assistant doing it."
+    }
+  ]
+}

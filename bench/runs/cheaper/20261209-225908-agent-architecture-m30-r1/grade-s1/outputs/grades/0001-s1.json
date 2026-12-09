@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - d. The agent loop is the key move: the model picks a tool call, the program executes it, and the result feeds back in, repeating until a stop condition. That loop, not a longer prompt, is what makes it an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, as if the model opened the booking system itself - the trap of thinking the model acts directly on the world. It actually outputs a structured request naming check_calendar with its arguments; the program runs that and sends back the result. Focus next on that boundary."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. All 40 steps already fit in context, so the real fix is a stopping condition like a step limit that ends the loop and hands it back to a person - not a bigger window or a sterner prompt."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, as if the model ran all three tools inside one call. Really each call ends with one tool request or the final answer: three tool requests plus the final answer makes four calls. Practice counting one model call per turn, tool runs are the program's job."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the result goes back to the model - that's half of it. The missing piece is why: it becomes part of the model's next input so it can use that result to decide its next step or write the final answer. Add that reasoning next time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right about the mechanics: the model gets each tool's name and description and matches it to the request. The part to drop is the memory claim - the model has no automatic memory across sessions. Practice spotting what must be fed back in as context each time."
+    }
+  ],
+  "summary": "You've got the agent loop and stopping conditions solid, and you know tools are picked from their descriptions. The piece to tighten is the line between the model and the program: the model only requests a tool and waits, it never runs code, reads data, or remembers across sessions by itself. Expect a retake focused on that model-versus-program boundary."
+}
