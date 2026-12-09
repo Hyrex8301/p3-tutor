@@ -54,7 +54,8 @@ Against my own ratings, the lesson did not get better. However, when I'm looking
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+The components that Final kept were all 10 components, and this included the guard and the grader. Originally, I said I wouldn't pay for the split again, but I decided to keep it just because I wanted quality over cost and incorrectness. So I essentially sacrificed it being faster and cheaper for having it be the quality that I was looking for, even if it takes a little bit longer and it costs more. I would say that the one thing that didn't pay off is the way that the tutor questions were handled. They clearly didn't reach the mark that I was looking for and somewhat fell short on fully answering my questions the way I wanted them to be answered. So I think those didn't need to be kept. I was expecting more personalization, while it also honestly being cheaper, and it ended up ranging from costing more to costing less per run. I guess it depended on what questions were asked, but I just didn't like the quality of the results that I was getting. I decided to fix this by letting the builder know. And I put in the things that I would want to plan next.
+
 
 ---
 
